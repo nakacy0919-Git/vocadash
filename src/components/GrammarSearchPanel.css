@@ -1,0 +1,26 @@
+.fb-grammar-backdrop{position:fixed;inset:0;z-index:2147481000;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:rgba(15,24,35,.76);backdrop-filter:blur(7px);font-family:system-ui,sans-serif;color:#253849}
+.fb-grammar{box-sizing:border-box;width:min(900px,100%);max-height:94dvh;overflow:auto;overscroll-behavior:contain;border-radius:22px;background:#fffaf1;box-shadow:0 20px 80px #0005;padding:clamp(14px,3vw,28px);text-align:left}
+.fb-grammar *{box-sizing:border-box}
+.fb-grammar-header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #dbcdbb;padding-bottom:12px}
+.fb-grammar-header small{color:#8b6945;font-weight:800;letter-spacing:.12em;font-size:10px}
+.fb-grammar-header h2{font-size:clamp(23px,3.5vw,34px);margin:4px 0;color:#233b4b}
+.fb-grammar-header p{font-size:13px;margin:0;color:#6c6357}
+.fb-grammar button,.fb-grammar select,.fb-grammar input{font:inherit;color:inherit}
+.fb-grammar button{cursor:pointer;border:1px solid #d2c4af;border-radius:9px;background:#fffdf9;padding:8px 12px}
+.fb-grammar button:focus-visible,.fb-grammar input:focus-visible,.fb-grammar select:focus-visible{outline:3px solid #4b8a92;outline-offset:2px}
+.fb-grammar-header>button{font-size:25px;line-height:1}
+.fb-grammar-search{display:grid;gap:8px;margin:16px 0}
+.fb-grammar-search label{font-size:12px;font-weight:700;color:#6b6257}
+.fb-grammar-search input,.fb-grammar-search select{width:100%;padding:11px 12px;border:1px solid #cbbba8;border-radius:10px;background:white}
+.fb-grammar-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fb-grammar-chips button{font-size:12px;padding:7px 10px}.fb-grammar-chips button[aria-pressed=true]{background:#244653;color:#fff;border-color:#244653}
+.fb-grammar-meta,.fb-grammar-info>small,.fb-grammar-info details>small{font-size:11px;color:#6f6b63}
+.fb-grammar-count{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:12px 0}.fb-grammar-count strong{font-size:16px}
+.fb-grammar-results{display:grid;gap:9px}
+.fb-grammar-card{display:grid;grid-template-columns:clamp(90px,24%,160px) minmax(0,1fr);gap:12px;background:#fff;border:1px solid #e8dfd1;border-radius:12px;padding:10px;align-items:start}
+.fb-grammar-thumb{position:relative;display:block;width:100%;padding:0!important;overflow:hidden;border:0!important;aspect-ratio:16/9;background:#244653!important;color:white!important}
+.fb-grammar-thumb img{width:100%;height:100%;object-fit:cover}.fb-grammar-thumb span{position:absolute;inset:0;display:grid;place-items:center;color:white;text-shadow:0 1px 6px #000;font-size:22px}
+.fb-grammar-info{min-width:0}.fb-grammar-info h3{margin:3px 0;font-size:15px;line-height:1.45}.fb-grammar-info h3 button{background:none;border:0;padding:0;text-align:left;font-weight:750;color:#203d4b}.fb-grammar-info p{font-size:12px;color:#67665c;margin:4px 0}.fb-grammar-info details{font-size:12px;margin-top:5px;padding:6px;background:#f8f5ef;border-radius:5px}.fb-grammar-info summary{cursor:pointer;font-weight:650}.fb-grammar-tokens{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.fb-grammar-tokens span{display:grid;background:#eaf1ed;border-radius:4px;padding:4px 6px}.fb-grammar-tokens small{font-size:10px}
+.fb-grammar-player{background:#fff;border:1px solid #e6daca;border-radius:12px;padding:12px}.fb-grammar-player>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.fb-grammar-player iframe{border:0;width:100%;aspect-ratio:16/9;display:block}.fb-grammar-player a{display:inline-block;margin-top:6px;color:#265b72;font-size:12px}
+.fb-grammar-more{display:block;margin:12px auto}.fb-grammar-footer{font-size:11px;text-align:center;color:#71675d;margin-top:16px}.fb-grammar-footer button{margin-top:8px}.fb-grammar-empty{padding:24px;text-align:center;color:#6b6257}
+@media(max-width:480px){.fb-grammar{max-height:96dvh;border-radius:14px}.fb-grammar-header p{font-size:11px}.fb-grammar-card{gap:9px}.fb-grammar-info h3{font-size:13px}.fb-grammar-count span{font-size:10px}}
