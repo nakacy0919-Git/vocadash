@@ -71,3 +71,37 @@ test('new route selections never inherit previous unrelated filters',()=>{
  assert.deepEqual(bookScope('level','C2','verb'),{school:'all',level:'C2',topic:'all',pos:'verb'});
  assert.deepEqual(bookScope('all'),{school:'all',level:'all',topic:'all',pos:'all'});
 });
+
+
+import {bookIsContraction} from './vocaSheet.js';
+import {targetParts} from './redSheet.js';
+test('contractions come last in every selected scope and sort, retaining original serials',()=>{
+ const row=(id,headword,partOfSpeech,cefrHeadword)=>({wordId:String(id),senseId:String(id),headword,partOfSpeech,cefrHeadword,meaningJa:'意味'});
+ const words=bookWords([row(1,"'m",'contraction','A1'),row(2,"'re",'contraction','A1'),row(3,'apple','noun','A1'),row(4,"don't",'contraction','A2'),row(5,'algorithm','noun','B2'),row(6,'work','verb','A2')]);
+ for(const school of ['all','elementary','middle','high'])for(const sort of ['number','alpha','level','pos']){
+  const list=bookFilter(words,'all','','all',sort,'all',school);
+  const first=list.findIndex(bookIsContraction);
+  if(first>=0)assert.ok(list.slice(first).every(bookIsContraction));
+  for(const w of list)assert.equal(w.number,words.find(x=>x.id===w.id).number);
+ }
+ assert.deepEqual(bookFilter(words,'A1').map(w=>w.number),[3,1,2]);
+ assert.deepEqual(bookFilter(words,'all',"'re").map(w=>w.number),[2]);
+ assert.equal(bookPosition(bookFilter(words),1,2),1);
+ assert.equal(bookIsContraction({headword:"O'Connor",senses:[]}),false);
+});
+test('contraction highlighting colors only the suffix and handles both apostrophe styles',()=>{
+ const highlighted=(sentence,word)=>{const parts=targetParts(sentence,word);assert.equal(parts.map(p=>p.text).join(''),sentence);return parts.filter(p=>p.target).map(p=>p.text);};
+ assert.deepEqual(highlighted("I'm ready. I’m happy.","'m"),["'m","’m"]);
+ assert.deepEqual(highlighted("You're welcome. They’re here.","’re"),["'re","’re"]);
+ assert.deepEqual(highlighted("I’m here and I am ready.",'am'),["’m","am"]);
+ assert.deepEqual(highlighted("We’re here and they are ready.",'are'),["’re","are"]);
+ assert.deepEqual(highlighted("She’s here.","'s"),["’s"]);
+ assert.deepEqual(highlighted("They’ve finished.","'ve"),["’ve"]);
+ assert.deepEqual(highlighted("I’ll go.","'ll"),["’ll"]);
+ assert.deepEqual(highlighted("He’d left.","'d"),["’d"]);
+ assert.deepEqual(highlighted("I don't know. We can’t go.","n't"),["n't","n’t"]);
+ assert.deepEqual(highlighted("I don’t know.","don't"),["don’t"]);
+ assert.deepEqual(highlighted("The word 'ready' is quoted.","'re"),[]);
+ assert.deepEqual(highlighted("We are not sure.",'not'),['not']);
+ assert.deepEqual(highlighted("We surveyed fifty students.",'survey'),['surveyed']);
+});
