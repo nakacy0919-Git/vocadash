@@ -19,6 +19,7 @@ function normalizeSentence(s){return normalizeGrammar(s).replace(/[.,?!;:。、�
 export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null}={}){
  const q=normalizeGrammar(query).replace(/^(?:factbook|英文法(?:動画)?|文法動画)[\s:：をでの]*/,"").replace(/[。？！!?]+$/,"").trim();
  const hints=getTopicHints(q),qSentence=normalizeSentence(q);
+ const broad=hints.length===1&&['関係詞','仮定法','形容詞','副詞','名詞','時制','助動詞','受動態','不定詞','動名詞','分詞','比較','否定','疑問文','前置詞','接続詞','基本文型'].includes(hints[0].name)&&normalizeGrammar(hints[0].match)===q;
  const examplesByNumber=new Map();
  for(const e of exampleIndex.examples){if(!examplesByNumber.has(e.number))examplesByNumber.set(e.number,[]);examplesByNumber.get(e.number).push(e)}
  const results=[];
@@ -49,6 +50,8 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
   let score=Math.max(titleScore,relatedScore)+Math.min(titleScore,relatedScore)/12;
   if(!q)score=v.kind==="numbered"?10:0;
   if(score<=0)continue;
+  if(broad&&v.chapter===hints[0].chapter&&v.kind==='numbered'&&titleScore>0)score=Math.max(150,score);
+  if(broad&&v.chapter!==hints[0].chapter&&v.kind==='numbered')score-=20;
   if(v.kind==="Shorts")score-=5;
   if(/題名に詳細なし|テーマ不明/.test(title))score-=12;
   if(score<=0)continue;
