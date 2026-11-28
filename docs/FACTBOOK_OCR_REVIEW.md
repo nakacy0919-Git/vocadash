@@ -1,0 +1,21 @@
+# FACTBOOK source review
+
+This branch contains the existing 351-video catalogue and a **partial verified example set**, expanded from the original 20 records. Every page of the supplied 1,851-page `Factbook PDF.pdf` was rendered and passed through OCR. `src/data/factbookCoverage.json` records the current counts. The remaining OCR candidates are **not** a verified example corpus and are deliberately excluded from learner search.
+
+## Reproduce the review files
+
+Requirements: Python 3, PyMuPDF, Pillow, Tesseract with English language data. Use a separately supplied local copy of the source PDF; do not put it in Git.
+
+```sh
+python tools/factbook-ocr.py '/path/to/Factbook PDF.pdf' /path/to/page-checkpoints --workers 8
+python tools/factbook-build.py '/path/to/Factbook PDF.pdf' /path/to/page-checkpoints /path/to/exports
+node --test src/lib/factbookSearch.test.js
+```
+
+The first script creates one checkpoint per PDF page, including an image hash, PDF text, OCR lines, word boxes and confidence. A missing or broken checkpoint is retried. OCR can misread the heavily outlined and condensed fonts, graphical labels, Japanese captions and partially animated text. Review the rendered source before accepting any candidate. `factbook-visual-review.tsv` stores visual review records; the build preserves distinct grammatical transformations and merges an exact sentence repeated within the same chapter/number candidate. Raw OCR remains in the export, not in the learner-facing index. Counterexamples are explicitly identified. Japanese translations not present in the slide are labeled authored translations.
+
+The number and linked video are **title/topic candidates** using the existing video catalogue, not independently playback-verified. An unconfirmed number remains null; the learner can still find its reviewed PDF example. The separate printed reference book must be supplied/located before numbering, main versus supplementary classification, and the mapping can be certified. Parts of speech and word forms derived from the local dictionary are annotation candidates, not source transcriptions. Ambiguous forms and roles are marked for review.
+
+## Search behavior
+
+Voice commands route through `parseGrammarCommand` to the existing Grammar Search panel. Search matches indexed titles, verified text, translations, lexical forms, phrases, grammar tags, and sentence structure; title relevance prioritizes grammar explanations. Unlinked visual examples appear separately. Unverified OCR text never appears in the learner UI.

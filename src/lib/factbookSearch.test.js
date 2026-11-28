@@ -14,13 +14,24 @@ test('grammar requests have their own voice route',()=>{
 });
 test('grammar catalogue keeps real IDs and ranks basic chapters first',()=>{
  assert.equal(FACTBOOK_COVERAGE.videos,351);
- assert.equal(FACTBOOK_COVERAGE.examples,20);
+ assert.ok(FACTBOOK_COVERAGE.examples>=150);
+ assert.equal(FACTBOOK_COVERAGE.renderedPages,1851);
+ assert.equal(FACTBOOK_COVERAGE.fullReviewComplete,false);
  for(const [q,chapter] of [['仮定法',10],['家庭法',10],['関係詞',9],['形容詞',15],['副詞',16]]){
   const result=searchFactbook(q);
   assert.ok(result.total>0,q);
   assert.equal(result.results[0].chapter,chapter,q);
  }
  assert.equal(searchFactbook('主語は何か').results[0].number,1);
+});
+test('visually reviewed variants, phrases and morphology are searchable',()=>{
+ const r=searchFactbook('I know the girl Dave likes.');
+ assert.equal(r.results[0].number,169);
+ assert.ok(r.results[0].examples.some(e=>e.en==='I know the girl Dave likes.'));
+ assert.ok(searchFactbook('call back').results.some(v=>v.number===23));
+ assert.ok(searchFactbook('present participle').results.some(v=>v.chapter===7));
+ const noMatch=searchFactbook('The movie made me cry.');
+ assert.ok(noMatch.unlinkedExamples.some(e=>e.pages.includes(157)));
 });
 test('source example queries work without inventing examples',()=>{
  const r=searchFactbook('My American friend loves natto.');
