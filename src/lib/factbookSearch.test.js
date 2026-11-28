@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseGrammarCommand} from './grammarCommand.js';
 import {parseVoice,extractWake} from './voice.js';
-import {FACTBOOK_COVERAGE,searchFactbook} from './factbookSearch.js';
+import {FACTBOOK_COVERAGE,FACTBOOK_BROWSE_CHAPTERS,browseFactbook,searchFactbook} from './factbookSearch.js';
 
 test('grammar requests have their own voice route',()=>{
  for(const q of ['関係詞がわからない','家庭法を教えて','主語は何か','現在分詞','形容詞','副詞','show me present participle','英文法動画で natto']){
@@ -39,4 +39,19 @@ test('source example queries work without inventing examples',()=>{
  assert.ok(r.results[0].examples.some(e=>e.pages.includes(18)&&e.tokens.some(t=>t.lemma==='love')));
  assert.equal(searchFactbook('natto').results[0].number,3);
  assert.equal(searchFactbook('zzzz_unregistered_search').total,0);
+});
+test('category browser includes every indexed video exactly once and every numbered lesson has a topic',()=>{
+ const all=FACTBOOK_BROWSE_CHAPTERS.flatMap(c=>browseFactbook(c.chapter));
+ assert.equal(FACTBOOK_BROWSE_CHAPTERS.length,19);
+ assert.equal(all.length,351);
+ assert.equal(new Set(all.map(v=>v.id)).size,351);
+ for(const chapter of FACTBOOK_BROWSE_CHAPTERS.filter(c=>c.chapter)){
+  const chapterVideos=browseFactbook(chapter.chapter);
+  assert.equal(chapter.count,chapterVideos.length);
+  const topicVideos=chapter.topics.flatMap(t=>browseFactbook(chapter.chapter,t));
+  assert.deepEqual(new Set(topicVideos.map(v=>v.id)),new Set(chapterVideos.map(v=>v.id)));
+ }
+ const relation=browseFactbook(9,FACTBOOK_BROWSE_CHAPTERS.find(c=>c.chapter===9).topics[1]);
+ assert.ok(relation.every(v=>v.number===169));
+ assert.ok(relation.some(v=>v.examples.length>=3));
 });

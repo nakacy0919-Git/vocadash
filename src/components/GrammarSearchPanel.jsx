@@ -1,31 +1,73 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {FACTBOOK_CHAPTERS,FACTBOOK_COVERAGE,searchFactbook} from '../lib/factbookSearch.js';
+import {createPortal} from 'react-dom';
+import {FACTBOOK_BROWSE_CHAPTERS,FACTBOOK_COVERAGE,browseFactbook,searchFactbook} from '../lib/factbookSearch.js';
 import './GrammarSearchPanel.css';
 
-const prompts=['主語','関係詞','現在分詞','仮定法','形容詞','副詞','前置詞','現在完了'];
-export default function GrammarSearchPanel({initialQuery='',onClose}){
- const [query,setQuery]=useState(initialQuery),[chapter,setChapter]=useState(''),[limit,setLimit]=useState(15),[selected,setSelected]=useState(null);
- const searchRef=useRef(null);
- const result=useMemo(()=>searchFactbook(query,{chapter:chapter?Number(chapter):null,limit}),[query,chapter,limit]);
- const choose=q=>{setQuery(q);setLimit(15);setSelected(null);setChapter('');};
- useEffect(()=>{searchRef.current?.focus();const prior=document.activeElement;const key=e=>{if(e.key==='Escape')onClose();};document.addEventListener('keydown',key);return()=>{document.removeEventListener('keydown',key);if(prior instanceof HTMLElement)prior.focus();};},[]);
- const clip=v=>v.examples?.filter(e=>e.textVerification==='visual')||[];
- const example=e=><details key={e.id}><summary>{e.exampleType==='counterexample'?'誤用例：':''}{e.en}</summary>{e.ja&&<p>{e.ja}{e.translationStatus==='authored_translation'&&'（参考訳）'}</p>}<p>構文：{e.structure}</p>{e.tags?.length>0&&<p>{e.tags.join('・')}</p>}{e.roles&&<p>{Object.entries(e.roles).filter(([,p])=>p.length).map(([r,p])=>`${r}: ${p.join(' / ')}`).join(' · ')}</p>}{!!e.phrases?.length&&<p>フレーズ：{e.phrases.join(' / ')}</p>}<div className="fb-grammar-tokens">{e.tokens.map((t,i)=><span key={i}><b>{t.surface}</b><small>{t.lemma||t.lemmas?.join('/')||'原形未確認'} · {t.pos} · {t.role}</small></span>)}</div><small>出典：PDF {e.pages.join('・')}ページ。品詞・構文は分析候補。{e.videoIds?.length?'動画との対応はタイトルによる候補。':'動画との対応未確認。'}</small></details>;
- return <div className="fb-grammar-backdrop" onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
- <section role="dialog" aria-modal="true" aria-labelledby="fb-grammar-title" className="fb-grammar">
-   <header className="fb-grammar-header"><div><small>VOCADASH · DASH ASSISTANT</small><h2 id="fb-grammar-title">Grammar Search</h2><p>FACTBOOK · 英文法をイメージで理解する</p></div><button type="button" onClick={onClose} aria-label="英文法検索を閉じる">×</button></header>
-   <div className="fb-grammar-search"><label htmlFor="fb-query">文法・英文・語彙・フレーズで検索</label><input id="fb-query" ref={searchRef} value={query} onChange={e=>{setQuery(e.target.value);setLimit(15);setSelected(null);}} placeholder="例：関係詞 / present participle / natto" autoComplete="off"/>
-   <div className="fb-grammar-chips">{prompts.map(q=><button type="button" key={q} onClick={()=>choose(q)} aria-pressed={query===q}>{q}</button>)}</div>
-   <label htmlFor="fb-chapter">章で絞り込み</label><select id="fb-chapter" value={chapter} onChange={e=>{setChapter(e.target.value);setLimit(15);setSelected(null);}}><option value="">すべての章</option>{FACTBOOK_CHAPTERS.map(c=><option key={c.chapter} value={c.chapter}>Chapter {c.chapter} · {c.category}</option>)}</select>
-   <small className="fb-grammar-meta">動画索引 {FACTBOOK_COVERAGE.videos} 本 · 画像確認済み英文 {FACTBOOK_COVERAGE.examples} 件 · OCR {FACTBOOK_COVERAGE.renderedPages||0}/{FACTBOOK_COVERAGE.sourcePages} ページ（確認継続中）</small></div>
-   {selected&&<section className="fb-grammar-player"><div><strong>{selected.title}</strong><button type="button" onClick={()=>setSelected(null)}>閉じる</button></div><iframe title={selected.title} src={'https://www.youtube-nocookie.com/embed/'+selected.id+'?rel=0'} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/><a href={selected.url} target="_blank" rel="noopener noreferrer">YouTubeで見る（埋め込み再生できない場合）</a></section>}
-   <div className="fb-grammar-count" role="status"><strong>{result.total} 件</strong><span>関連度順 · 基礎テーマを優先</span></div>
-   <div className="fb-grammar-results">
-   {!result.results.length&&<p className="fb-grammar-empty">該当する動画は現在の索引にありません。別の文法名や語彙で検索してください。</p>}
-   {result.results.map(v=><article key={v.id} className="fb-grammar-card"><button type="button" className="fb-grammar-thumb" onClick={()=>setSelected(v)} aria-label={v.title+'を再生'}><img loading="lazy" alt="" src={'https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'}/><span>▶</span></button><div className="fb-grammar-info"><small>{v.chapter?'Chapter '+v.chapter+' · ':''}{v.number?'No. '+String(v.number).padStart(3,'0'):v.kind}</small><h3><button type="button" onClick={()=>setSelected(v)}>{v.title}</button></h3><p>{v.reason}</p>{clip(v).slice(0,5).map(example)}{!clip(v).length&&<small>動画タイトルに基づく候補 · 例文未照合</small>}</div></article>)}
-   {!!result.unlinkedExamples?.length&&<section className="fb-grammar-info"><h3>PDF例文（動画対応未確認）</h3>{result.unlinkedExamples.map(example)}</section>}
-   </div>
-   {result.results.length<result.total&&limit<100&&<button type="button" className="fb-grammar-more" onClick={()=>setLimit(v=>Math.min(100,v+15))}>さらに表示</button>}
-   <footer className="fb-grammar-footer">英文はPDFから確認できたもののみ表示。未確認の例文は生成しません。<br/><button type="button" onClick={onClose}>Dashへ戻る</button></footer>
- </section></div>;
+const chapterIcons=['S V O','TENSE','CAN','BE + PP','TO','-ING','V-ING','AS / THAN','WHO','IF','NOT','WH?','!','NOUN','ADJ','ADV','IN / ON','AND'];
+const roles={S:'主語',V:'動詞',O:'目的語',C:'補語',M:'修飾語'};
+const labelNo=v=>v.number?`No. ${String(v.number).padStart(3,'0')}`:v.kind;
+function windowSize(){return {width:window.innerWidth,height:window.innerHeight};}
+function useWindowSize(){const [size,setSize]=useState(windowSize);useEffect(()=>{const update=()=>setSize(windowSize());window.addEventListener('resize',update);return()=>window.removeEventListener('resize',update);},[]);return size;}
+function pageLayout(width,height,mode){
+ const small=width<650,short=height<540;
+ if(mode==='chapters')return {cols:small?2:width<1000?4:5,rows:short?2:small?(height<740?4:5):height<690?3:width<1000&&height>=900?5:4};
+ return {cols:small?2:width<900?3:width<1450?4:5,rows:short?1:small?(height<730?2:3):height<600?1:2};
+}
+function Pager({page,total,size,onPage,label='ページ'}){
+ const count=Math.max(1,Math.ceil(total/size));
+ return <div className="fb-pager"><button type="button" onClick={()=>onPage(page-1)} disabled={page<=0} aria-label="前のページ">‹</button><span><strong>{page+1}</strong> / {count} {label} <small>　{total?`${page*size+1}–${Math.min((page+1)*size,total)} / ${total}`:'0 件'}</small></span><button type="button" onClick={()=>onPage(page+1)} disabled={page+1>=count} aria-label="次のページ">›</button></div>;
+}
+function Thumb({video,onClick,active=false,compact=false}){
+ return <button type="button" className={`fb-video-card${compact?' fb-video-mini':''}${active?' is-active':''}`} onClick={onClick} aria-label={`${video.title} を見る`} aria-current={active?'true':undefined}>
+  <div className="fb-video-image"><div className="fb-thumbnail-fallback" aria-hidden="true"><span>{video.chapter?chapterIcons[video.chapter-1]:'FACTBOOK'}</span><small>{labelNo(video)}</small></div><img alt="" loading="lazy" src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`} onError={e=>{e.currentTarget.style.visibility='hidden';}}/><span className="fb-play-mark" aria-hidden="true"/>{active&&<b className="fb-playing">選択中</b>}</div>
+  <div className="fb-video-caption"><small>{labelNo(video)}{video.chapter?` · CH ${video.chapter}`:''}</small><strong>{video.title}</strong>{!compact&&<span>{video.examples?.length?`${video.examples.length} 例文`:'動画解説'}</span>}</div>
+ </button>;
+}
+function LessonDetail({video}){
+ const [exampleIndex,setExampleIndex]=useState(0),[tab,setTab]=useState('sentence'),[wordPage,setWordPage]=useState(0);
+ const examples=video.examples||[],example=examples[exampleIndex],tokens=example?.tokens||[];
+ const step=n=>{setExampleIndex(n);setWordPage(0);};
+ return <aside className="fb-detail" aria-label="例文と詳細情報">
+  <header className="fb-detail-head"><div><span>LESSON NOTES</span><h3>例文・文法解説</h3></div><small>{labelNo(video)}</small></header>
+  {example?<><div className="fb-example-nav"><span>例文 {exampleIndex+1} / {examples.length}</span><div><button aria-label="前の例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></div></div>
+   <div className="fb-detail-tabs" role="tablist"><button role="tab" aria-selected={tab==='sentence'} onClick={()=>setTab('sentence')}>例文・構文</button><button role="tab" aria-selected={tab==='words'} onClick={()=>setTab('words')}>語彙・品詞</button></div>
+   <div className="fb-detail-content" role="tabpanel">
+    {tab==='sentence'?<><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>
+     <section className="fb-detail-section"><h4>文の構造 <b>{example.structure||'—'}</b></h4><div className="fb-roles">{Object.entries(example.roles||{}).filter(([,phrases])=>phrases.length).map(([role,phrases])=><div key={role} className={`fb-role fb-role-${role}`}><span>{role} · {roles[role]||role}</span><strong>{phrases.join(' / ')}</strong></div>)}</div></section>
+     {!!example.tags?.length&&<section className="fb-detail-section"><h4>文法ポイント</h4><div className="fb-tags">{example.tags.map(tag=><span key={tag}>{tag}</span>)}</div></section>}
+     {!!example.phrases?.length&&<section className="fb-detail-section"><h4>重要フレーズ</h4><p>{example.phrases.join(' · ')}</p></section>}
+    </>:<><div className="fb-example fb-example-small"><p lang="en">{example.en}</p></div><div className="fb-word-table"><div className="fb-word-header"><span>単語・原形</span><span>品詞 / 文要素</span></div>{tokens.slice(wordPage*5,(wordPage+1)*5).map((t,i)=><div className="fb-word-row" key={`${wordPage}-${i}`}><span><b>{t.surface}</b><small>{t.lemma||t.lemmas?.join(' / ')||'原形未確認'}</small></span><span>{t.pos}<small>{t.role}</small></span></div>)}</div><Pager page={wordPage} total={tokens.length} size={5} onPage={setWordPage} label="語彙"/></>}
+   </div><footer className="fb-detail-source">PDF {example.pages?.join('・')}ページ · {example.videoMatchStatus==='topic_candidate'?'動画との対応候補':'PDF確認済み'} · 品詞・構文は解析情報</footer>
+  </>:<div className="fb-detail-content fb-notes-unavailable"><div className="fb-note-symbol">Aa</div><h4>{video.title}</h4><p>{video.summary||'この動画の例文は現在照合中です。動画の解説を視聴できます。'}</p><small>確認できた例文のみを掲載します。</small></div>}
+ </aside>;
+}
+
+export default function GrammarSearchPanel({initialQuery='',onClose,closeLabel='⌂ ホーム'}){
+ const {width,height}=useWindowSize(),initial=initialQuery.trim();
+ const [view,setView]=useState(initial?'gallery':'chapters'),[chapter,setChapter]=useState(null),[topic,setTopic]=useState(null),[query,setQuery]=useState(initial),[page,setPage]=useState(0),[selectedId,setSelectedId]=useState(null),[expanded,setExpanded]=useState(false);
+ const dialogRef=useRef(null),playerRef=useRef(null),closeRef=useRef(onClose);closeRef.current=onClose;
+ const layout=pageLayout(width,height,view==='chapters'?'chapters':'gallery'),size=layout.cols*layout.rows;
+ const selectedChapter=FACTBOOK_BROWSE_CHAPTERS.find(c=>c.chapter===chapter);
+ const videos=useMemo(()=>query?searchFactbook(query,{limit:FACTBOOK_COVERAGE.videos}).results:chapter===null?[]:browseFactbook(chapter,topic),[query,chapter,topic]);
+ const list=view==='chapters'?FACTBOOK_BROWSE_CHAPTERS:videos;
+ const safePage=Math.min(page,Math.max(0,Math.ceil(list.length/size)-1)),visible=list.slice(safePage*size,(safePage+1)*size);
+ const activeIndex=videos.findIndex(v=>v.id===selectedId),selected=videos[activeIndex];
+ useEffect(()=>{const prior=document.activeElement;dialogRef.current?.focus();const overflow=document.body.style.overflow;document.body.style.overflow='hidden';const onKey=e=>{if(e.key==='Escape'&&!document.fullscreenElement)closeRef.current();if(e.key==='Tab'){const items=[...dialogRef.current.querySelectorAll('button:not([disabled]),select,a[href],iframe')].filter(el=>el.getClientRects().length);if(!items.length)return;const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialogRef.current)){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};document.addEventListener('keydown',onKey);return()=>{document.body.style.overflow=overflow;document.removeEventListener('keydown',onKey);prior?.focus?.();};},[]);
+ useEffect(()=>{if(page!==safePage)setPage(safePage);},[page,safePage]);
+ function chapters(){setView('chapters');setPage(0);setQuery('');setChapter(null);setTopic(null);setSelectedId(null);setExpanded(false);}
+ function chooseChapter(c){setChapter(c.chapter);setQuery('');setTopic(null);setPage(0);setView('gallery');}
+ function selectVideo(v){setSelectedId(v.id);setView('player');setExpanded(false);}
+ function changeVideo(index){if(index<0||index>=videos.length)return;setSelectedId(videos[index].id);setPage(Math.floor(index/size));}
+ function gallery(){if(activeIndex>=0)setPage(Math.floor(activeIndex/size));setView('gallery');setSelectedId(null);setExpanded(false);}
+ async function fullScreen(){if(expanded){setExpanded(false);return;}const el=playerRef.current;try{if(el?.requestFullscreen){await el.requestFullscreen();return;}if(el?.webkitRequestFullscreen){el.webkitRequestFullscreen();return;}}catch{/* fallback to in-app theater */}setExpanded(true);}
+ const title=selectedChapter?.category||(query?`「${query}」`:'文法カテゴリー');
+ const miniSize=width<650?2:width<1000?3:5,miniStart=Math.floor(Math.max(0,activeIndex)/miniSize)*miniSize;
+ return createPortal(<div className="fb-grammar-backdrop">
+  <section className={`fb-grammar fb-view-${view}${expanded?' fb-expanded':''}`} role="dialog" aria-modal="true" aria-labelledby="fb-grammar-title" ref={dialogRef} tabIndex={-1}>
+   <header className="fb-grammar-header"><div className="fb-brand"><span className="fb-brand-icon" aria-hidden="true">F</span><div><small>VOCADASH · FACTBOOK</small><h2 id="fb-grammar-title">Grammar Library <span>英文法動画</span></h2></div></div><div className="fb-header-controls"><span className="fb-library-count">{FACTBOOK_COVERAGE.videos} videos</span><button className="fb-home" onClick={onClose} aria-label={closeLabel==='⌂ ホーム'?'VocaDashホームへ戻る':closeLabel}>{closeLabel}</button></div></header>
+   <nav className="fb-breadcrumb" aria-label="現在の場所"><button onClick={chapters} aria-current={view==='chapters'?'page':undefined}>全カテゴリー</button>{view!=='chapters'&&<><span>›</span><button onClick={gallery} aria-current={view==='gallery'?'page':undefined}>{title}</button></>}{view==='player'&&selected&&<><span>›</span><b>{labelNo(selected)}</b></>}</nav>
+   {view==='chapters'?<><div className="fb-section-heading"><div><h3>英文法のカテゴリー</h3><p>学びたい文法を選ぶだけで解説動画を一覧表示。</p></div><b>18 CHAPTERS</b></div><div className="fb-chapter-grid" style={{'--cols':layout.cols,'--rows':layout.rows}}>{visible.map(c=><button key={c.chapter} className="fb-chapter-card" onClick={()=>chooseChapter(c)}><span className="fb-chapter-icon" aria-hidden="true">{c.chapter?chapterIcons[c.chapter-1]:'＋'}</span><div><small>{c.chapter?`CHAPTER ${String(c.chapter).padStart(2,'0')}`:'EXTRAS'}</small><strong>{c.category}</strong><span>{c.count} 本 · 動画を見る ›</span></div></button>)}</div><Pager page={safePage} total={list.length} size={size} onPage={setPage}/></>:view==='gallery'?<><div className="fb-section-heading"><div><h3>{title}</h3><p>{videos.length} 本の動画から選択</p></div>{selectedChapter?.topics?.length>0&&<label className="fb-topic-picker"><span>詳細カテゴリー</span><select value={topic?.start??'all'} onChange={e=>{setTopic(selectedChapter.topics.find(t=>String(t.start)===e.target.value)||null);setPage(0);}}><option value="all">すべてのテーマ</option>{selectedChapter.topics.map(t=><option key={t.start} value={t.start}>{t.label}（{browseFactbook(chapter,t).length}本）</option>)}</select></label>}</div>
+   {!!selectedChapter?.topics?.length&&<div className="fb-topic-chips"><button aria-pressed={!topic} onClick={()=>{setTopic(null);setPage(0);}}>すべて</button>{selectedChapter.topics.map(t=><button key={t.start} aria-pressed={topic?.start===t.start} onClick={()=>{setTopic(t);setPage(0);}}>{t.label}</button>)}</div>}
+   <div className="fb-video-grid" style={{'--cols':layout.cols,'--rows':layout.rows}}>{visible.map(v=><Thumb key={v.id} video={v} onClick={()=>selectVideo(v)}/>)}{!visible.length&&<p className="fb-empty">該当する動画がありません。カテゴリーを選び直してください。</p>}</div><Pager page={safePage} total={list.length} size={size} onPage={setPage}/></>:selected?<><div className="fb-theater"><section className="fb-player-column"><div className="fb-lesson-title"><div><small>{labelNo(selected)}{selected.chapter?` · CHAPTER ${selected.chapter}`:''}</small><h3>{selected.title}</h3></div><button onClick={fullScreen} aria-label={expanded?'通常表示に戻る':'動画を全画面にする'}>{expanded?'縮小':'⛶ 全画面'}</button></div><div className="fb-video-frame" ref={playerRef}><iframe key={selected.id} title={selected.title} src={`https://www.youtube-nocookie.com/embed/${selected.id}?rel=0`} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/></div><div className="fb-player-actions"><button onClick={gallery}>‹ 動画一覧</button><a href={selected.url} target="_blank" rel="noopener noreferrer">YouTubeで見る ↗</a><span>{activeIndex+1} / {videos.length}</span></div></section><LessonDetail key={selected.id} video={selected}/></div><div className="fb-lesson-strip"><button onClick={()=>changeVideo(activeIndex-1)} disabled={activeIndex<=0} aria-label="前の動画">‹</button><div className="fb-mini-grid" style={{'--mini-cols':miniSize}}>{videos.slice(miniStart,miniStart+miniSize).map(v=><Thumb key={v.id} video={v} compact active={v.id===selectedId} onClick={()=>changeVideo(videos.findIndex(x=>x.id===v.id))}/>)}</div><button onClick={()=>changeVideo(activeIndex+1)} disabled={activeIndex+1>=videos.length} aria-label="次の動画">›</button></div></>:null}
+  </section></div>,document.body);
 }

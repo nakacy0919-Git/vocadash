@@ -12,6 +12,7 @@ import {applyMemoryAttempt,memorySnapshot,quizMemoryAttempt,universeMemoryAttemp
 import ReadingPractice from './components/ReadingPractice';
 import VocaUniverse from './components/VocaUniverse';
 import VoiceControl from './components/VoiceControl';
+import GrammarSearchPanel from './components/GrammarSearchPanel.jsx';
 import QuizStudio from './components/QuizStudio';
 import LearningSpace from './components/LearningSpace';
 import {lookupUniverse} from './lib/universe';
@@ -254,6 +255,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
   const [quizStudioOpen,setQuizStudioOpen]=useState(false);
   const [quizStudioWord,setQuizStudioWord]=useState('');
   const [dashboardOpen, setDashboardOpen] = useState(true);
+  const [grammarOpen,setGrammarOpen]=useState(false);
   const [homeCategory,setHomeCategory]=useState(null);
   const goCategory=group=>{setDashboardOpen(true);setQuizStudioOpen(false);setHomeCategory({group,stamp:Date.now()});};
   const [advancedOpen, setAdvancedOpen] = useState(false);
@@ -536,7 +538,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
       </header>
       <div className="vd-page">
         {quizStudioOpen ? <QuizStudio initialLevel={course.id.startsWith('draft-')?course.short:'B1'} initialWord={quizStudioWord} sound={store.settings.sound} onFeedback={correct=>playQuizFeedbackSound(correct,store.settings.sound)} onClose={()=>setQuizStudioOpen(false)} onAttempt={attempt=>storeExternalAttempt(quizMemoryAttempt(attempt))}/> : dashboardOpen ? (
-          <LearningSpace catalog={CATALOG} selection={selection} onStart={startGuided} onVocaSheet={()=>{pendingMode.current=null;resetCard();setAutoplay(false);setDashboardOpen(false);setMode('vocasheet');}}
+          <LearningSpace catalog={CATALOG} selection={selection} onStart={startGuided} onVocaSheet={()=>{pendingMode.current=null;resetCard();setAutoplay(false);setDashboardOpen(false);setMode('vocasheet');}} onGrammar={()=>{setAutoplay(false);stopAudio();setGrammarOpen(true);}}
             onQuizStudio={()=>{resetCard();setAutoplay(false);setQuizStudioWord('');setQuizStudioOpen(true);}} onResume={()=>{setMissionScope(null);setReturnToLibrary(false);startMode('fast-resume');}} onLibrary={()=>startMode(course.id==='regular'?'periodic':'library')} onSettings={()=>setAdvancedOpen(true)}
             courseLabel={course.label} unitLabel={unit.label} stats={stats} today={today}
             totalAnswers={store.totalAnswers} allLearned={Object.values(store.records).filter(r=>r?.seen>0||r?.readingLastAt||r?.memory?.attempts>0).length}
@@ -697,7 +699,8 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
         {!dashboardOpen&&<footer className="vd-footer">VocaDash · Built for focused learning <span>学習データはこのブラウザ内に保存されます。端末間同期はありません。</span></footer>}
       </div>
     </main>
-    <VoiceControl voiceDock={voiceDock} current={current} words={words} universeOpen={Boolean(universeEntry)} onOpenUniverse={openUniverse} onAppCommand={voiceAppCommand} loadCourseWords={voiceCourseSearch} resolveVocabulary={resolveVocabulary} searchAll={searchAll} dashboardOpen={dashboardOpen||mode==='library'} suspended={mode==='reading'&&!dashboardOpen}/>
+    <VoiceControl voiceDock={voiceDock} current={current} words={words} universeOpen={Boolean(universeEntry)} onOpenUniverse={openUniverse} onAppCommand={voiceAppCommand} loadCourseWords={voiceCourseSearch} resolveVocabulary={resolveVocabulary} searchAll={searchAll} dashboardOpen={dashboardOpen||mode==='library'} suspended={grammarOpen||(mode==='reading'&&!dashboardOpen)}/>
+    {grammarOpen&&<GrammarSearchPanel onClose={()=>setGrammarOpen(false)}/>}
     {universeEntry && <VocaUniverse onFeedback={correct=>playQuizFeedbackSound(correct,store.settings.sound)} records={store.records} memoryAdapter={universeMemoryAdapter} onProfileWarp={()=>{stopUniverseLaunchSound();playProfileWarp(store.settings.universeSound!==false);}} onCancelProfileWarp={cancelProfileWarp} onWarp={()=>playUniverseLaunchSound(store.settings.universeSound!==false)} voiceDockRef={setVoiceDock} initialFilter={universeInitialFilter} entry={universeEntry} words={words} resolveVocabulary={resolveVocabulary} onPractice={word=>{resetCard();setAutoplay(false);stopUniverseLaunchSound();setUniverseEntry(null);setQuizStudioWord(word);setDashboardOpen(true);setQuizStudioOpen(true);}} onClose={()=>{stopUniverseLaunchSound();stopAudio();setUniverseEntry(null);}} onSpeak={item=>speak(item)} sound={store.settings.sound} effects={store.settings.universeSound!==false} onToggleEffects={()=>{const next=store.settings.universeSound===false;setSetting("universeSound",next);if(next)playUniverseLaunchSound(true);else stopUniverseLaunchSound();}}/>}
     {quizReviewOpen && (mode === 'quiz' || mode === 'listening') && current && (
       <div className="vd-quiz-review-backdrop">
