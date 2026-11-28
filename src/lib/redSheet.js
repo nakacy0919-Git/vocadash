@@ -42,8 +42,18 @@ export function paperFilmClip(rect,viewport,paper){
 const irregular={be:['am','is','are','was','were','been','being'],go:['goes','went','gone','going'],do:['does','did','done','doing'],have:['has','had','having'],make:['made','making'],take:['took','taken','taking'],get:['got','gotten','getting'],see:['saw','seen','seeing'],come:['came','coming'],run:['ran','running'],write:['wrote','written','writing'],speak:['spoke','spoken','speaking'],give:['gave','given','giving'],eat:['ate','eaten','eating'],know:['knew','known','knowing'],think:['thought'],buy:['bought'],bring:['brought'],teach:['taught'],find:['found'],keep:['kept'],leave:['left'],feel:['felt'],say:['said'],tell:['told'],read:['read'],put:['putting'],set:['setting'],begin:['began','begun','beginning'],swim:['swam','swum','swimming'],lie:['lay','lain','lying'],die:['dying'],child:['children'],man:['men'],woman:['women'],person:['people'],foot:['feet'],tooth:['teeth'],mouse:['mice']};
 const escapeRx=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
 export function targetParts(sentence,word){
- const text=String(sentence||''),target=String(word||'').trim().toLowerCase();
+ const text=String(sentence||''),normalized=text.replace(/[’‘]/g,"'"),target=String(word||'').trim().toLowerCase().replace(/[’‘]/g,"'");
  if(!target)return [{text,target:false}];
+ // Suffix entries (e.g. 'm, 're, n't) occur inside a contracted word.
+ // Match only the suffix, preserving the original apostrophe and casing.
+ const suffixes={"am":"'m","are":"'re","have":"'ve","will":"'ll","not":"n't"};
+ const explicit=/^(?:'(?:m|re|s|ve|ll|d)|n't)$/.test(target);
+ const suffix=explicit?target:suffixes[target];
+ const hits=[];
+ if(suffix){
+  const rx=new RegExp("([A-Za-z])("+escapeRx(suffix)+")(?![A-Za-z0-9'])","gi");
+  for(const m of normalized.matchAll(rx))hits.push([m.index+m[1].length,m.index+m[0].length]);
+ }
  const [first,...rest]=target.split(/\s+/),forms=new Set([first,...(irregular[first]||[])]);
  if(/^[a-z]+$/.test(first)){
   forms.add(first+'s');forms.add(first+'ed');forms.add(first+'ing');
@@ -54,8 +64,10 @@ export function targetParts(sentence,word){
  }
  const alternatives=[...forms].sort((a,b)=>b.length-a.length).map(escapeRx).join('|');
  const pattern='(^|[^A-Za-z0-9])((?:'+alternatives+')'+(rest.length?'\\s+'+rest.map(escapeRx).join('\\s+'):'')+')(?![A-Za-z0-9])';
+ if(!explicit)for(const m of normalized.matchAll(new RegExp(pattern,'gi'))){const start=m.index+m[1].length;hits.push([start,start+m[2].length]);}
+ hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
  const result=[];let cursor=0;
- for(const m of text.matchAll(new RegExp(pattern,'gi'))){const start=m.index+m[1].length;if(start>cursor)result.push({text:text.slice(cursor,start),target:false});result.push({text:m[2],target:true});cursor=start+m[2].length;}
+ for(const [start,end] of hits){if(end<=cursor)continue;if(start>cursor)result.push({text:text.slice(cursor,start),target:false});result.push({text:text.slice(Math.max(start,cursor),end),target:true});cursor=end;}
  if(cursor<text.length)result.push({text:text.slice(cursor),target:false});
  return result.length?result:[{text,target:false}];
 }
