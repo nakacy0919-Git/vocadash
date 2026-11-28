@@ -52,6 +52,13 @@ export function bookSchoolMatches(s,school='all'){
  if(school==='high')return ['A2','B1','B2'].includes(s.cefrHeadword)||!!gradeIndex.get(topicKey(s.headword,s.partOfSpeech))?.has('high');
  return false;
 }
+// Treat contractions as an appendix of the selected scope, not its first vocabulary.
+export function bookIsContraction(w){
+ const word=schoolKey(w.headword);
+ return (w.senses||[]).some(s=>/^contraction\.?$/i.test(String(s.partOfSpeech||'').trim()))||
+  /^(?:'(?:m|re|s|ve|ll|d)|n't)$/.test(word)||
+  /^(?:[a-z]+n't|(?:i|you|he|she|it|we|they|there|that|what|who|where|when|how|here|let)'(?:m|re|s|ve|ll|d))$/.test(word);
+}
 export function bookFilter(words,level='all',query='',pos='all',sort='number',topic='all',school='all'){
  const q=String(query||'').trim().normalize('NFKC').toLowerCase();
  const rows=words.flatMap(w=>{
@@ -61,7 +68,8 @@ export function bookFilter(words,level='all',query='',pos='all',sort='number',to
  if(sort==='alpha')rows.sort((a,b)=>a.headword.localeCompare(b.headword,'en')||a.number-b.number);
  if(sort==='level'){const rank=x=>{const n=BOOK_LEVELS.indexOf(x);return n<0?99:n;};rows.sort((a,b)=>rank(a.level)-rank(b.level)||a.number-b.number);}
  if(sort==='pos')rows.sort((a,b)=>bookPos(a.senses[0].partOfSpeech).kind.localeCompare(bookPos(b.senses[0].partOfSpeech).kind)||a.number-b.number);
- return rows;
+ // Stable partition preserves the selected sort within each group and all original IDs/serials.
+ return [...rows.filter(w=>!bookIsContraction(w)),...rows.filter(bookIsContraction)];
 }
 export function bookPage(words,page=0,size=BOOK_PAGE_SIZE){
  const n=Math.max(1,Math.floor(Number(size)||BOOK_PAGE_SIZE)),pages=Math.max(1,Math.ceil(words.length/n)),index=Math.max(0,Math.min(pages-1,Math.floor(Number(page)||0)));
