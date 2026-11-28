@@ -1,6 +1,9 @@
+import {parseGrammarCommand} from './grammarCommand.js';
 // A wake word is recognized only at the start of a final utterance.
 export function extractWake(raw,mode='both') {
  const t=String(raw||'').trim();
+ const jp=t.match(/^(?:ねえ[、\s]*)?(?:(ヘイ)[、\s]*)?ダッシュ[、,:\s]*(.*)$/);
+ if(jp&&(!jp[2]||parseGrammarCommand(jp[2]))){if(mode==='hey'&&!jp[1]||mode==='short'&&jp[1])return null;return {command:jp[2].trim()};}
  const m=t.match(/^(hey[\s,]+)?dash(?:\s+assistant)?\b[\s,.:!?-]*(.*)$/i);
  if(!m)return null;
  if(mode==='hey'&&!m[1]||mode==='short'&&m[1])return null;
@@ -43,7 +46,7 @@ export function normalizeVoiceRequest(raw){
  return text;
 }
 export function parseVoice(raw) {
- const cleaned=normalizeVoiceRequest(raw);const japanese=parseJapaneseVoice(cleaned);if(japanese)return japanese;
+ const cleaned=normalizeVoiceRequest(raw);const grammar=parseGrammarCommand(cleaned);if(grammar)return grammar;const japanese=parseJapaneseVoice(cleaned);if(japanese)return japanese;
  const t=cleaned.replace(/^(?:hey\s+)?dash(?:\s+assistant)?(?:\s+|$)/,'').replace(/^(?:(?:please|thank you|thanks|okay|ok|can you|could you|would you)\s+)+/,'').replace(/\s+(?:please|thank you|thanks)$/,'').trim();
  // Repeated or restarted requests such as "I want to see I want to check builder".
  const repeated=t.match(/^(?:(?:i (?:want|need|would like) to|i'd like to|let me)\s+)(?:(?:see|check|show me|look up|expand)\s+)?((?:i (?:want|need|would like) to|i'd like to|let me)\s+.+)$/);
@@ -130,7 +133,7 @@ export function routeVoice(alternatives,phase,{universeOpen=false,candidates=[]}
  for(const t of texts){
   const wake=extractWake(t);if(wake)return {kind:'wake',command:wake.command};
   const parsed=parseVoice(t);
-  if(parsed.kind==='stop'||(universeOpen&&(['back','dashHome','close','examples','meaning','previous','pageBack','next','read','map','list'].includes(parsed.kind)||opensVoiceUniverse(parsed.kind,parsed.value))))return {kind:'command',command:t};
+  if(parsed.kind==='stop'||(universeOpen&&parsed.kind==='grammar')||(universeOpen&&(['back','dashHome','close','examples','meaning','previous','pageBack','next','read','map','list'].includes(parsed.kind)||opensVoiceUniverse(parsed.kind,parsed.value))))return {kind:'command',command:t};
   if(phase==='active'&&parsed.kind!=='unknown')return {kind:'command',command:t};
   const choice=voiceCandidateChoice(t,candidates);
   if(choice)return {kind:'command',command:voiceCandidateCommand(choice)};
@@ -218,7 +221,7 @@ export function speculativeVoiceWord(raw){
  return word.toLowerCase();
 }
 export function supersedesVoiceLookup(kind,value,universeOpen){
- return isUrgentVoiceNavigation(kind,universeOpen)||opensVoiceUniverse(kind,value)||kind==='back';
+ return isUrgentVoiceNavigation(kind,universeOpen)||opensVoiceUniverse(kind,value)||kind==='back'||kind==='grammar';
 }
 
 // Example commands can prefetch their target independently of the final command dispatch.
