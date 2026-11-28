@@ -1,0 +1,3614 @@
+{
+  "source": "Factbook PDF.pdf",
+  "coverage": "20 visually reviewed examples + 9 legible text-layer records. Not the complete PDF. Phrases and grammatical annotations are analytical, not a verbatim source taxonomy. Text-layer-only records are not video-linked.",
+  "examples": [
+    {
+      "id": "fb-example-1",
+      "number": 1,
+      "chapter": 1,
+      "en": "I like English",
+      "ja": "わたしは英語が好きです",
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "structure": "SVO",
+      "tags": [
+        "主語",
+        "述語",
+        "一般動詞",
+        "現在形",
+        "他動詞"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "English",
+          "lemma": "English",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "like English"
+      ]
+    },
+    {
+      "id": "fb-example-2",
+      "number": 2,
+      "chapter": 1,
+      "en": "To make friends is not easy.",
+      "ja": "友だちを作るのは簡単ではない。",
+      "pages": [
+        9,
+        14
+      ],
+      "structure": "SVC",
+      "tags": [
+        "主語",
+        "to不定詞",
+        "名詞的用法",
+        "否定",
+        "形容詞",
+        "make friends"
+      ],
+      "tokens": [
+        {
+          "surface": "To",
+          "lemma": "to",
+          "pos": "不定詞マーカー",
+          "role": "S"
+        },
+        {
+          "surface": "make",
+          "lemma": "make",
+          "pos": "動詞",
+          "role": "S"
+        },
+        {
+          "surface": "friends",
+          "lemma": "friend",
+          "pos": "名詞",
+          "role": "S"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "pos": "副詞",
+          "role": "否定"
+        },
+        {
+          "surface": "easy",
+          "lemma": "easy",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "to make friends",
+        "make friends",
+        "not easy"
+      ]
+    },
+    {
+      "id": "fb-example-3",
+      "number": 3,
+      "chapter": 1,
+      "en": "My American friend loves natto.",
+      "ja": "アメリカ人の友人は，納豆が大好きです。",
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "structure": "SVO",
+      "tags": [
+        "主語",
+        "所有格",
+        "形容詞",
+        "三単現",
+        "現在形"
+      ],
+      "tokens": [
+        {
+          "surface": "My",
+          "lemma": "my",
+          "pos": "限定詞・所有格",
+          "role": "S"
+        },
+        {
+          "surface": "American",
+          "lemma": "American",
+          "pos": "形容詞",
+          "role": "S"
+        },
+        {
+          "surface": "friend",
+          "lemma": "friend",
+          "pos": "名詞",
+          "role": "S"
+        },
+        {
+          "surface": "loves",
+          "lemma": "love",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "natto",
+          "lemma": "natto",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "my American friend",
+        "loves natto"
+      ]
+    },
+    {
+      "id": "fb-example-4",
+      "number": 4,
+      "chapter": 1,
+      "en": "The news made us excited.",
+      "ja": "私たちはそのニュースを聞いてワクワクした。",
+      "pages": [
+        20,
+        21,
+        22
+      ],
+      "structure": "SVOC",
+      "tags": [
+        "無生物主語",
+        "目的語説明型",
+        "使役",
+        "過去形",
+        "過去分詞",
+        "感情を表す形容詞"
+      ],
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "pos": "冠詞",
+          "role": "S"
+        },
+        {
+          "surface": "news",
+          "lemma": "news",
+          "pos": "名詞",
+          "role": "S"
+        },
+        {
+          "surface": "made",
+          "lemma": "make",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "us",
+          "lemma": "we",
+          "pos": "代名詞",
+          "role": "O"
+        },
+        {
+          "surface": "excited",
+          "lemma": "excited",
+          "pos": "形容詞・過去分詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "the news",
+        "made us excited"
+      ]
+    },
+    {
+      "id": "fb-example-5",
+      "number": 4,
+      "chapter": 1,
+      "en": "When we heard the news, we became excited.",
+      "ja": null,
+      "pages": [
+        22
+      ],
+      "structure": "SVC",
+      "tags": [
+        "従属接続詞",
+        "時を表す副詞節",
+        "過去形",
+        "形容詞"
+      ],
+      "tokens": [
+        {
+          "surface": "When",
+          "lemma": "when",
+          "pos": "接続詞",
+          "role": "副詞節"
+        },
+        {
+          "surface": "we",
+          "lemma": "we",
+          "pos": "代名詞",
+          "role": "副詞節S"
+        },
+        {
+          "surface": "heard",
+          "lemma": "hear",
+          "pos": "動詞",
+          "role": "副詞節V"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "pos": "冠詞",
+          "role": "副詞節O"
+        },
+        {
+          "surface": "news",
+          "lemma": "news",
+          "pos": "名詞",
+          "role": "副詞節O"
+        },
+        {
+          "surface": "we",
+          "lemma": "we",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "became",
+          "lemma": "become",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "excited",
+          "lemma": "excited",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "when we heard the news",
+        "heard the news",
+        "became excited"
+      ]
+    },
+    {
+      "id": "fb-example-6",
+      "number": 5,
+      "chapter": 1,
+      "en": "We are happy.",
+      "ja": "私たちは幸せです。",
+      "pages": [
+        27,
+        30
+      ],
+      "structure": "SVC",
+      "tags": [
+        "be動詞",
+        "形容詞",
+        "主格"
+      ],
+      "tokens": [
+        {
+          "surface": "We",
+          "lemma": "we",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "are",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "are happy"
+      ]
+    },
+    {
+      "id": "fb-example-7",
+      "number": 5,
+      "chapter": 1,
+      "en": "I like dogs.",
+      "ja": "私は犬が好きです。",
+      "pages": [
+        29,
+        31
+      ],
+      "structure": "SVO",
+      "tags": [
+        "一般動詞",
+        "現在形",
+        "複数形"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "dogs",
+          "lemma": "dog",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "like dogs"
+      ]
+    },
+    {
+      "id": "fb-example-8",
+      "number": 6,
+      "chapter": 1,
+      "en": "Are you happy?",
+      "ja": null,
+      "pages": [
+        32,
+        34
+      ],
+      "structure": "SVC",
+      "tags": [
+        "疑問文",
+        "be動詞",
+        "倒置",
+        "形容詞"
+      ],
+      "tokens": [
+        {
+          "surface": "Are",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "are you happy"
+      ]
+    },
+    {
+      "id": "fb-example-9",
+      "number": 6,
+      "chapter": 1,
+      "en": "He is not happy.",
+      "ja": null,
+      "pages": [
+        35,
+        37,
+        45
+      ],
+      "structure": "SVC",
+      "tags": [
+        "否定文",
+        "be動詞",
+        "not",
+        "副詞",
+        "形容詞"
+      ],
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "pos": "副詞",
+          "role": "否定"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "not happy"
+      ]
+    },
+    {
+      "id": "fb-example-10",
+      "number": 6,
+      "chapter": 1,
+      "en": "He is happy.",
+      "ja": null,
+      "pages": [
+        36
+      ],
+      "structure": "SVC",
+      "tags": [
+        "肯定文",
+        "be動詞",
+        "形容詞"
+      ],
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "is happy"
+      ]
+    },
+    {
+      "id": "fb-example-11",
+      "number": 6,
+      "chapter": 1,
+      "en": "Do you like dogs?",
+      "ja": "あなたは犬が好きですか？",
+      "pages": [
+        38
+      ],
+      "structure": "SVO",
+      "tags": [
+        "疑問文",
+        "一般動詞",
+        "do",
+        "助動詞"
+      ],
+      "tokens": [
+        {
+          "surface": "Do",
+          "lemma": "do",
+          "pos": "助動詞",
+          "role": "Aux"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "dogs",
+          "lemma": "dog",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "do you like dogs",
+        "like dogs"
+      ]
+    },
+    {
+      "id": "fb-example-12",
+      "number": 6,
+      "chapter": 1,
+      "en": "You like dogs.",
+      "ja": null,
+      "pages": [
+        39
+      ],
+      "structure": "SVO",
+      "tags": [
+        "肯定文",
+        "一般動詞"
+      ],
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "dogs",
+          "lemma": "dog",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "like dogs"
+      ]
+    },
+    {
+      "id": "fb-example-13",
+      "number": 6,
+      "chapter": 1,
+      "en": "I do not like dogs.",
+      "ja": null,
+      "pages": [
+        41,
+        44
+      ],
+      "structure": "SVO",
+      "tags": [
+        "否定文",
+        "do",
+        "助動詞",
+        "not",
+        "副詞"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "pos": "助動詞",
+          "role": "Aux"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "pos": "副詞",
+          "role": "否定"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "dogs",
+          "lemma": "dog",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "do not like",
+        "like dogs"
+      ]
+    },
+    {
+      "id": "fb-example-14",
+      "number": 6,
+      "chapter": 1,
+      "en": "I do like dogs.",
+      "ja": null,
+      "pages": [
+        43
+      ],
+      "structure": "SVO",
+      "tags": [
+        "do",
+        "助動詞",
+        "強調"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "pos": "助動詞",
+          "role": "Aux"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "dogs",
+          "lemma": "dog",
+          "pos": "名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "do like",
+        "like dogs"
+      ]
+    },
+    {
+      "id": "fb-example-15",
+      "number": 7,
+      "chapter": 1,
+      "en": "I am a student.",
+      "ja": null,
+      "pages": [
+        47
+      ],
+      "structure": "SVC",
+      "tags": [
+        "be動詞",
+        "単数",
+        "冠詞"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "am",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "pos": "冠詞",
+          "role": "C"
+        },
+        {
+          "surface": "student",
+          "lemma": "student",
+          "pos": "名詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "a student"
+      ]
+    },
+    {
+      "id": "fb-example-16",
+      "number": 7,
+      "chapter": 1,
+      "en": "You are very kind.",
+      "ja": null,
+      "pages": [
+        47
+      ],
+      "structure": "SVC",
+      "tags": [
+        "be動詞",
+        "形容詞",
+        "副詞",
+        "程度"
+      ],
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "are",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "very",
+          "lemma": "very",
+          "pos": "副詞",
+          "role": "C修飾"
+        },
+        {
+          "surface": "kind",
+          "lemma": "kind",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "very kind"
+      ]
+    },
+    {
+      "id": "fb-example-17",
+      "number": 7,
+      "chapter": 1,
+      "en": "Ken is so smart!",
+      "ja": null,
+      "pages": [
+        47
+      ],
+      "structure": "SVC",
+      "tags": [
+        "be動詞",
+        "三人称単数",
+        "形容詞",
+        "副詞",
+        "程度"
+      ],
+      "tokens": [
+        {
+          "surface": "Ken",
+          "lemma": "Ken",
+          "pos": "固有名詞",
+          "role": "S"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "so",
+          "lemma": "so",
+          "pos": "副詞",
+          "role": "C修飾"
+        },
+        {
+          "surface": "smart",
+          "lemma": "smart",
+          "pos": "形容詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "so smart"
+      ]
+    },
+    {
+      "id": "fb-example-18",
+      "number": 7,
+      "chapter": 1,
+      "en": "Ken and Mary are in the schoolyard.",
+      "ja": null,
+      "pages": [
+        48
+      ],
+      "structure": "SVC",
+      "tags": [
+        "be動詞",
+        "複数主語",
+        "等位接続詞",
+        "前置詞句"
+      ],
+      "tokens": [
+        {
+          "surface": "Ken",
+          "lemma": "Ken",
+          "pos": "固有名詞",
+          "role": "S"
+        },
+        {
+          "surface": "and",
+          "lemma": "and",
+          "pos": "接続詞",
+          "role": "S"
+        },
+        {
+          "surface": "Mary",
+          "lemma": "Mary",
+          "pos": "固有名詞",
+          "role": "S"
+        },
+        {
+          "surface": "are",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "pos": "前置詞",
+          "role": "場所の説明語句"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "pos": "冠詞",
+          "role": "前置詞句"
+        },
+        {
+          "surface": "schoolyard",
+          "lemma": "schoolyard",
+          "pos": "名詞",
+          "role": "前置詞句"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "Ken and Mary",
+        "in the schoolyard"
+      ]
+    },
+    {
+      "id": "fb-example-19",
+      "number": 8,
+      "chapter": 1,
+      "en": "I play soccer at school.",
+      "ja": null,
+      "pages": [
+        52
+      ],
+      "structure": "SVO",
+      "tags": [
+        "現在形",
+        "一般動詞",
+        "前置詞句",
+        "副詞的修飾"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "play",
+          "lemma": "play",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "soccer",
+          "lemma": "soccer",
+          "pos": "名詞",
+          "role": "O"
+        },
+        {
+          "surface": "at",
+          "lemma": "at",
+          "pos": "前置詞",
+          "role": "M"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "pos": "名詞",
+          "role": "M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "play soccer",
+        "at school"
+      ]
+    },
+    {
+      "id": "fb-example-20",
+      "number": 8,
+      "chapter": 1,
+      "en": "My son jogs every morning.",
+      "ja": null,
+      "pages": [
+        53,
+        54,
+        56
+      ],
+      "structure": "SV",
+      "tags": [
+        "三単現",
+        "現在形",
+        "副詞句",
+        "所有格"
+      ],
+      "tokens": [
+        {
+          "surface": "My",
+          "lemma": "my",
+          "pos": "限定詞・所有格",
+          "role": "S"
+        },
+        {
+          "surface": "son",
+          "lemma": "son",
+          "pos": "名詞",
+          "role": "S"
+        },
+        {
+          "surface": "jogs",
+          "lemma": "jog",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "every",
+          "lemma": "every",
+          "pos": "限定詞",
+          "role": "M"
+        },
+        {
+          "surface": "morning",
+          "lemma": "morning",
+          "pos": "名詞",
+          "role": "M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "inferred from slide sequence and video title; playback not verified",
+      "phrases": [
+        "my son",
+        "every morning"
+      ]
+    },
+    {
+      "id": "fb-text-example-1",
+      "number": null,
+      "chapter": 1,
+      "en": "I played soccer yesterday.",
+      "ja": null,
+      "pages": [
+        68
+      ],
+      "structure": "SVO",
+      "tags": [
+        "過去形",
+        "副詞"
+      ],
+      "phrases": [
+        "play soccer"
+      ],
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "played",
+          "lemma": "play",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "soccer",
+          "lemma": "soccer",
+          "pos": "名詞",
+          "role": "O"
+        },
+        {
+          "surface": "yesterday",
+          "lemma": "yesterday",
+          "pos": "副詞",
+          "role": "M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-2",
+      "number": null,
+      "chapter": 1,
+      "en": "I’ll have my sister call you back.",
+      "ja": null,
+      "pages": [
+        206
+      ],
+      "structure": "SVOC",
+      "tags": [
+        "使役動詞",
+        "助動詞",
+        "原形不定詞"
+      ],
+      "phrases": [
+        "have my sister call you back",
+        "call you back",
+        "call back"
+      ],
+      "tokens": [
+        {
+          "surface": "I’ll",
+          "lemma": "I + will",
+          "pos": "代名詞＋助動詞",
+          "role": "S+Aux"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "pos": "限定詞",
+          "role": "O修飾"
+        },
+        {
+          "surface": "sister",
+          "lemma": "sister",
+          "pos": "名詞",
+          "role": "O"
+        },
+        {
+          "surface": "call",
+          "lemma": "call",
+          "pos": "動詞",
+          "role": "C"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "C内O"
+        },
+        {
+          "surface": "back",
+          "lemma": "back",
+          "pos": "副詞",
+          "role": "C内M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-3",
+      "number": null,
+      "chapter": 12,
+      "en": "How much is this? It’s five dollars.",
+      "ja": null,
+      "pages": [
+        1227
+      ],
+      "structure": "疑問文＋SVC",
+      "tags": [
+        "疑問詞",
+        "数量表現",
+        "疑問文",
+        "be動詞"
+      ],
+      "phrases": [
+        "how much",
+        "five dollars"
+      ],
+      "tokens": [
+        {
+          "surface": "How",
+          "lemma": "how",
+          "pos": "副詞",
+          "role": "疑問表現"
+        },
+        {
+          "surface": "much",
+          "lemma": "much",
+          "pos": "数量表現",
+          "role": "疑問表現"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "this",
+          "lemma": "this",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "It’s",
+          "lemma": "it + be",
+          "pos": "代名詞＋動詞",
+          "role": "S+V"
+        },
+        {
+          "surface": "five",
+          "lemma": "five",
+          "pos": "数詞",
+          "role": "C"
+        },
+        {
+          "surface": "dollars",
+          "lemma": "dollar",
+          "pos": "名詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-4",
+      "number": null,
+      "chapter": 14,
+      "en": "If you need any more information, just let me know.",
+      "ja": null,
+      "pages": [
+        1410
+      ],
+      "structure": "条件節＋命令文",
+      "tags": [
+        "条件節",
+        "限定詞",
+        "命令文",
+        "使役動詞"
+      ],
+      "phrases": [
+        "any more information",
+        "let me know"
+      ],
+      "tokens": [
+        {
+          "surface": "If",
+          "lemma": "if",
+          "pos": "接続詞",
+          "role": "従属節"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "従属節S"
+        },
+        {
+          "surface": "need",
+          "lemma": "need",
+          "pos": "動詞",
+          "role": "従属節V"
+        },
+        {
+          "surface": "any",
+          "lemma": "any",
+          "pos": "限定詞",
+          "role": "従属節O"
+        },
+        {
+          "surface": "more",
+          "lemma": "more",
+          "pos": "数量表現",
+          "role": "従属節O"
+        },
+        {
+          "surface": "information",
+          "lemma": "information",
+          "pos": "名詞",
+          "role": "従属節O"
+        },
+        {
+          "surface": "just",
+          "lemma": "just",
+          "pos": "副詞",
+          "role": "M"
+        },
+        {
+          "surface": "let",
+          "lemma": "let",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "me",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "O"
+        },
+        {
+          "surface": "know",
+          "lemma": "know",
+          "pos": "動詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-5",
+      "number": null,
+      "chapter": 14,
+      "en": "Which do you want? I’ll take both.",
+      "ja": null,
+      "pages": [
+        1448
+      ],
+      "structure": "疑問文＋SVO",
+      "tags": [
+        "疑問詞",
+        "助動詞",
+        "限定詞・代名詞"
+      ],
+      "phrases": [
+        "which do you want",
+        "take both"
+      ],
+      "tokens": [
+        {
+          "surface": "Which",
+          "lemma": "which",
+          "pos": "疑問代名詞",
+          "role": "O"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "pos": "助動詞",
+          "role": "Aux"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "want",
+          "lemma": "want",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "I’ll",
+          "lemma": "I + will",
+          "pos": "代名詞＋助動詞",
+          "role": "S+Aux"
+        },
+        {
+          "surface": "take",
+          "lemma": "take",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "both",
+          "lemma": "both",
+          "pos": "代名詞",
+          "role": "O"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-6",
+      "number": null,
+      "chapter": 14,
+      "en": "People always want what they cannot have.",
+      "ja": null,
+      "pages": [
+        1508
+      ],
+      "structure": "SVO",
+      "tags": [
+        "関係代名詞what",
+        "頻度の副詞",
+        "一般の人々を表す名詞"
+      ],
+      "phrases": [
+        "always want",
+        "what they cannot have"
+      ],
+      "tokens": [
+        {
+          "surface": "People",
+          "lemma": "person",
+          "pos": "名詞",
+          "role": "S"
+        },
+        {
+          "surface": "always",
+          "lemma": "always",
+          "pos": "副詞",
+          "role": "M"
+        },
+        {
+          "surface": "want",
+          "lemma": "want",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "what",
+          "lemma": "what",
+          "pos": "関係代名詞",
+          "role": "O節"
+        },
+        {
+          "surface": "they",
+          "lemma": "they",
+          "pos": "代名詞",
+          "role": "O節S"
+        },
+        {
+          "surface": "cannot",
+          "lemma": "can + not",
+          "pos": "助動詞＋否定",
+          "role": "O節Aux"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "pos": "動詞",
+          "role": "O節V"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-7",
+      "number": null,
+      "chapter": 14,
+      "en": "One should be careful in those situations.",
+      "ja": null,
+      "pages": [
+        1509
+      ],
+      "structure": "SVC",
+      "tags": [
+        "代名詞one",
+        "助動詞",
+        "形容詞",
+        "前置詞句"
+      ],
+      "phrases": [
+        "be careful",
+        "in those situations"
+      ],
+      "tokens": [
+        {
+          "surface": "One",
+          "lemma": "one",
+          "pos": "代名詞",
+          "role": "S"
+        },
+        {
+          "surface": "should",
+          "lemma": "should",
+          "pos": "助動詞",
+          "role": "Aux"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "careful",
+          "lemma": "careful",
+          "pos": "形容詞",
+          "role": "C"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "pos": "前置詞",
+          "role": "M"
+        },
+        {
+          "surface": "those",
+          "lemma": "those",
+          "pos": "限定詞",
+          "role": "M"
+        },
+        {
+          "surface": "situations",
+          "lemma": "situation",
+          "pos": "名詞",
+          "role": "M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-8",
+      "number": null,
+      "chapter": 14,
+      "en": "The Nancy I know is a nurse.",
+      "ja": null,
+      "pages": [
+        1525
+      ],
+      "structure": "SVC",
+      "tags": [
+        "固有名詞",
+        "冠詞",
+        "関係代名詞の省略"
+      ],
+      "phrases": [
+        "the Nancy I know",
+        "a nurse"
+      ],
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "pos": "冠詞",
+          "role": "S"
+        },
+        {
+          "surface": "Nancy",
+          "lemma": "Nancy",
+          "pos": "固有名詞",
+          "role": "S"
+        },
+        {
+          "surface": "I",
+          "lemma": "I",
+          "pos": "代名詞",
+          "role": "関係詞節S"
+        },
+        {
+          "surface": "know",
+          "lemma": "know",
+          "pos": "動詞",
+          "role": "関係詞節V"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "pos": "動詞",
+          "role": "V"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "pos": "冠詞",
+          "role": "C"
+        },
+        {
+          "surface": "nurse",
+          "lemma": "nurse",
+          "pos": "名詞",
+          "role": "C"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    },
+    {
+      "id": "fb-text-example-9",
+      "number": null,
+      "chapter": 18,
+      "en": "As you know, it’s Tom’s birthday next week.",
+      "ja": null,
+      "pages": [
+        1846
+      ],
+      "structure": "従属節＋SVC",
+      "tags": [
+        "接続詞as",
+        "所有格",
+        "時を表す副詞句"
+      ],
+      "phrases": [
+        "as you know",
+        "Tom’s birthday",
+        "next week"
+      ],
+      "tokens": [
+        {
+          "surface": "As",
+          "lemma": "as",
+          "pos": "接続詞",
+          "role": "従属節"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "pos": "代名詞",
+          "role": "従属節S"
+        },
+        {
+          "surface": "know",
+          "lemma": "know",
+          "pos": "動詞",
+          "role": "従属節V"
+        },
+        {
+          "surface": "it’s",
+          "lemma": "it + be",
+          "pos": "代名詞＋動詞",
+          "role": "S+V"
+        },
+        {
+          "surface": "Tom’s",
+          "lemma": "Tom",
+          "pos": "固有名詞・所有格",
+          "role": "C修飾"
+        },
+        {
+          "surface": "birthday",
+          "lemma": "birthday",
+          "pos": "名詞",
+          "role": "C"
+        },
+        {
+          "surface": "next",
+          "lemma": "next",
+          "pos": "形容詞",
+          "role": "M"
+        },
+        {
+          "surface": "week",
+          "lemma": "week",
+          "pos": "名詞",
+          "role": "M"
+        }
+      ],
+      "source": "Factbook PDF.pdf",
+      "textVerification": "text_layer_only",
+      "videoMatch": "unmatched; visual verification required"
+    }
+  ],
+  "vocabulary": [
+    {
+      "lemma": "I",
+      "forms": [
+        "I",
+        "me"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-example-1",
+        "fb-example-7",
+        "fb-example-13",
+        "fb-example-14",
+        "fb-example-15",
+        "fb-example-19",
+        "fb-text-example-1",
+        "fb-text-example-4",
+        "fb-text-example-8"
+      ],
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        29,
+        31,
+        41,
+        44,
+        43,
+        47,
+        52,
+        68,
+        1410,
+        1525
+      ]
+    },
+    {
+      "lemma": "like",
+      "forms": [
+        "like"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-1",
+        "fb-example-7",
+        "fb-example-11",
+        "fb-example-12",
+        "fb-example-13",
+        "fb-example-14"
+      ],
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        29,
+        31,
+        38,
+        39,
+        41,
+        44,
+        43
+      ]
+    },
+    {
+      "lemma": "English",
+      "forms": [
+        "English"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-1"
+      ],
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "lemma": "to",
+      "forms": [
+        "To"
+      ],
+      "pos": [
+        "不定詞マーカー"
+      ],
+      "exampleIds": [
+        "fb-example-2"
+      ],
+      "pages": [
+        9,
+        14
+      ]
+    },
+    {
+      "lemma": "make",
+      "forms": [
+        "make",
+        "made"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-2",
+        "fb-example-4"
+      ],
+      "pages": [
+        9,
+        14,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "lemma": "friend",
+      "forms": [
+        "friends",
+        "friend"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-2",
+        "fb-example-3"
+      ],
+      "pages": [
+        9,
+        14,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "lemma": "be",
+      "forms": [
+        "is",
+        "are",
+        "Are",
+        "am",
+        "be"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-2",
+        "fb-example-6",
+        "fb-example-8",
+        "fb-example-9",
+        "fb-example-10",
+        "fb-example-15",
+        "fb-example-16",
+        "fb-example-17",
+        "fb-example-18",
+        "fb-text-example-3",
+        "fb-text-example-7",
+        "fb-text-example-8"
+      ],
+      "pages": [
+        9,
+        14,
+        27,
+        30,
+        32,
+        34,
+        35,
+        37,
+        45,
+        36,
+        47,
+        48,
+        1227,
+        1509,
+        1525
+      ]
+    },
+    {
+      "lemma": "not",
+      "forms": [
+        "not"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-example-2",
+        "fb-example-9",
+        "fb-example-13"
+      ],
+      "pages": [
+        9,
+        14,
+        35,
+        37,
+        45,
+        41,
+        44
+      ]
+    },
+    {
+      "lemma": "easy",
+      "forms": [
+        "easy"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-2"
+      ],
+      "pages": [
+        9,
+        14
+      ]
+    },
+    {
+      "lemma": "my",
+      "forms": [
+        "My",
+        "my"
+      ],
+      "pos": [
+        "限定詞・所有格",
+        "限定詞"
+      ],
+      "exampleIds": [
+        "fb-example-3",
+        "fb-example-20",
+        "fb-text-example-2"
+      ],
+      "pages": [
+        16,
+        17,
+        18,
+        53,
+        54,
+        56,
+        206
+      ]
+    },
+    {
+      "lemma": "American",
+      "forms": [
+        "American"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-3"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "lemma": "love",
+      "forms": [
+        "loves"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-3"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "lemma": "natto",
+      "forms": [
+        "natto"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-3"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "lemma": "the",
+      "forms": [
+        "The",
+        "the"
+      ],
+      "pos": [
+        "冠詞"
+      ],
+      "exampleIds": [
+        "fb-example-4",
+        "fb-example-5",
+        "fb-example-18",
+        "fb-text-example-8"
+      ],
+      "pages": [
+        20,
+        21,
+        22,
+        48,
+        1525
+      ]
+    },
+    {
+      "lemma": "news",
+      "forms": [
+        "news"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-4",
+        "fb-example-5"
+      ],
+      "pages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "lemma": "we",
+      "forms": [
+        "us",
+        "we",
+        "We"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-example-4",
+        "fb-example-5",
+        "fb-example-6"
+      ],
+      "pages": [
+        20,
+        21,
+        22,
+        27,
+        30
+      ]
+    },
+    {
+      "lemma": "excited",
+      "forms": [
+        "excited"
+      ],
+      "pos": [
+        "形容詞・過去分詞",
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-4",
+        "fb-example-5"
+      ],
+      "pages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "lemma": "when",
+      "forms": [
+        "When"
+      ],
+      "pos": [
+        "接続詞"
+      ],
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "lemma": "hear",
+      "forms": [
+        "heard"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "lemma": "become",
+      "forms": [
+        "became"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "lemma": "happy",
+      "forms": [
+        "happy"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-6",
+        "fb-example-8",
+        "fb-example-9",
+        "fb-example-10"
+      ],
+      "pages": [
+        27,
+        30,
+        32,
+        34,
+        35,
+        37,
+        45,
+        36
+      ]
+    },
+    {
+      "lemma": "dog",
+      "forms": [
+        "dogs"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-7",
+        "fb-example-11",
+        "fb-example-12",
+        "fb-example-13",
+        "fb-example-14"
+      ],
+      "pages": [
+        29,
+        31,
+        38,
+        39,
+        41,
+        44,
+        43
+      ]
+    },
+    {
+      "lemma": "you",
+      "forms": [
+        "you",
+        "You"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-example-8",
+        "fb-example-11",
+        "fb-example-12",
+        "fb-example-16",
+        "fb-text-example-2",
+        "fb-text-example-4",
+        "fb-text-example-5",
+        "fb-text-example-9"
+      ],
+      "pages": [
+        32,
+        34,
+        38,
+        39,
+        47,
+        206,
+        1410,
+        1448,
+        1846
+      ]
+    },
+    {
+      "lemma": "he",
+      "forms": [
+        "He"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-example-9",
+        "fb-example-10"
+      ],
+      "pages": [
+        35,
+        37,
+        45,
+        36
+      ]
+    },
+    {
+      "lemma": "do",
+      "forms": [
+        "Do",
+        "do"
+      ],
+      "pos": [
+        "助動詞"
+      ],
+      "exampleIds": [
+        "fb-example-11",
+        "fb-example-13",
+        "fb-example-14",
+        "fb-text-example-5"
+      ],
+      "pages": [
+        38,
+        41,
+        44,
+        43,
+        1448
+      ]
+    },
+    {
+      "lemma": "a",
+      "forms": [
+        "a"
+      ],
+      "pos": [
+        "冠詞"
+      ],
+      "exampleIds": [
+        "fb-example-15",
+        "fb-text-example-8"
+      ],
+      "pages": [
+        47,
+        1525
+      ]
+    },
+    {
+      "lemma": "student",
+      "forms": [
+        "student"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-15"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "lemma": "very",
+      "forms": [
+        "very"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-example-16"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "lemma": "kind",
+      "forms": [
+        "kind"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-16"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "lemma": "Ken",
+      "forms": [
+        "Ken"
+      ],
+      "pos": [
+        "固有名詞"
+      ],
+      "exampleIds": [
+        "fb-example-17",
+        "fb-example-18"
+      ],
+      "pages": [
+        47,
+        48
+      ]
+    },
+    {
+      "lemma": "so",
+      "forms": [
+        "so"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-example-17"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "lemma": "smart",
+      "forms": [
+        "smart"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-example-17"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "lemma": "and",
+      "forms": [
+        "and"
+      ],
+      "pos": [
+        "接続詞"
+      ],
+      "exampleIds": [
+        "fb-example-18"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "lemma": "Mary",
+      "forms": [
+        "Mary"
+      ],
+      "pos": [
+        "固有名詞"
+      ],
+      "exampleIds": [
+        "fb-example-18"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "lemma": "in",
+      "forms": [
+        "in"
+      ],
+      "pos": [
+        "前置詞"
+      ],
+      "exampleIds": [
+        "fb-example-18",
+        "fb-text-example-7"
+      ],
+      "pages": [
+        48,
+        1509
+      ]
+    },
+    {
+      "lemma": "schoolyard",
+      "forms": [
+        "schoolyard"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-18"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "lemma": "play",
+      "forms": [
+        "play",
+        "played"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-19",
+        "fb-text-example-1"
+      ],
+      "pages": [
+        52,
+        68
+      ]
+    },
+    {
+      "lemma": "soccer",
+      "forms": [
+        "soccer"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-19",
+        "fb-text-example-1"
+      ],
+      "pages": [
+        52,
+        68
+      ]
+    },
+    {
+      "lemma": "at",
+      "forms": [
+        "at"
+      ],
+      "pos": [
+        "前置詞"
+      ],
+      "exampleIds": [
+        "fb-example-19"
+      ],
+      "pages": [
+        52
+      ]
+    },
+    {
+      "lemma": "school",
+      "forms": [
+        "school"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-19"
+      ],
+      "pages": [
+        52
+      ]
+    },
+    {
+      "lemma": "son",
+      "forms": [
+        "son"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "lemma": "jog",
+      "forms": [
+        "jogs"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "lemma": "every",
+      "forms": [
+        "every"
+      ],
+      "pos": [
+        "限定詞"
+      ],
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "lemma": "morning",
+      "forms": [
+        "morning"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "lemma": "yesterday",
+      "forms": [
+        "yesterday"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-1"
+      ],
+      "pages": [
+        68
+      ]
+    },
+    {
+      "lemma": "I + will",
+      "forms": [
+        "I’ll"
+      ],
+      "pos": [
+        "代名詞＋助動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-2",
+        "fb-text-example-5"
+      ],
+      "pages": [
+        206,
+        1448
+      ]
+    },
+    {
+      "lemma": "have",
+      "forms": [
+        "have"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-2",
+        "fb-text-example-6"
+      ],
+      "pages": [
+        206,
+        1508
+      ]
+    },
+    {
+      "lemma": "sister",
+      "forms": [
+        "sister"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "lemma": "call",
+      "forms": [
+        "call"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "lemma": "back",
+      "forms": [
+        "back"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "lemma": "how",
+      "forms": [
+        "How"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "lemma": "much",
+      "forms": [
+        "much"
+      ],
+      "pos": [
+        "数量表現"
+      ],
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "lemma": "this",
+      "forms": [
+        "this"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "lemma": "it + be",
+      "forms": [
+        "It’s",
+        "it’s"
+      ],
+      "pos": [
+        "代名詞＋動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-3",
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1227,
+        1846
+      ]
+    },
+    {
+      "lemma": "five",
+      "forms": [
+        "five"
+      ],
+      "pos": [
+        "数詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "lemma": "dollar",
+      "forms": [
+        "dollars"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "lemma": "if",
+      "forms": [
+        "If"
+      ],
+      "pos": [
+        "接続詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "need",
+      "forms": [
+        "need"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "any",
+      "forms": [
+        "any"
+      ],
+      "pos": [
+        "限定詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "more",
+      "forms": [
+        "more"
+      ],
+      "pos": [
+        "数量表現"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "information",
+      "forms": [
+        "information"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "just",
+      "forms": [
+        "just"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "let",
+      "forms": [
+        "let"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "lemma": "know",
+      "forms": [
+        "know"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-4",
+        "fb-text-example-8",
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1410,
+        1525,
+        1846
+      ]
+    },
+    {
+      "lemma": "which",
+      "forms": [
+        "Which"
+      ],
+      "pos": [
+        "疑問代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-5"
+      ],
+      "pages": [
+        1448
+      ]
+    },
+    {
+      "lemma": "want",
+      "forms": [
+        "want"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-5",
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1448,
+        1508
+      ]
+    },
+    {
+      "lemma": "take",
+      "forms": [
+        "take"
+      ],
+      "pos": [
+        "動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-5"
+      ],
+      "pages": [
+        1448
+      ]
+    },
+    {
+      "lemma": "both",
+      "forms": [
+        "both"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-5"
+      ],
+      "pages": [
+        1448
+      ]
+    },
+    {
+      "lemma": "person",
+      "forms": [
+        "People"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "lemma": "always",
+      "forms": [
+        "always"
+      ],
+      "pos": [
+        "副詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "lemma": "what",
+      "forms": [
+        "what"
+      ],
+      "pos": [
+        "関係代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "lemma": "they",
+      "forms": [
+        "they"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "lemma": "can + not",
+      "forms": [
+        "cannot"
+      ],
+      "pos": [
+        "助動詞＋否定"
+      ],
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "lemma": "one",
+      "forms": [
+        "One"
+      ],
+      "pos": [
+        "代名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "lemma": "should",
+      "forms": [
+        "should"
+      ],
+      "pos": [
+        "助動詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "lemma": "careful",
+      "forms": [
+        "careful"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "lemma": "those",
+      "forms": [
+        "those"
+      ],
+      "pos": [
+        "限定詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "lemma": "situation",
+      "forms": [
+        "situations"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "lemma": "Nancy",
+      "forms": [
+        "Nancy"
+      ],
+      "pos": [
+        "固有名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-8"
+      ],
+      "pages": [
+        1525
+      ]
+    },
+    {
+      "lemma": "nurse",
+      "forms": [
+        "nurse"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-8"
+      ],
+      "pages": [
+        1525
+      ]
+    },
+    {
+      "lemma": "as",
+      "forms": [
+        "As"
+      ],
+      "pos": [
+        "接続詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "lemma": "Tom",
+      "forms": [
+        "Tom’s"
+      ],
+      "pos": [
+        "固有名詞・所有格"
+      ],
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "lemma": "birthday",
+      "forms": [
+        "birthday"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "lemma": "next",
+      "forms": [
+        "next"
+      ],
+      "pos": [
+        "形容詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "lemma": "week",
+      "forms": [
+        "week"
+      ],
+      "pos": [
+        "名詞"
+      ],
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "like English",
+      "exampleIds": [
+        "fb-example-1"
+      ],
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "phrase": "to make friends",
+      "exampleIds": [
+        "fb-example-2"
+      ],
+      "pages": [
+        9,
+        14
+      ]
+    },
+    {
+      "phrase": "make friends",
+      "exampleIds": [
+        "fb-example-2"
+      ],
+      "pages": [
+        9,
+        14
+      ]
+    },
+    {
+      "phrase": "not easy",
+      "exampleIds": [
+        "fb-example-2"
+      ],
+      "pages": [
+        9,
+        14
+      ]
+    },
+    {
+      "phrase": "my American friend",
+      "exampleIds": [
+        "fb-example-3"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "phrase": "loves natto",
+      "exampleIds": [
+        "fb-example-3"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "phrase": "the news",
+      "exampleIds": [
+        "fb-example-4"
+      ],
+      "pages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "phrase": "made us excited",
+      "exampleIds": [
+        "fb-example-4"
+      ],
+      "pages": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "phrase": "when we heard the news",
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "phrase": "heard the news",
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "phrase": "became excited",
+      "exampleIds": [
+        "fb-example-5"
+      ],
+      "pages": [
+        22
+      ]
+    },
+    {
+      "phrase": "are happy",
+      "exampleIds": [
+        "fb-example-6"
+      ],
+      "pages": [
+        27,
+        30
+      ]
+    },
+    {
+      "phrase": "like dogs",
+      "exampleIds": [
+        "fb-example-7",
+        "fb-example-11",
+        "fb-example-12",
+        "fb-example-13",
+        "fb-example-14"
+      ],
+      "pages": [
+        29,
+        31,
+        38,
+        39,
+        41,
+        44,
+        43
+      ]
+    },
+    {
+      "phrase": "are you happy",
+      "exampleIds": [
+        "fb-example-8"
+      ],
+      "pages": [
+        32,
+        34
+      ]
+    },
+    {
+      "phrase": "not happy",
+      "exampleIds": [
+        "fb-example-9"
+      ],
+      "pages": [
+        35,
+        37,
+        45
+      ]
+    },
+    {
+      "phrase": "is happy",
+      "exampleIds": [
+        "fb-example-10"
+      ],
+      "pages": [
+        36
+      ]
+    },
+    {
+      "phrase": "do you like dogs",
+      "exampleIds": [
+        "fb-example-11"
+      ],
+      "pages": [
+        38
+      ]
+    },
+    {
+      "phrase": "do not like",
+      "exampleIds": [
+        "fb-example-13"
+      ],
+      "pages": [
+        41,
+        44
+      ]
+    },
+    {
+      "phrase": "do like",
+      "exampleIds": [
+        "fb-example-14"
+      ],
+      "pages": [
+        43
+      ]
+    },
+    {
+      "phrase": "a student",
+      "exampleIds": [
+        "fb-example-15"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "phrase": "very kind",
+      "exampleIds": [
+        "fb-example-16"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "phrase": "so smart",
+      "exampleIds": [
+        "fb-example-17"
+      ],
+      "pages": [
+        47
+      ]
+    },
+    {
+      "phrase": "Ken and Mary",
+      "exampleIds": [
+        "fb-example-18"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "phrase": "in the schoolyard",
+      "exampleIds": [
+        "fb-example-18"
+      ],
+      "pages": [
+        48
+      ]
+    },
+    {
+      "phrase": "play soccer",
+      "exampleIds": [
+        "fb-example-19",
+        "fb-text-example-1"
+      ],
+      "pages": [
+        52,
+        68
+      ]
+    },
+    {
+      "phrase": "at school",
+      "exampleIds": [
+        "fb-example-19"
+      ],
+      "pages": [
+        52
+      ]
+    },
+    {
+      "phrase": "my son",
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "phrase": "every morning",
+      "exampleIds": [
+        "fb-example-20"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "phrase": "have my sister call you back",
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "phrase": "call you back",
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "phrase": "call back",
+      "exampleIds": [
+        "fb-text-example-2"
+      ],
+      "pages": [
+        206
+      ]
+    },
+    {
+      "phrase": "how much",
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "phrase": "five dollars",
+      "exampleIds": [
+        "fb-text-example-3"
+      ],
+      "pages": [
+        1227
+      ]
+    },
+    {
+      "phrase": "any more information",
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "phrase": "let me know",
+      "exampleIds": [
+        "fb-text-example-4"
+      ],
+      "pages": [
+        1410
+      ]
+    },
+    {
+      "phrase": "which do you want",
+      "exampleIds": [
+        "fb-text-example-5"
+      ],
+      "pages": [
+        1448
+      ]
+    },
+    {
+      "phrase": "take both",
+      "exampleIds": [
+        "fb-text-example-5"
+      ],
+      "pages": [
+        1448
+      ]
+    },
+    {
+      "phrase": "always want",
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "phrase": "what they cannot have",
+      "exampleIds": [
+        "fb-text-example-6"
+      ],
+      "pages": [
+        1508
+      ]
+    },
+    {
+      "phrase": "be careful",
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "phrase": "in those situations",
+      "exampleIds": [
+        "fb-text-example-7"
+      ],
+      "pages": [
+        1509
+      ]
+    },
+    {
+      "phrase": "the Nancy I know",
+      "exampleIds": [
+        "fb-text-example-8"
+      ],
+      "pages": [
+        1525
+      ]
+    },
+    {
+      "phrase": "a nurse",
+      "exampleIds": [
+        "fb-text-example-8"
+      ],
+      "pages": [
+        1525
+      ]
+    },
+    {
+      "phrase": "as you know",
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "phrase": "Tom’s birthday",
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    },
+    {
+      "phrase": "next week",
+      "exampleIds": [
+        "fb-text-example-9"
+      ],
+      "pages": [
+        1846
+      ]
+    }
+  ]
+}
