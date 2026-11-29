@@ -8,15 +8,15 @@
     "ocrCompletedPages": 1731,
     "ocrNoTextPages": 120,
     "ocrErrorPages": 0,
-    "pagesWithReviewedExamples": 178,
+    "pagesWithReviewedExamples": 225,
     "pagesNeedingFullReview": 1851,
-    "examples": 173,
-    "linkedExamples": 159,
+    "examples": 220,
+    "linkedExamples": 206,
     "unmatchedExamples": 14,
     "videos": 351,
-    "uniqueLinkedVideos": 123,
-    "tokenOccurrences": 1181,
-    "uniqueWordForms": 488,
+    "uniqueLinkedVideos": 166,
+    "tokenOccurrences": 1495,
+    "uniqueWordForms": 582,
     "fullReviewComplete": false,
     "referenceBookStatus": "separate reference-book file not located; no invented join"
   },
@@ -13135,6 +13135,4137 @@
         "subject",
         "verb",
         "object",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-456-173",
+      "chapter": 3,
+      "number": 70,
+      "en": "You may not enter here.",
+      "ja": "ここに入ってはいけません。",
+      "pages": [
+        456
+      ],
+      "structure": "SV",
+      "tags": [
+        "助動詞",
+        "may",
+        "禁止"
+      ],
+      "phrases": [
+        "may not"
+      ],
+      "roles": {
+        "S": [
+          "You"
+        ],
+        "V": [
+          "may not enter"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "here"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "C4RuOk3Vrq4"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=C4RuOk3Vrq4"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "may",
+          "lemma": "may",
+          "lemmas": [
+            "may"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "lemmas": [
+            "not"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "enter",
+          "lemma": "enter",
+          "lemmas": [
+            "enter"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "here",
+          "lemma": "here",
+          "lemmas": [
+            "here"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "may",
+        "禁止",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "may not",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "You",
+        "may",
+        "not",
+        "enter",
+        "here",
+        "you",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-462-174",
+      "chapter": 3,
+      "number": 72,
+      "en": "He may or may not be ill.",
+      "ja": "彼は病気かもしれないし、そうではないかもしれない。",
+      "pages": [
+        462
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "may",
+        "推量"
+      ],
+      "phrases": [
+        "may or may not"
+      ],
+      "roles": {
+        "S": [
+          "He"
+        ],
+        "V": [
+          "may or may not be"
+        ],
+        "O": [],
+        "C": [
+          "ill"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "vZwb87w1plQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=vZwb87w1plQ"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "lemmas": [
+            "he"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "may",
+          "lemma": "may",
+          "lemmas": [
+            "may"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "or",
+          "lemma": "or",
+          "lemmas": [
+            "or"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "may",
+          "lemma": "may",
+          "lemmas": [
+            "may"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "lemmas": [
+            "not"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "ill",
+          "lemma": "ill",
+          "lemmas": [
+            "ill"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "may",
+        "推量",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "may or may not",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "He",
+        "may",
+        "or",
+        "not",
+        "be",
+        "ill",
+        "he",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-468-175",
+      "chapter": 3,
+      "number": 73,
+      "en": "It will rain tomorrow.",
+      "ja": "明日は雨になるでしょう。",
+      "pages": [
+        468
+      ],
+      "structure": "SV",
+      "tags": [
+        "助動詞",
+        "will",
+        "予測"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "It"
+        ],
+        "V": [
+          "will rain"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "tomorrow"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Qbu_vM55CPU"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Qbu_vM55CPU"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "It",
+          "lemma": "it",
+          "lemmas": [
+            "it"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "will",
+          "lemma": "will",
+          "lemmas": [
+            "will"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "rain",
+          "lemma": "rain",
+          "lemmas": [
+            "rain"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "tomorrow",
+          "lemma": "tomorrow",
+          "lemmas": [
+            "tomorrow"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "will",
+        "予測",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "It",
+        "will",
+        "rain",
+        "tomorrow",
+        "it",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-474-176",
+      "chapter": 3,
+      "number": 75,
+      "en": "Don't worry. I'll lend you some money.",
+      "ja": "大丈夫、私がいくらか貸してあげるよ。",
+      "pages": [
+        474
+      ],
+      "structure": "SVOO",
+      "tags": [
+        "助動詞",
+        "will",
+        "意志"
+      ],
+      "phrases": [
+        "lend money"
+      ],
+      "roles": {
+        "S": [
+          "I'll"
+        ],
+        "V": [
+          "lend"
+        ],
+        "O": [
+          "you",
+          "some money"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "WVq_EoO-LaU"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=WVq_EoO-LaU"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Don't",
+          "lemma": null,
+          "lemmas": [
+            "do",
+            "not"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "worry",
+          "lemma": "worry",
+          "lemmas": [
+            "worry"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I'll",
+          "lemma": null,
+          "lemmas": [
+            "i",
+            "will"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "S/V",
+          "roles": [
+            "S",
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "lend",
+          "lemma": "lend",
+          "lemmas": [
+            "lend"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "some",
+          "lemma": "some",
+          "lemmas": [
+            "some"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "money",
+          "lemma": "money",
+          "lemmas": [
+            "money"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "will",
+        "意志",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "lend money",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Don't",
+        "worry",
+        "I'll",
+        "lend",
+        "you",
+        "some",
+        "money",
+        "do",
+        "not",
+        "i",
+        "will",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-478-177",
+      "chapter": 3,
+      "number": 76,
+      "en": "Kenji can run 100 meters in 11 seconds.",
+      "ja": "ケンジは100メートルを11秒で走ることができます。",
+      "pages": [
+        478
+      ],
+      "structure": "SV",
+      "tags": [
+        "助動詞",
+        "can",
+        "能力"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "Kenji"
+        ],
+        "V": [
+          "can run"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "100 meters",
+          "in 11 seconds"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "eWrEx2X8b-k"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=eWrEx2X8b-k"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Kenji",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "can",
+          "lemma": "can",
+          "lemmas": [
+            "can"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "run",
+          "lemma": "run",
+          "lemmas": [
+            "run"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "100",
+          "lemma": "100",
+          "lemmas": [
+            "100"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "meters",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "11",
+          "lemma": "11",
+          "lemmas": [
+            "11"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seconds",
+          "lemma": "second",
+          "lemmas": [
+            "second"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "can",
+        "能力",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Kenji",
+        "can",
+        "run",
+        "100",
+        "meters",
+        "in",
+        "11",
+        "seconds",
+        "second",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-484-178",
+      "chapter": 3,
+      "number": 78,
+      "en": "Ken can be so selfish.",
+      "ja": "ケンはすごく自分勝手になることがあります。",
+      "pages": [
+        484
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "can",
+        "潜在的な性質"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "Ken"
+        ],
+        "V": [
+          "can be"
+        ],
+        "O": [],
+        "C": [
+          "so selfish"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "A6Hfod6Qmyg"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=A6Hfod6Qmyg"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Ken",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "can",
+          "lemma": "can",
+          "lemmas": [
+            "can"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "so",
+          "lemma": "so",
+          "lemmas": [
+            "so"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "selfish",
+          "lemma": "selfish",
+          "lemmas": [
+            "selfish"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "can",
+        "潜在的な性質",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Ken",
+        "can",
+        "be",
+        "so",
+        "selfish",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-488-179",
+      "chapter": 3,
+      "number": 79,
+      "en": "You should be more careful with your money.",
+      "ja": "あなたはお金にもっと気をつけるべきです。",
+      "pages": [
+        488
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "should",
+        "助言"
+      ],
+      "phrases": [
+        "be careful with"
+      ],
+      "roles": {
+        "S": [
+          "You"
+        ],
+        "V": [
+          "should be"
+        ],
+        "O": [],
+        "C": [
+          "more careful"
+        ],
+        "M": [
+          "with your money"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "oLj5ikI8FeY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=oLj5ikI8FeY"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "should",
+          "lemma": "should",
+          "lemmas": [
+            "should"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "more",
+          "lemma": "more",
+          "lemmas": [
+            "more"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "careful",
+          "lemma": null,
+          "lemmas": [
+            "care",
+            "careful"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "with",
+          "lemma": "with",
+          "lemmas": [
+            "with"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "your",
+          "lemma": "your",
+          "lemmas": [
+            "your"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "money",
+          "lemma": "money",
+          "lemmas": [
+            "money"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "should",
+        "助言",
+        "主語",
+        "動詞",
+        "補語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "be careful with",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "You",
+        "should",
+        "be",
+        "more",
+        "careful",
+        "with",
+        "your",
+        "money",
+        "you",
+        "care",
+        "subject",
+        "verb",
+        "complement",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-490-180",
+      "chapter": 3,
+      "number": 79,
+      "en": "I should be able to get to the restaurant by seven.",
+      "ja": "私はレストランには7時までには着けるはずですよ。",
+      "pages": [
+        490
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "should",
+        "確信"
+      ],
+      "phrases": [
+        "be able to",
+        "get to"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "should be"
+        ],
+        "O": [],
+        "C": [
+          "able to get to the restaurant"
+        ],
+        "M": [
+          "by seven"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "oLj5ikI8FeY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=oLj5ikI8FeY"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "should",
+          "lemma": "should",
+          "lemmas": [
+            "should"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "able",
+          "lemma": "able",
+          "lemmas": [
+            "able"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "get",
+          "lemma": "get",
+          "lemmas": [
+            "get"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "restaurant",
+          "lemma": "restaurant",
+          "lemmas": [
+            "restaurant"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "by",
+          "lemma": "by",
+          "lemmas": [
+            "by"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seven",
+          "lemma": "seven",
+          "lemmas": [
+            "seven"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "should",
+        "確信",
+        "主語",
+        "動詞",
+        "補語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "be able to",
+        "get to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "I",
+        "should",
+        "be",
+        "able",
+        "to",
+        "get",
+        "the",
+        "restaurant",
+        "by",
+        "seven",
+        "i",
+        "subject",
+        "verb",
+        "complement",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-494-181",
+      "chapter": 3,
+      "number": 80,
+      "en": "We shall never forget your kindness.",
+      "ja": "私たちはあなたの親切を決して忘れません。",
+      "pages": [
+        494
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "shall",
+        "束縛"
+      ],
+      "phrases": [
+        "never forget"
+      ],
+      "roles": {
+        "S": [
+          "We"
+        ],
+        "V": [
+          "shall never forget"
+        ],
+        "O": [
+          "your kindness"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "GW5uuOQ6FAo"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=GW5uuOQ6FAo"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "We",
+          "lemma": "we",
+          "lemmas": [
+            "we"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "shall",
+          "lemma": "shall",
+          "lemmas": [
+            "shall"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "never",
+          "lemma": "never",
+          "lemmas": [
+            "never"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "forget",
+          "lemma": "forget",
+          "lemmas": [
+            "forget"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "your",
+          "lemma": "your",
+          "lemmas": [
+            "your"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "kindness",
+          "lemma": "kindness",
+          "lemmas": [
+            "kindness"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "shall",
+        "束縛",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "never forget",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "We",
+        "shall",
+        "never",
+        "forget",
+        "your",
+        "kindness",
+        "we",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-498-182",
+      "chapter": 3,
+      "number": 81,
+      "en": "Shall I help you?",
+      "ja": "お手伝いしましょうか。",
+      "pages": [
+        498
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "shall",
+        "申し出"
+      ],
+      "phrases": [
+        "Shall I"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "Shall",
+          "help"
+        ],
+        "O": [
+          "you"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "hHr3rujdXqY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=hHr3rujdXqY"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Shall",
+          "lemma": "shall",
+          "lemmas": [
+            "shall"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "help",
+          "lemma": "help",
+          "lemmas": [
+            "help"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "shall",
+        "申し出",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "Shall I",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Shall",
+        "I",
+        "help",
+        "you",
+        "shall",
+        "i",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-500-183",
+      "chapter": 3,
+      "number": 81,
+      "en": "Let's go to the party, shall we?",
+      "ja": "パーティーにいきませんか。",
+      "pages": [
+        500
+      ],
+      "structure": "勧誘",
+      "tags": [
+        "助動詞",
+        "shall",
+        "付加疑問"
+      ],
+      "phrases": [
+        "shall we"
+      ],
+      "roles": {
+        "S": [
+          "we"
+        ],
+        "V": [
+          "Let's go"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "to the party"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "hHr3rujdXqY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=hHr3rujdXqY"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Let's",
+          "lemma": "let",
+          "lemmas": [
+            "let"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "go",
+          "lemma": "go",
+          "lemmas": [
+            "go"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "party",
+          "lemma": "party",
+          "lemmas": [
+            "party"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "shall",
+          "lemma": "shall",
+          "lemmas": [
+            "shall"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "we",
+          "lemma": "we",
+          "lemmas": [
+            "we"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "shall",
+        "付加疑問",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "shall we",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Let's",
+        "go",
+        "to",
+        "the",
+        "party",
+        "shall",
+        "we",
+        "let",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-506-184",
+      "chapter": 3,
+      "number": 82,
+      "en": "You have to read this book.",
+      "ja": "あなたはこの本を読まなければなりません。",
+      "pages": [
+        506
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "have to",
+        "義務"
+      ],
+      "phrases": [
+        "have to"
+      ],
+      "roles": {
+        "S": [
+          "You"
+        ],
+        "V": [
+          "have to read"
+        ],
+        "O": [
+          "this book"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "J31kjAnAupo"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=J31kjAnAupo"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "read",
+          "lemma": "read",
+          "lemmas": [
+            "read"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "this",
+          "lemma": "this",
+          "lemmas": [
+            "this"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "book",
+          "lemma": "book",
+          "lemmas": [
+            "book"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "have to",
+        "義務",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "have to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "You",
+        "have",
+        "to",
+        "read",
+        "this",
+        "book",
+        "you",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-508-185",
+      "chapter": 3,
+      "number": 83,
+      "en": "You don't have to attend the class.",
+      "ja": "あなたはその授業に出る必要はありません。",
+      "pages": [
+        508
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "have to",
+        "不要"
+      ],
+      "phrases": [
+        "don't have to"
+      ],
+      "roles": {
+        "S": [
+          "You"
+        ],
+        "V": [
+          "don't have to attend"
+        ],
+        "O": [
+          "the class"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "xnGE-4OEdVE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=xnGE-4OEdVE"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "don't",
+          "lemma": null,
+          "lemmas": [
+            "do",
+            "not"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "attend",
+          "lemma": "attend",
+          "lemmas": [
+            "attend"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "class",
+          "lemma": "class",
+          "lemmas": [
+            "class"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "have to",
+        "不要",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "don't have to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "You",
+        "don't",
+        "have",
+        "to",
+        "attend",
+        "the",
+        "class",
+        "you",
+        "do",
+        "not",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-512-186",
+      "chapter": 3,
+      "number": 84,
+      "en": "The new robot is able to greet people in seven languages.",
+      "ja": "新型ロボットは7か国語で挨拶できます。",
+      "pages": [
+        512
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "be able to",
+        "能力"
+      ],
+      "phrases": [
+        "be able to"
+      ],
+      "roles": {
+        "S": [
+          "The new robot"
+        ],
+        "V": [
+          "is"
+        ],
+        "O": [],
+        "C": [
+          "able to greet people"
+        ],
+        "M": [
+          "in seven languages"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "EV9N3Cqoilc"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=EV9N3Cqoilc"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "robot",
+          "lemma": "robot",
+          "lemmas": [
+            "robot"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "able",
+          "lemma": "able",
+          "lemmas": [
+            "able"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "greet",
+          "lemma": "greet",
+          "lemmas": [
+            "greet"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "people",
+          "lemma": null,
+          "lemmas": [
+            "people",
+            "person"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seven",
+          "lemma": "seven",
+          "lemmas": [
+            "seven"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "languages",
+          "lemma": "language",
+          "lemmas": [
+            "language"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "be able to",
+        "能力",
+        "主語",
+        "動詞",
+        "補語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "be able to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "The",
+        "new",
+        "robot",
+        "is",
+        "able",
+        "to",
+        "greet",
+        "people",
+        "in",
+        "seven",
+        "languages",
+        "the",
+        "be",
+        "person",
+        "language",
+        "subject",
+        "verb",
+        "complement",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-514-187",
+      "chapter": 3,
+      "number": 85,
+      "en": "You'd better call an ambulance!",
+      "ja": "救急車を呼んだほうがいいよ！",
+      "pages": [
+        514
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "had better",
+        "助言"
+      ],
+      "phrases": [
+        "had better",
+        "call an ambulance"
+      ],
+      "roles": {
+        "S": [
+          "You'd"
+        ],
+        "V": [
+          "better call"
+        ],
+        "O": [
+          "an ambulance"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "82VV9Yp1ouE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=82VV9Yp1ouE"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You'd",
+          "lemma": null,
+          "lemmas": [
+            "have",
+            "would",
+            "you"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "S/V",
+          "roles": [
+            "S",
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "better",
+          "lemma": null,
+          "lemmas": [
+            "better",
+            "good"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "call",
+          "lemma": "call",
+          "lemmas": [
+            "call"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "an",
+          "lemma": "an",
+          "lemmas": [
+            "an"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "ambulance",
+          "lemma": "ambulance",
+          "lemmas": [
+            "ambulance"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "had better",
+        "助言",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "had better",
+        "call an ambulance",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "You'd",
+        "better",
+        "call",
+        "an",
+        "ambulance",
+        "have",
+        "would",
+        "you",
+        "good",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-516-188",
+      "chapter": 3,
+      "number": 86,
+      "en": "There used to be a movie theater right here.",
+      "ja": "以前はちょうどここに映画館がありました。",
+      "pages": [
+        516
+      ],
+      "structure": "There構文",
+      "tags": [
+        "助動詞",
+        "used to",
+        "過去"
+      ],
+      "phrases": [
+        "used to"
+      ],
+      "roles": {
+        "S": [
+          "a movie theater"
+        ],
+        "V": [
+          "used to be"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "right here"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "v5al2CClU50"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=v5al2CClU50"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "There",
+          "lemma": "there",
+          "lemmas": [
+            "there"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "used",
+          "lemma": null,
+          "lemmas": [
+            "use",
+            "used"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "movie",
+          "lemma": "movie",
+          "lemmas": [
+            "movie"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "theater",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "right",
+          "lemma": "right",
+          "lemmas": [
+            "right"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "here",
+          "lemma": "here",
+          "lemmas": [
+            "here"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "used to",
+        "過去",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "used to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "There",
+        "used",
+        "to",
+        "be",
+        "a",
+        "movie",
+        "theater",
+        "right",
+        "here",
+        "there",
+        "use",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-524-189",
+      "chapter": 3,
+      "number": 87,
+      "en": "Jane may be able to babysit for us.",
+      "ja": "ジェーンが私たちのためにベビーシッターをできるかもしれないですよ。",
+      "pages": [
+        524
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "be able to",
+        "may"
+      ],
+      "phrases": [
+        "be able to"
+      ],
+      "roles": {
+        "S": [
+          "Jane"
+        ],
+        "V": [
+          "may be"
+        ],
+        "O": [],
+        "C": [
+          "able to babysit"
+        ],
+        "M": [
+          "for us"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Q-DveIoPXsQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Q-DveIoPXsQ"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Jane",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "may",
+          "lemma": "may",
+          "lemmas": [
+            "may"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "able",
+          "lemma": "able",
+          "lemmas": [
+            "able"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "babysit",
+          "lemma": "babysit",
+          "lemmas": [
+            "babysit"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "for",
+          "lemma": "for",
+          "lemmas": [
+            "for"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "us",
+          "lemma": "us",
+          "lemmas": [
+            "us"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "be able to",
+        "may",
+        "主語",
+        "動詞",
+        "補語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "be able to",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Jane",
+        "may",
+        "be",
+        "able",
+        "to",
+        "babysit",
+        "for",
+        "us",
+        "subject",
+        "verb",
+        "complement",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-526-190",
+      "chapter": 3,
+      "number": 88,
+      "en": "This would be my eighth trip to Kyoto.",
+      "ja": "これで8回目の京都旅行になるのだろうな。",
+      "pages": [
+        526
+      ],
+      "structure": "SVC",
+      "tags": [
+        "助動詞",
+        "would",
+        "控え目"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "This"
+        ],
+        "V": [
+          "would be"
+        ],
+        "O": [],
+        "C": [
+          "my eighth trip to Kyoto"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "S_S-FOrZEsA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=S_S-FOrZEsA"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "This",
+          "lemma": "this",
+          "lemmas": [
+            "this"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "would",
+          "lemma": "would",
+          "lemmas": [
+            "would"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "eighth",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "trip",
+          "lemma": "trip",
+          "lemmas": [
+            "trip"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Kyoto",
+          "lemma": "kyoto",
+          "lemmas": [
+            "kyoto"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "would",
+        "控え目",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "This",
+        "would",
+        "be",
+        "my",
+        "eighth",
+        "trip",
+        "to",
+        "Kyoto",
+        "this",
+        "kyoto",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-530-191",
+      "chapter": 3,
+      "number": 89,
+      "en": "Can you give me a hand?",
+      "ja": "手伝ってくれる？",
+      "pages": [
+        530
+      ],
+      "structure": "SVOO",
+      "tags": [
+        "助動詞",
+        "can",
+        "依頼"
+      ],
+      "phrases": [
+        "give me a hand"
+      ],
+      "roles": {
+        "S": [
+          "you"
+        ],
+        "V": [
+          "Can",
+          "give"
+        ],
+        "O": [
+          "me",
+          "a hand"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "cd8sAGc-bpA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=cd8sAGc-bpA"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Can",
+          "lemma": "can",
+          "lemmas": [
+            "can"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "give",
+          "lemma": "give",
+          "lemmas": [
+            "give"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "me",
+          "lemma": "me",
+          "lemmas": [
+            "me"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "hand",
+          "lemma": "hand",
+          "lemmas": [
+            "hand"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "can",
+        "依頼",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "give me a hand",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Can",
+        "you",
+        "give",
+        "me",
+        "a",
+        "hand",
+        "can",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-534-192",
+      "chapter": 3,
+      "number": 89,
+      "en": "Could you open the window?",
+      "ja": "窓を開けていただけますか？",
+      "pages": [
+        534
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "could",
+        "依頼"
+      ],
+      "phrases": [
+        "open the window"
+      ],
+      "roles": {
+        "S": [
+          "you"
+        ],
+        "V": [
+          "Could",
+          "open"
+        ],
+        "O": [
+          "the window"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "cd8sAGc-bpA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=cd8sAGc-bpA"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Could",
+          "lemma": "could",
+          "lemmas": [
+            "could"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "open",
+          "lemma": "open",
+          "lemmas": [
+            "open"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "window",
+          "lemma": "window",
+          "lemmas": [
+            "window"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "could",
+        "依頼",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "open the window",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "Could",
+        "you",
+        "open",
+        "the",
+        "window",
+        "could",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-538-193",
+      "chapter": 3,
+      "number": 90,
+      "en": "Something might have happened to her.",
+      "ja": "彼女にひょっとして何かあったのかもしれない。",
+      "pages": [
+        538
+      ],
+      "structure": "SV",
+      "tags": [
+        "助動詞",
+        "might",
+        "完了形",
+        "過去分詞"
+      ],
+      "phrases": [
+        "might have"
+      ],
+      "roles": {
+        "S": [
+          "Something"
+        ],
+        "V": [
+          "might have happened"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "to her"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "KAASKBwYUIs"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=KAASKBwYUIs"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Something",
+          "lemma": "something",
+          "lemmas": [
+            "something"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "might",
+          "lemma": "might",
+          "lemmas": [
+            "might"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "happened",
+          "lemma": null,
+          "lemmas": [
+            "happen",
+            "happened"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "her",
+          "lemma": "her",
+          "lemmas": [
+            "her"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "限定詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "might",
+        "完了形",
+        "過去分詞",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "might have",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "past participle",
+        "participle",
+        "Something",
+        "might",
+        "have",
+        "happened",
+        "to",
+        "her",
+        "something",
+        "happen",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-540-194",
+      "chapter": 3,
+      "number": 91,
+      "en": "He can't have said that.",
+      "ja": "彼がそんなことを言ったわけがない。",
+      "pages": [
+        540
+      ],
+      "structure": "SVO",
+      "tags": [
+        "助動詞",
+        "can",
+        "完了形",
+        "過去分詞"
+      ],
+      "phrases": [
+        "can't have"
+      ],
+      "roles": {
+        "S": [
+          "He"
+        ],
+        "V": [
+          "can't have said"
+        ],
+        "O": [
+          "that"
+        ],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "PXfCLtfmgl4"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=PXfCLtfmgl4"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "lemmas": [
+            "he"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "can't",
+          "lemma": null,
+          "lemmas": [
+            "can",
+            "not"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "said",
+          "lemma": null,
+          "lemmas": [
+            "said",
+            "say"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "that",
+          "lemma": "that",
+          "lemmas": [
+            "that"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "can",
+        "完了形",
+        "過去分詞",
+        "主語",
+        "動詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "can't have",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "past participle",
+        "participle",
+        "He",
+        "can't",
+        "have",
+        "said",
+        "that",
+        "he",
+        "can",
+        "not",
+        "say",
+        "subject",
+        "verb",
+        "object"
+      ]
+    },
+    {
+      "id": "fb-visual-542-195",
+      "chapter": 3,
+      "number": 92,
+      "en": "I should have studied harder.",
+      "ja": "私はもっと一生懸命勉強するべきだった。",
+      "pages": [
+        542
+      ],
+      "structure": "SV",
+      "tags": [
+        "助動詞",
+        "should",
+        "完了形",
+        "過去分詞"
+      ],
+      "phrases": [
+        "should have"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "should have studied"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "harder"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "mHYTwkvEkEg"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=mHYTwkvEkEg"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "should",
+          "lemma": "should",
+          "lemmas": [
+            "should"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "studied",
+          "lemma": "study",
+          "lemmas": [
+            "study"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "harder",
+          "lemma": "hard",
+          "lemmas": [
+            "hard"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "助動詞",
+        "should",
+        "完了形",
+        "過去分詞",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "should have",
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "past participle",
+        "participle",
+        "I",
+        "should",
+        "have",
+        "studied",
+        "harder",
+        "i",
+        "study",
+        "hard",
+        "subject",
+        "verb",
         "modifier"
       ]
     },
@@ -28618,6 +32749,713 @@
       ]
     },
     {
+      "id": "fb-visual-1640-196",
+      "chapter": 17,
+      "number": 274,
+      "en": "I can't sleep at night.",
+      "ja": null,
+      "pages": [
+        1640
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "前置詞句",
+        "修飾"
+      ],
+      "phrases": [
+        "at night"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "can't sleep"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "at night"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "nqucUd7EioA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=nqucUd7EioA"
+      ],
+      "translationStatus": "unavailable",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "can't",
+          "lemma": null,
+          "lemmas": [
+            "can",
+            "not"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sleep",
+          "lemma": "sleep",
+          "lemmas": [
+            "sleep"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "at",
+          "lemma": "at",
+          "lemmas": [
+            "at"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "night",
+          "lemma": "night",
+          "lemmas": [
+            "night"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "前置詞句",
+        "修飾",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "at night",
+        "preposition",
+        "prepositions",
+        "I",
+        "can't",
+        "sleep",
+        "at",
+        "night",
+        "i",
+        "can",
+        "not",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1648-197",
+      "chapter": 17,
+      "number": 275,
+      "en": "The cat came out from under the sofa.",
+      "ja": "その猫はソファの下から出てきた。",
+      "pages": [
+        1648
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "前置詞の目的語"
+      ],
+      "phrases": [
+        "come out",
+        "from under"
+      ],
+      "roles": {
+        "S": [
+          "The cat"
+        ],
+        "V": [
+          "came out"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "from under the sofa"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "1UJzsLGzpgw"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=1UJzsLGzpgw"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "cat",
+          "lemma": "cat",
+          "lemmas": [
+            "cat"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "came",
+          "lemma": null,
+          "lemmas": [
+            "came",
+            "come"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "out",
+          "lemma": "out",
+          "lemmas": [
+            "out"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "from",
+          "lemma": "from",
+          "lemmas": [
+            "from"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "under",
+          "lemma": "under",
+          "lemmas": [
+            "under"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sofa",
+          "lemma": "sofa",
+          "lemmas": [
+            "sofa"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "前置詞の目的語",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "come out",
+        "from under",
+        "preposition",
+        "prepositions",
+        "The",
+        "cat",
+        "came",
+        "out",
+        "from",
+        "under",
+        "the",
+        "sofa",
+        "come",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1650-198",
+      "chapter": 17,
+      "number": 275,
+      "en": "Your success depends on how you make decisions.",
+      "ja": "あなたの成功はどのように決断するかにかかっている。",
+      "pages": [
+        1650
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "前置詞の目的語",
+        "疑問詞節"
+      ],
+      "phrases": [
+        "depend on",
+        "make decisions"
+      ],
+      "roles": {
+        "S": [
+          "Your success"
+        ],
+        "V": [
+          "depends"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "on how you make decisions"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "1UJzsLGzpgw"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=1UJzsLGzpgw"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Your",
+          "lemma": "your",
+          "lemmas": [
+            "your"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "success",
+          "lemma": "success",
+          "lemmas": [
+            "success"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "depends",
+          "lemma": null,
+          "lemmas": [
+            "depend",
+            "depends"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "on",
+          "lemma": "on",
+          "lemmas": [
+            "on"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "how",
+          "lemma": "how",
+          "lemmas": [
+            "how"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "make",
+          "lemma": "make",
+          "lemmas": [
+            "make"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "decisions",
+          "lemma": "decision",
+          "lemmas": [
+            "decision"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "前置詞の目的語",
+        "疑問詞節",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "depend on",
+        "make decisions",
+        "question words",
+        "wh questions",
+        "preposition",
+        "prepositions",
+        "Your",
+        "success",
+        "depends",
+        "on",
+        "how",
+        "you",
+        "make",
+        "decisions",
+        "your",
+        "depend",
+        "decision",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1654-199",
+      "chapter": 17,
+      "number": 276,
+      "en": "I weigh about 58 kilos.",
+      "ja": "私の体重は約58キロです。",
+      "pages": [
+        1654
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "about",
+        "概数"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "weigh"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "about 58 kilos"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "M5jU93LuJog"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=M5jU93LuJog"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "weigh",
+          "lemma": "weigh",
+          "lemmas": [
+            "weigh"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "about",
+          "lemma": "about",
+          "lemmas": [
+            "about"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "58",
+          "lemma": "58",
+          "lemmas": [
+            "58"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "kilos",
+          "lemma": "kilo",
+          "lemmas": [
+            "kilo"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "about",
+        "概数",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "I",
+        "weigh",
+        "about",
+        "58",
+        "kilos",
+        "i",
+        "kilo",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
       "id": "fb-visual-1658-161",
       "chapter": 17,
       "number": 277,
@@ -28819,6 +33657,700 @@
       ]
     },
     {
+      "id": "fb-visual-1660-200",
+      "chapter": 17,
+      "number": 278,
+      "en": "They swam across the river.",
+      "ja": "彼らは川を泳いで渡った。",
+      "pages": [
+        1660
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "across"
+      ],
+      "phrases": [
+        "swim across"
+      ],
+      "roles": {
+        "S": [
+          "They"
+        ],
+        "V": [
+          "swam"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "across the river"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "n0tfNSl9I8w"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=n0tfNSl9I8w"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "They",
+          "lemma": "they",
+          "lemmas": [
+            "they"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "swam",
+          "lemma": null,
+          "lemmas": [
+            "swam",
+            "swim"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "across",
+          "lemma": "across",
+          "lemmas": [
+            "across"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "river",
+          "lemma": "river",
+          "lemmas": [
+            "river"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "across",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "swim across",
+        "preposition",
+        "prepositions",
+        "They",
+        "swam",
+        "across",
+        "the",
+        "river",
+        "they",
+        "swim",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1664-201",
+      "chapter": 17,
+      "number": 279,
+      "en": "The police are after him.",
+      "ja": "警察が彼を追いかけている。",
+      "pages": [
+        1664
+      ],
+      "structure": "SVC",
+      "tags": [
+        "前置詞",
+        "after"
+      ],
+      "phrases": [
+        "be after"
+      ],
+      "roles": {
+        "S": [
+          "The police"
+        ],
+        "V": [
+          "are"
+        ],
+        "O": [],
+        "C": [
+          "after him"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "yaV5k6BWL4A"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=yaV5k6BWL4A"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "police",
+          "lemma": "police",
+          "lemmas": [
+            "police"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "are",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "after",
+          "lemma": "after",
+          "lemmas": [
+            "after"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "him",
+          "lemma": "him",
+          "lemmas": [
+            "him"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "after",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "be after",
+        "preposition",
+        "prepositions",
+        "The",
+        "police",
+        "are",
+        "after",
+        "him",
+        "the",
+        "be",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-1668-202",
+      "chapter": 17,
+      "number": 280,
+      "en": "He tripped and hit his head against a desk.",
+      "ja": "彼はつまずいて机に頭をぶつけた。",
+      "pages": [
+        1668
+      ],
+      "structure": "SV + SVO",
+      "tags": [
+        "前置詞",
+        "against"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "He"
+        ],
+        "V": [
+          "tripped",
+          "hit"
+        ],
+        "O": [
+          "his head"
+        ],
+        "C": [],
+        "M": [
+          "against a desk"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "7VyRUZtMD6s"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=7VyRUZtMD6s"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "lemmas": [
+            "he"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "tripped",
+          "lemma": "trip",
+          "lemmas": [
+            "trip"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "and",
+          "lemma": "and",
+          "lemmas": [
+            "and"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "hit",
+          "lemma": "hit",
+          "lemmas": [
+            "hit"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "his",
+          "lemma": "his",
+          "lemmas": [
+            "his"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "head",
+          "lemma": "head",
+          "lemmas": [
+            "head"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "against",
+          "lemma": "against",
+          "lemmas": [
+            "against"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "desk",
+          "lemma": "desk",
+          "lemmas": [
+            "desk"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "against",
+        "主語",
+        "動詞",
+        "目的語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "He",
+        "tripped",
+        "and",
+        "hit",
+        "his",
+        "head",
+        "against",
+        "a",
+        "desk",
+        "he",
+        "trip",
+        "subject",
+        "verb",
+        "object",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1678-203",
+      "chapter": 17,
+      "number": 282,
+      "en": "Talk among yourselves until I get back.",
+      "ja": "私が戻ってくるまで、あなたたちの間で話し合ってください。",
+      "pages": [
+        1678
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "among",
+        "命令文"
+      ],
+      "phrases": [
+        "talk among yourselves",
+        "get back"
+      ],
+      "roles": {
+        "S": [],
+        "V": [
+          "Talk"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "among yourselves",
+          "until I get back"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "y-h6CL1CQ84"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=y-h6CL1CQ84"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Talk",
+          "lemma": "talk",
+          "lemmas": [
+            "talk"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "among",
+          "lemma": "among",
+          "lemmas": [
+            "among"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "yourselves",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "until",
+          "lemma": "until",
+          "lemmas": [
+            "until"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "get",
+          "lemma": "get",
+          "lemmas": [
+            "get"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "back",
+          "lemma": "back",
+          "lemmas": [
+            "back"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "副詞",
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "among",
+        "命令文",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "talk among yourselves",
+        "get back",
+        "preposition",
+        "prepositions",
+        "Talk",
+        "among",
+        "yourselves",
+        "until",
+        "I",
+        "get",
+        "back",
+        "talk",
+        "i",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
       "id": "fb-visual-1682-162",
       "chapter": 17,
       "number": 283,
@@ -28965,6 +34497,1014 @@
         "midnight",
         "we",
         "get",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1686-204",
+      "chapter": 17,
+      "number": 284,
+      "en": "I woke up at seven.",
+      "ja": "私は7時に起きた。",
+      "pages": [
+        1686
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "at",
+        "時刻"
+      ],
+      "phrases": [
+        "wake up"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "woke up"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "at seven"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "dDrhEv8XwQM"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=dDrhEv8XwQM"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "woke",
+          "lemma": null,
+          "lemmas": [
+            "wake",
+            "woke"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "up",
+          "lemma": "up",
+          "lemmas": [
+            "up"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "at",
+          "lemma": "at",
+          "lemmas": [
+            "at"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seven",
+          "lemma": "seven",
+          "lemmas": [
+            "seven"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "at",
+        "時刻",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "wake up",
+        "preposition",
+        "prepositions",
+        "I",
+        "woke",
+        "up",
+        "at",
+        "seven",
+        "i",
+        "wake",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1688-205",
+      "chapter": 17,
+      "number": 285,
+      "en": "I often go jogging before breakfast.",
+      "ja": "私は朝食の前によくジョギングをしに行く。",
+      "pages": [
+        1688
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "before"
+      ],
+      "phrases": [
+        "go jogging"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "go jogging"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "often",
+          "before breakfast"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "9IW7LDkgS2s"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=9IW7LDkgS2s"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "often",
+          "lemma": "often",
+          "lemmas": [
+            "often"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "go",
+          "lemma": "go",
+          "lemmas": [
+            "go"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "jogging",
+          "lemma": "jogging",
+          "lemmas": [
+            "jogging"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "before",
+          "lemma": "before",
+          "lemmas": [
+            "before"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "breakfast",
+          "lemma": "breakfast",
+          "lemmas": [
+            "breakfast"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "before",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "go jogging",
+        "preposition",
+        "prepositions",
+        "I",
+        "often",
+        "go",
+        "jogging",
+        "before",
+        "breakfast",
+        "i",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1694-206",
+      "chapter": 17,
+      "number": 286,
+      "en": "The train left 10 minutes behind schedule.",
+      "ja": "列車は定刻より10分遅れて出発した。",
+      "pages": [
+        1694
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "behind"
+      ],
+      "phrases": [
+        "behind schedule"
+      ],
+      "roles": {
+        "S": [
+          "The train"
+        ],
+        "V": [
+          "left"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "10 minutes behind schedule"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "es0QwgbgktU"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=es0QwgbgktU"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "train",
+          "lemma": "train",
+          "lemmas": [
+            "train"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "left",
+          "lemma": null,
+          "lemmas": [
+            "leave",
+            "left"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "10",
+          "lemma": "10",
+          "lemmas": [
+            "10"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "minutes",
+          "lemma": "minute",
+          "lemmas": [
+            "minute"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "behind",
+          "lemma": "behind",
+          "lemmas": [
+            "behind"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "schedule",
+          "lemma": "schedule",
+          "lemmas": [
+            "schedule"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "behind",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "behind schedule",
+        "preposition",
+        "prepositions",
+        "The",
+        "train",
+        "left",
+        "10",
+        "minutes",
+        "behind",
+        "schedule",
+        "the",
+        "leave",
+        "minute",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1696-207",
+      "chapter": 17,
+      "number": 287,
+      "en": "The bus runs between Sendai and Tokyo.",
+      "ja": "そのバスは仙台と東京の間を運行している。",
+      "pages": [
+        1696
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "between"
+      ],
+      "phrases": [
+        "between A and B"
+      ],
+      "roles": {
+        "S": [
+          "The bus"
+        ],
+        "V": [
+          "runs"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "between Sendai and Tokyo"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "9WZRbFOWiok"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=9WZRbFOWiok"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "bus",
+          "lemma": "bus",
+          "lemmas": [
+            "bus"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "runs",
+          "lemma": null,
+          "lemmas": [
+            "run",
+            "runs"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "between",
+          "lemma": "between",
+          "lemmas": [
+            "between"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Sendai",
+          "lemma": "sendai",
+          "lemmas": [
+            "sendai"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "and",
+          "lemma": "and",
+          "lemmas": [
+            "and"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Tokyo",
+          "lemma": "tokyo",
+          "lemmas": [
+            "tokyo"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "between",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "between A and B",
+        "preposition",
+        "prepositions",
+        "The",
+        "bus",
+        "runs",
+        "between",
+        "Sendai",
+        "and",
+        "Tokyo",
+        "the",
+        "run",
+        "sendai",
+        "tokyo",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1700-208",
+      "chapter": 17,
+      "number": 288,
+      "en": "The ship disappeared beyond the horizon.",
+      "ja": "船は水平線の向こうに消えた。",
+      "pages": [
+        1700
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "beyond"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "The ship"
+        ],
+        "V": [
+          "disappeared"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "beyond the horizon"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "1CSHqlcA_M0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=1CSHqlcA_M0"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "ship",
+          "lemma": "ship",
+          "lemmas": [
+            "ship"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "disappeared",
+          "lemma": "disappear",
+          "lemmas": [
+            "disappear"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "beyond",
+          "lemma": "beyond",
+          "lemmas": [
+            "beyond"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "horizon",
+          "lemma": "horizon",
+          "lemmas": [
+            "horizon"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "beyond",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "The",
+        "ship",
+        "disappeared",
+        "beyond",
+        "the",
+        "horizon",
+        "disappear",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1704-209",
+      "chapter": 17,
+      "number": 289,
+      "en": "Ken was attacked by a dog.",
+      "ja": "ケンは犬に襲われた。",
+      "pages": [
+        1704
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "by",
+        "受動態"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "Ken"
+        ],
+        "V": [
+          "was attacked"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "by a dog"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Qhjf5Wge9Yo"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Qhjf5Wge9Yo"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Ken",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "attacked",
+          "lemma": "attack",
+          "lemmas": [
+            "attack"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "by",
+          "lemma": "by",
+          "lemmas": [
+            "by"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "dog",
+          "lemma": "dog",
+          "lemmas": [
+            "dog"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "by",
+        "受動態",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "preposition",
+        "prepositions",
+        "Ken",
+        "was",
+        "attacked",
+        "by",
+        "a",
+        "dog",
+        "be",
+        "attack",
         "subject",
         "verb",
         "modifier"
@@ -29177,6 +35717,573 @@
       ]
     },
     {
+      "id": "fb-visual-1710-210",
+      "chapter": 17,
+      "number": 291,
+      "en": "This is a special knife for making sashimi.",
+      "ja": "これは刺身用の特別な包丁なんですよ。",
+      "pages": [
+        1710
+      ],
+      "structure": "SVC",
+      "tags": [
+        "前置詞",
+        "for",
+        "目的"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "This"
+        ],
+        "V": [
+          "is"
+        ],
+        "O": [],
+        "C": [
+          "a special knife for making sashimi"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Si-3tYa0ElU"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Si-3tYa0ElU"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "This",
+          "lemma": "this",
+          "lemmas": [
+            "this"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "special",
+          "lemma": "special",
+          "lemmas": [
+            "special"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "knife",
+          "lemma": "knife",
+          "lemmas": [
+            "knife"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "for",
+          "lemma": "for",
+          "lemmas": [
+            "for"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "making",
+          "lemma": null,
+          "lemmas": [
+            "make",
+            "making"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sashimi",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "要確認"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "for",
+        "目的",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "This",
+        "is",
+        "a",
+        "special",
+        "knife",
+        "for",
+        "making",
+        "sashimi",
+        "this",
+        "be",
+        "make",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-1718-211",
+      "chapter": 17,
+      "number": 292,
+      "en": "Cheese is made from milk.",
+      "ja": "チーズは牛乳から作られる。",
+      "pages": [
+        1718
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "from",
+        "材料",
+        "受動態"
+      ],
+      "phrases": [
+        "be made from"
+      ],
+      "roles": {
+        "S": [
+          "Cheese"
+        ],
+        "V": [
+          "is made"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "from milk"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "YZdfQuW-Wbg"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=YZdfQuW-Wbg"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Cheese",
+          "lemma": "cheese",
+          "lemmas": [
+            "cheese"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "made",
+          "lemma": null,
+          "lemmas": [
+            "made",
+            "make"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "from",
+          "lemma": "from",
+          "lemmas": [
+            "from"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "milk",
+          "lemma": "milk",
+          "lemmas": [
+            "milk"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "from",
+        "材料",
+        "受動態",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "be made from",
+        "passive voice",
+        "preposition",
+        "prepositions",
+        "Cheese",
+        "is",
+        "made",
+        "from",
+        "milk",
+        "cheese",
+        "be",
+        "make",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1722-212",
+      "chapter": 17,
+      "number": 293,
+      "en": "You can do the exam in pen or pencil.",
+      "ja": "試験はペンでも鉛筆でもいい。",
+      "pages": [
+        1722
+      ],
+      "structure": "SVO",
+      "tags": [
+        "前置詞",
+        "in"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "You"
+        ],
+        "V": [
+          "can do"
+        ],
+        "O": [
+          "the exam"
+        ],
+        "C": [],
+        "M": [
+          "in pen or pencil"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "0e4hrhhxMkQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=0e4hrhhxMkQ"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "You",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "can",
+          "lemma": "can",
+          "lemmas": [
+            "can"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "lemmas": [
+            "do"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "exam",
+          "lemma": "exam",
+          "lemmas": [
+            "exam"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "pen",
+          "lemma": "pen",
+          "lemmas": [
+            "pen"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "or",
+          "lemma": "or",
+          "lemmas": [
+            "or"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "pencil",
+          "lemma": "pencil",
+          "lemmas": [
+            "pencil"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "in",
+        "主語",
+        "動詞",
+        "目的語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "You",
+        "can",
+        "do",
+        "the",
+        "exam",
+        "in",
+        "pen",
+        "or",
+        "pencil",
+        "you",
+        "subject",
+        "verb",
+        "object",
+        "modifier"
+      ]
+    },
+    {
       "id": "fb-visual-1725-164",
       "chapter": 17,
       "number": 294,
@@ -29356,6 +36463,593 @@
         "shop",
         "a",
         "fly",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1736-213",
+      "chapter": 17,
+      "number": 295,
+      "en": "Many students are afraid of making mistakes.",
+      "ja": "多くの生徒は間違うことを恐れている。",
+      "pages": [
+        1736
+      ],
+      "structure": "SVC",
+      "tags": [
+        "前置詞",
+        "of"
+      ],
+      "phrases": [
+        "be afraid of",
+        "make mistakes"
+      ],
+      "roles": {
+        "S": [
+          "Many students"
+        ],
+        "V": [
+          "are"
+        ],
+        "O": [],
+        "C": [
+          "afraid of making mistakes"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "lSgXQK7ShCA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=lSgXQK7ShCA"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Many",
+          "lemma": "many",
+          "lemmas": [
+            "many"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "students",
+          "lemma": "student",
+          "lemmas": [
+            "student"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "are",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "afraid",
+          "lemma": "afraid",
+          "lemmas": [
+            "afraid"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "of",
+          "lemma": "of",
+          "lemmas": [
+            "of"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "making",
+          "lemma": null,
+          "lemmas": [
+            "make",
+            "making"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "mistakes",
+          "lemma": null,
+          "lemmas": [
+            "mistake",
+            "mistakes"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "of",
+        "主語",
+        "動詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "be afraid of",
+        "make mistakes",
+        "preposition",
+        "prepositions",
+        "Many",
+        "students",
+        "are",
+        "afraid",
+        "of",
+        "making",
+        "mistakes",
+        "many",
+        "student",
+        "be",
+        "make",
+        "mistake",
+        "subject",
+        "verb",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-1738-214",
+      "chapter": 17,
+      "number": 296,
+      "en": "Put your homework on my desk.",
+      "ja": "宿題は、私の机の上に置いてください。",
+      "pages": [
+        1738
+      ],
+      "structure": "SVO",
+      "tags": [
+        "前置詞",
+        "on",
+        "命令文"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [
+          "Put"
+        ],
+        "O": [
+          "your homework"
+        ],
+        "C": [],
+        "M": [
+          "on my desk"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "cfz17RtpgwQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=cfz17RtpgwQ"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Put",
+          "lemma": "put",
+          "lemmas": [
+            "put"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "your",
+          "lemma": "your",
+          "lemmas": [
+            "your"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "homework",
+          "lemma": "homework",
+          "lemmas": [
+            "homework"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "on",
+          "lemma": "on",
+          "lemmas": [
+            "on"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "desk",
+          "lemma": "desk",
+          "lemmas": [
+            "desk"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "on",
+        "命令文",
+        "動詞",
+        "目的語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "Put",
+        "your",
+        "homework",
+        "on",
+        "my",
+        "desk",
+        "put",
+        "verb",
+        "object",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1750-215",
+      "chapter": 17,
+      "number": 297,
+      "en": "Our school motto can be seen over the main entrance.",
+      "ja": "我が校の校訓は正面玄関の上で見ることができる。",
+      "pages": [
+        1750
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "over",
+        "受動態"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "Our school motto"
+        ],
+        "V": [
+          "can be seen"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "over the main entrance"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "5iHRFQYbhFU"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=5iHRFQYbhFU"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Our",
+          "lemma": "our",
+          "lemmas": [
+            "our"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "lemmas": [
+            "school"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "motto",
+          "lemma": "motto",
+          "lemmas": [
+            "motto"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "can",
+          "lemma": "can",
+          "lemmas": [
+            "can"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seen",
+          "lemma": null,
+          "lemmas": [
+            "see",
+            "seen"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "over",
+          "lemma": "over",
+          "lemmas": [
+            "over"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "main",
+          "lemma": "main",
+          "lemmas": [
+            "main"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "entrance",
+          "lemma": "entrance",
+          "lemmas": [
+            "entrance"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "over",
+        "受動態",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "preposition",
+        "prepositions",
+        "Our",
+        "school",
+        "motto",
+        "can",
+        "be",
+        "seen",
+        "over",
+        "the",
+        "main",
+        "entrance",
+        "our",
+        "see",
         "subject",
         "verb",
         "modifier"
@@ -29580,6 +37274,727 @@
         "dad",
         "subject",
         "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1756-217",
+      "chapter": 17,
+      "number": 300,
+      "en": "I saw Mayu heading towards the library.",
+      "ja": "マユが図書館に向かっているところを見た。",
+      "pages": [
+        1756
+      ],
+      "structure": "SVOC",
+      "tags": [
+        "前置詞",
+        "toward",
+        "知覚動詞"
+      ],
+      "phrases": [
+        "head towards"
+      ],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "saw"
+        ],
+        "O": [
+          "Mayu"
+        ],
+        "C": [
+          "heading towards the library"
+        ],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "HCuGY5RZSr0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=HCuGY5RZSr0"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "saw",
+          "lemma": null,
+          "lemmas": [
+            "saw",
+            "see"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Mayu",
+          "lemma": "mayu",
+          "lemmas": [
+            "mayu"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "heading",
+          "lemma": "head",
+          "lemmas": [
+            "head"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "towards",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "library",
+          "lemma": "library",
+          "lemmas": [
+            "library"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "toward",
+        "知覚動詞",
+        "主語",
+        "動詞",
+        "目的語",
+        "補語"
+      ],
+      "keywordsEn": [
+        "head towards",
+        "preposition",
+        "prepositions",
+        "I",
+        "saw",
+        "Mayu",
+        "heading",
+        "towards",
+        "the",
+        "library",
+        "i",
+        "see",
+        "mayu",
+        "head",
+        "subject",
+        "verb",
+        "object",
+        "complement"
+      ]
+    },
+    {
+      "id": "fb-visual-1758-216",
+      "chapter": 17,
+      "number": 298,
+      "en": "The car went through the tunnel.",
+      "ja": "その車はトンネルを通って行った。",
+      "pages": [
+        1758
+      ],
+      "structure": "SV",
+      "tags": [
+        "前置詞",
+        "through"
+      ],
+      "phrases": [
+        "go through"
+      ],
+      "roles": {
+        "S": [
+          "The car"
+        ],
+        "V": [
+          "went"
+        ],
+        "O": [],
+        "C": [],
+        "M": [
+          "through the tunnel"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "mu00jMIAhkQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=mu00jMIAhkQ"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "car",
+          "lemma": "car",
+          "lemmas": [
+            "car"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "went",
+          "lemma": null,
+          "lemmas": [
+            "go",
+            "went"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "through",
+          "lemma": "through",
+          "lemmas": [
+            "through"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "tunnel",
+          "lemma": "tunnel",
+          "lemmas": [
+            "tunnel"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "through",
+        "主語",
+        "動詞",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "go through",
+        "preposition",
+        "prepositions",
+        "The",
+        "car",
+        "went",
+        "through",
+        "the",
+        "tunnel",
+        "go",
+        "subject",
+        "verb",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1770-218",
+      "chapter": 17,
+      "number": 301,
+      "en": "Our new school gym is now under construction.",
+      "ja": "学校の新しい体育館は今、工事中です。",
+      "pages": [
+        1770
+      ],
+      "structure": "SVC",
+      "tags": [
+        "前置詞",
+        "under"
+      ],
+      "phrases": [
+        "under construction"
+      ],
+      "roles": {
+        "S": [
+          "Our new school gym"
+        ],
+        "V": [
+          "is"
+        ],
+        "O": [],
+        "C": [
+          "under construction"
+        ],
+        "M": [
+          "now"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "KQSb9ozZTTw"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=KQSb9ozZTTw"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "Our",
+          "lemma": "our",
+          "lemmas": [
+            "our"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "lemmas": [
+            "school"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "gym",
+          "lemma": "gym",
+          "lemmas": [
+            "gym"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "now",
+          "lemma": "now",
+          "lemmas": [
+            "now"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "under",
+          "lemma": "under",
+          "lemmas": [
+            "under"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "construction",
+          "lemma": "construction",
+          "lemmas": [
+            "construction"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "C",
+          "roles": [
+            "C"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "under",
+        "主語",
+        "動詞",
+        "補語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "under construction",
+        "preposition",
+        "prepositions",
+        "Our",
+        "new",
+        "school",
+        "gym",
+        "is",
+        "now",
+        "under",
+        "construction",
+        "our",
+        "be",
+        "subject",
+        "verb",
+        "complement",
+        "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-1776-219",
+      "chapter": 17,
+      "number": 302,
+      "en": "I ate the fish with chopsticks.",
+      "ja": "私はその魚をはしで食べた。",
+      "pages": [
+        1776
+      ],
+      "structure": "SVO",
+      "tags": [
+        "前置詞",
+        "with",
+        "手段"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [
+          "I"
+        ],
+        "V": [
+          "ate"
+        ],
+        "O": [
+          "the fish"
+        ],
+        "C": [],
+        "M": [
+          "with chopsticks"
+        ]
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "qZ0rG6aAEuY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=qZ0rG6aAEuY"
+      ],
+      "translationStatus": "source",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "S",
+          "roles": [
+            "S"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "ate",
+          "lemma": null,
+          "lemmas": [
+            "ate",
+            "eat"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "fish",
+          "lemma": "fish",
+          "lemmas": [
+            "fish"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "O",
+          "roles": [
+            "O"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "with",
+          "lemma": "with",
+          "lemmas": [
+            "with"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "chopsticks",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "M",
+          "roles": [
+            "M"
+          ],
+          "analysisStatus": "要確認"
+        }
+      ],
+      "keywordsJa": [
+        "前置詞",
+        "with",
+        "手段",
+        "主語",
+        "動詞",
+        "目的語",
+        "修飾語"
+      ],
+      "keywordsEn": [
+        "preposition",
+        "prepositions",
+        "I",
+        "ate",
+        "the",
+        "fish",
+        "with",
+        "chopsticks",
+        "i",
+        "eat",
+        "subject",
+        "verb",
+        "object",
         "modifier"
       ]
     },

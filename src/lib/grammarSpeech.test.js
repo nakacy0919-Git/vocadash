@@ -3,6 +3,29 @@ import assert from 'node:assert/strict';
 import {normalizeGrammarSpeech,grammarSpeechAlternatives,isGrammarReturnCommand,applyGrammarSpeechBias,disableGrammarSpeechBias} from './grammarSpeech.js';
 import {parseVoice} from './voice.js';
 import {searchFactbook} from './factbookSearch.js';
+import {grammarSpeechVariants,spokenEnglish} from './grammarSpeechLexicon.js';
+import {matchGrammarTopics} from './grammarCommand.js';
+test('bulk curated recognition variants produce the same top lesson as the canonical phrase',()=>{
+ let checked=0;
+ for(const [canonical,...aliases] of grammarSpeechVariants){
+  if(!matchGrammarTopics(canonical).length)continue;
+  const expected=searchFactbook(canonical+'の動画').results[0]?.id;
+  assert.ok(expected,canonical);
+  for(const alias of aliases){
+   const corrected=normalizeGrammarSpeech(alias+'の動画');
+   assert.ok(corrected.includes(canonical),alias);
+   assert.equal(searchFactbook(corrected).results[0]?.id,expected,alias);
+   checked++;
+  }
+ }
+ assert.ok(checked>=299);
+});
+test('all qualified sounds convert to English without altering standalone vocabulary',()=>{
+ for(const [qualifier,words] of Object.entries(spokenEnglish))for(const [word,readings] of Object.entries(words))for(const reading of readings.split(' ')){
+  assert.ok(normalizeGrammarSpeech(qualifier+'の'+reading+'の動画').includes(qualifier+' '+word),qualifier+reading);
+ }
+ for(const text of ['show me bee','show me across','就職活動の動画','名刺交換の動画','監視カメラの動画','家庭科の動画'])assert.equal(normalizeGrammarSpeech(text),text);
+});
 test('Japanese grammar homophones and mixed-language article sounds resolve to actual indexed lessons',()=>{
  for(const [raw,number] of [['漢詩のあの動画が欲しい',229],['監視のざを教えて',228],['漢詩のさんの関連動画',229],['冠詞の「the」の動画',228],['関係大名詞の非制限用方の動画',175],['現在分子の動画',132],['関係代名詞のフーズを教えて',165]]){
   const corrected=normalizeGrammarSpeech(raw),parsed=parseVoice(corrected);assert.equal(parsed.kind,'grammar',raw);assert.equal(searchFactbook(parsed.value).results[0].number,number,raw);

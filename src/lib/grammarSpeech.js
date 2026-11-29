@@ -1,4 +1,5 @@
 import {GRAMMAR_TOPICS,matchGrammarTopics,parseGrammarCommand} from './grammarCommand.js';
+import {correctGrammarLexicon,correctQualifiedEnglish} from './grammarSpeechLexicon.js';
 const unsupportedBias=new WeakSet();
 export function disableGrammarSpeechBias(recognition){if(!recognition)return;unsupportedBias.add(recognition);try{recognition.phrases=[];}catch{}}
 // Optional browser-native acoustic context. Unsupported speech engines continue
@@ -89,7 +90,7 @@ const contextualHomophones=[
  [/(?:名刺|名子)/g,'名詞'],
  [/(?:自動詩|自動子)/g,'自動詞'],
  [/(?:他動詩|他動子|多動詞)/g,'他動詞'],
- [/(?:従属説|従属接)/g,'従属節'],
+ [/(?:従属説|従属接(?!続))/g,'従属節'],
  [/(?:関係説|関係接)/g,'関係節'],
  [/(?:到置|倒値)/g,'倒置'],
  [/(?:過去分詞系|過去分詞型)/g,'過去分詞形'],
@@ -127,6 +128,8 @@ export function normalizeGrammarSpeech(raw){
  // Do not reinterpret a real request about Chinese poetry or surveillance.
  if(protectedContext.test(original))return original;
  let s=original;
+ const candidate=correctGrammarLexicon(s);
+ if(candidate!==s&&matchGrammarTopics(candidate).length&&(request.test(s)||grammarContext.test(s)||matchGrammarTopics(candidate).some(t=>t.match===candidate)))s=candidate;
  // Japanese recognizers often transcribe the English letter sound /biː/
  // as B, bee, ビー, or even 美. Only rewrite it next to the grammar noun.
  s=s.replace(/(?:\b(?:be|b|bee)\s*|ビー|びー|ビイ|びい|美|ビィ|びぃ)\s*(?:動詞|同士|動子|動詩|どうし|ドウシ)/gi,'be動詞');
@@ -159,7 +162,8 @@ export function normalizeGrammarSpeech(raw){
  s=s.replace(/(関係副詞)(?:の)?[\s「『"“]*(?:ホワイ|ほわい|why)(?=[\s」』"”のをがと、。!?？]|$)/gi,'関係副詞 why');
  s=s.replace(/(助動詞)(?:の)?[\s「『"“]*(マスト|メイ|キャン|ウィル|シュッド)(?=[\s」』"”のをがと、。!?？]|$)/g,(_,p,w)=>p+' '+({マスト:'must',メイ:'may',キャン:'can',ウィル:'will',シュッド:'should'}[w]));
  s=s.replace(/(前置詞)(?:の)?[\s「『"“]*(イン|オン|アット|バイ|フォー|フロム|ウィズ|トゥー|アバウト|ビトウィーン|アンダー|オーバー|イントゥー|オブ)(?=[\s」』"”のをがと、。!?？]|$)/g,(_,p,w)=>p+' '+({イン:'in',オン:'on',アット:'at',バイ:'by',フォー:'for',フロム:'from',ウィズ:'with',トゥー:'to',アバウト:'about',ビトウィーン:'between',アンダー:'under',オーバー:'over',イントゥー:'into',オブ:'of'}[w]));
- return s.replace(/((?:冠詞|関係代名詞|関係副詞|助動詞|前置詞) [a-z]+)[」』"”]/gi,'$1');
+ s=correctQualifiedEnglish(s);
+ return s.replace(/((?:冠詞|関係代名詞|関係副詞|助動詞|前置詞|接続詞) [a-z]+)[」』"”]/gi,'$1');
 }
 export function grammarSpeechAlternatives(alternatives){
  const items=alternatives.filter(x=>typeof x==='string'&&x.trim()).map((raw,index)=>{
