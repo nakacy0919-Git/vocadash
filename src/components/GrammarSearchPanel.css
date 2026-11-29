@@ -49,3 +49,36 @@
  .fb-view-player .fb-detail-source{padding-top:4px}
  .fb-view-player .fb-lesson-strip{height:51px;padding-top:5px}
 }
+
+/* Chapter previews use the actual linked lesson thumbnails, not generic art. */
+.fb-grammar .fb-chapter-card{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0;padding:0;isolation:isolate;text-align:left}
+.fb-chapter-card>.fb-chapter-preview{position:relative;display:flex;flex-direction:row;align-items:stretch;gap:2px;min-height:0;overflow:hidden;background:#354b39}
+.fb-chapter-shot{position:relative;display:block;flex:1 1 0;min-width:0;overflow:hidden;background:linear-gradient(145deg,#d4e3b9,#6e8b62)}
+.fb-chapter-shot:nth-child(2){background:linear-gradient(145deg,#f4e1ae,#b08c4d)}
+.fb-chapter-shot:nth-child(3){background:linear-gradient(145deg,#cde3e9,#6995a0)}
+.fb-chapter-shot-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#244437;font:800 clamp(9px,1.4vw,16px) Georgia,serif;text-align:center}
+.fb-chapter-shot img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .2s ease}
+.fb-chapter-card:hover .fb-chapter-shot img{transform:scale(1.045)}
+.fb-chapter-card .fb-chapter-play{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:23px;height:19px;border-radius:6px;background:#263c31d9;color:white;font-size:10px;box-shadow:0 1px 5px #0003}
+.fb-chapter-card>.fb-chapter-caption{display:flex;flex-direction:row;align-items:center;gap:8px;padding:clamp(6px,1vw,11px);min-width:0}
+.fb-chapter-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fb-chapter-copy strong{line-height:1.25}
+.fb-chapter-card .fb-chapter-icon{width:clamp(29px,3.1vw,45px);font-size:clamp(8px,.85vw,13px);border-radius:8px}
+.fb-chapter-card .fb-chapter-copy>span{white-space:nowrap}
+@media(max-width:649px){
+ .fb-grammar .fb-chapter-card{padding:0;gap:0}
+ .fb-chapter-card>.fb-chapter-caption{gap:5px;padding:5px 6px}
+ .fb-chapter-card .fb-chapter-icon{width:27px;font-size:8px}
+ .fb-chapter-copy{gap:1px}
+ .fb-chapter-copy strong{font-size:11px;line-height:1.2}
+ .fb-chapter-card .fb-chapter-copy small,.fb-chapter-card .fb-chapter-copy>span{font-size:8px;line-height:1.15}
+ .fb-chapter-card .fb-chapter-play{width:19px;height:15px;font-size:8px;right:3px;bottom:3px}
+}
+@media(max-height:539px){
+ .fb-grammar .fb-chapter-card{padding:0}
+ .fb-chapter-card>.fb-chapter-caption{padding:4px 6px;gap:5px}
+ .fb-chapter-card .fb-chapter-icon{width:26px;font-size:8px}
+ .fb-chapter-copy{gap:1px}
+ .fb-chapter-copy strong{font-size:11px}
+ .fb-chapter-card .fb-chapter-copy small,.fb-chapter-card .fb-chapter-copy>span{font-size:8px}
+}
