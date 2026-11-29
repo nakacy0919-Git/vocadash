@@ -253,3 +253,6 @@
  .fb-view-player:not(.fb-expanded) .fb-video-frame:not(:fullscreen){display:flex;background:transparent;align-items:flex-start;justify-content:center}
  .fb-view-player:not(.fb-expanded) .fb-video-frame:not(:fullscreen) iframe{flex:none;background:#0c1715;border-radius:12px}
 }
+.fb-slide-canvas>img{display:block;width:100%;height:100%;object-fit:contain}
+.fb-slide-thumbnail .fb-slide-canvas>img{aspect-ratio:16/9}
+.fb-slide-stage .fb-slide-canvas>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}

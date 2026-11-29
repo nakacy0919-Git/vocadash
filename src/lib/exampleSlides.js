@@ -1,5 +1,8 @@
 // Verified source identity and one-based slide mapping.
-// Original PDF stays on the user's device; the app never uploads it.
+// Pre-rendered, verified source pages only; no PDF download or upload at runtime.
+import imageManifest from '../data/factbookSlideImages.json' with {type:'json'};
+const imagePages=new Set(imageManifest.pages);
+export function exampleSlideImage(page){return imagePages.has(page)?'/images/factbook-slides/'+page+'.webp':null;}
 export const SOURCE_PDF_NAME='Factbook PDF.pdf';
 export const SOURCE_PDF_PAGES=1851;
 export const SOURCE_PDF_BYTES=284293382;

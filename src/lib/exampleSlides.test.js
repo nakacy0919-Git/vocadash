@@ -1,5 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {exampleSlideImage} from './exampleSlides.js';
+import exampleData from '../data/factbookExamples.json' with {type:'json'};
+test('every visually verified linked source page has a static cropped image, unknown pages do not',()=>{
+ const pages=new Set(exampleData.examples.filter(e=>e.textVerification==='visual'&&e.videoIds?.length).flatMap(e=>e.pages));
+ assert.ok(pages.size>=164);
+ for(const page of pages){const url=exampleSlideImage(page);assert.ok(url,page);assert.ok(existsSync(new URL('../../public'+url,import.meta.url)),url);}
+ assert.equal(exampleSlideImage(1527),'/images/factbook-slides/1527.webp');
+ assert.equal(exampleSlideImage(1852),null);
+});
 test('A4 source crop preserves the complete 16:9 slide; original page remains available',()=>{
  assert.deepEqual(slideCrop(842,595,false,true),{x:0,y:60,width:842,height:474});
  assert.deepEqual(slideCrop(842,595,false,false),{x:0,y:0,width:842,height:595});
