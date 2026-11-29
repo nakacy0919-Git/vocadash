@@ -64,6 +64,9 @@ const homophones=[
  [/(?:動詞区|動詞苦)/g,'動詞句'],
  [/(?:前置詞区|前置子句)/g,'前置詞句'],
  [/(?:三単元|三単現のエス)/g,'三単現'],
+ [/(?:一般動子|一般動詩|一搬動詞|一般同士)/g,'一般動詞'],
+ [/(?:自動同士|自動動詞)/g,'自動詞'],
+ [/(?:他動同士|他動動詞)/g,'他動詞'],
 ];
 // Ambiguous everyday words are corrected only inside a grammar phrase or a
 // bare grammar lesson request; real employment, health, school etc. remain intact.
@@ -124,6 +127,13 @@ export function normalizeGrammarSpeech(raw){
  // Do not reinterpret a real request about Chinese poetry or surveillance.
  if(protectedContext.test(original))return original;
  let s=original;
+ // Japanese recognizers often transcribe the English letter sound /biː/
+ // as B, bee, ビー, or even 美. Only rewrite it next to the grammar noun.
+ s=s.replace(/(?:\b(?:be|b|bee)\s*|ビー|びー|ビイ|びい|美|ビィ|びぃ)\s*(?:動詞|同士|動子|動詩|どうし|ドウシ)/gi,'be動詞');
+ s=s.replace(/(?:一般|いっぱん|イッパン)\s*(?:どうし|ドウシ|同士)/g,'一般動詞');
+ s=s.replace(/(?:品子|品史|品詩|ひんし|ヒンシ)(?=の|を|が|とは|について|\s|$)/g,'品詞');
+ s=s.replace(/(?:be動詞)(?:の)?[\s「『"“]*(?:アム|あむ|am|イズ|いず|is|アー|あー|are)(?=[\s」』"”のをがと、。!?？]|$)/gi,m=>'be動詞 '+(/(?:アム|あむ|am)/i.test(m)?'am':/(?:イズ|いず|is)/i.test(m)?'is':'are'));
+ s=s.replace(/be動詞(?:の)?[\s「『"“]*(?:ワズ|わず|was|ワー|わー|were)(?=[\s」』"”のをがと、。!?？]|$)/gi,m=>'be動詞 '+(/(?:ワズ|わず|was)/i.test(m)?'was':'were'));
  if(request.test(s)||grammarContext.test(s)||Object.keys(readings).some(k=>kanaToHiragana(s).startsWith(k)))s=normalizeReadings(s);
  const specific=/(?:関係大名詞|関係代名子|関係台名詞|関係副子|家庭法|動名子|同名詞|現在分子|過去分子|分子構文|不定子|受動体|助動子|前置子|接続子|非制限用方|形容子)/.test(s);
  const articleContext=/(?:漢詩|監視|幹事|かんし|カンシ|冠詞)(?:の|は|で)?[\s「『"“]*(?:あん|アン|えー|エー|えい|エイ|あ|ア|ざ|ザ|じ|ジ|さん|サン|an|the|a)(?=[\s」』"”のをがと、。!?？]|$)/i.test(s);

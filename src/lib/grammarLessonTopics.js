@@ -1,6 +1,14 @@
 // Search aliases and ordered lesson numbers, curated against the actual Factbook
 // catalogue. Missing numbered lessons are never fabricated or replaced by guesses.
 export const DETAIL_LESSON_TOPICS=[
+ ['be動詞の使い分け',1,['be動詞 am','be動詞 is','be動詞 are','am is are','be動詞の主語との一致'],[7,5]],
+ ['be動詞の過去形',1,['be動詞 was','be動詞 were','was were','be動詞の過去'],[9]],
+ ['一般動詞の過去形',1,['一般動詞の過去','一般動詞の過去時制'],[10]],
+ ['一般動詞の変化形',1,['一般動詞の活用','動詞の語形変化'],[8,10]],
+ ['be動詞の否定文',11,['be動詞の否定','be動詞を否定する'],[184]],
+ ['一般動詞の否定文',11,['一般動詞の否定','一般動詞を否定する'],[183]],
+ ['be動詞の疑問文',1,['be動詞を使った疑問文'],[6]],
+ ['一般動詞の疑問文',1,['一般動詞を使った疑問文'],[6]],
  ['修飾',15,['修飾語','modifier','modification'],[255,258,257]],
  ['名詞の修飾',15,['名詞を修飾','名詞修飾','noun modification'],[255,257,258]],
  ['関係代名詞による名詞の修飾',9,['関係代名詞で名詞を修飾','名詞を修飾する関係代名詞','関係詞による名詞の修飾'],[163,164]],
@@ -149,6 +157,7 @@ const prepositions={about:276,above:277,across:278,after:279,against:280,among:2
 for(const [word,number] of Object.entries(prepositions))DETAIL_LESSON_TOPICS.push(['前置詞'+word,17,['前置詞 '+word,word+'の前置詞','preposition '+word],[number]]);
 for(const [word,number] of Object.entries({and:305,so:306,but:307,or:308,if:309,whether:310,because:313,when:317,while:318,since:319,as:320}))DETAIL_LESSON_TOPICS.push(['接続詞'+word,18,['接続詞 '+word,word+'の接続詞','conjunction '+word],[number]]);
 const foundational={
+ 'be動詞':[5,7,9],'一般動詞':[5,8,10],
  '主語':[1,2,3,4],'述語':[1,34],'基本文型':[13,14,16,17,20],
  '現在形':[35,36,37,38,39,40],'過去形':[41],'進行形':[42,44,45,47],
  '現在完了形':[54,56,59],'未来完了形':[58],'現在完了進行形':[59],

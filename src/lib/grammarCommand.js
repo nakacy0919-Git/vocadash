@@ -53,7 +53,10 @@ export const GRAMMAR_TOPICS = [
     [
       "be verb",
       "be動詞",
-      "ビー動詞"
+      "ビー動詞",
+      "b動詞",
+      "b 動詞",
+      "be 動詞"
     ],
     [
       "be動詞"

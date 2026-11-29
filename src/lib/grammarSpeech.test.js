@@ -14,6 +14,13 @@ test('speech hypotheses prefer an identified specific grammar term in context',(
  assert.equal(grammarSpeechAlternatives(['冠詞の動画','漢詩のざの動画'])[0],'冠詞 theの動画');
  assert.equal(grammarSpeechAlternatives(['show me happy','冠詞の動画'])[0],'show me happy');
 });
+test('English letter sounds mixed with Japanese verb terminology resolve to the intended lesson',()=>{
+ for(const [raw,n] of [['B動詞',5],['B 動詞の動画',5],['ビー動詞',5],['ビードウシ',5],['美動詞の動画',5],['bee同士を教えて',5],['B動詞のアム',7],['B動詞のイズ',7],['ビー動詞のワズ',9],['B動詞の否定文',184],['一般同士の否定文',183],['一般動子の過去形',10]]){
+  const p=parseVoice(normalizeGrammarSpeech(raw));assert.equal(p.kind,'grammar',raw);assert.equal(searchFactbook(p.value).results[0]?.number,n,raw);
+ }
+ assert.equal(normalizeGrammarSpeech('show me bee'),'show me bee');
+ assert.equal(parseVoice('show me bee').kind,'search');
+});
 test('expanded Japanese grammar correction covers modifiers, case, verb forms and mixed English',()=>{
  const cases=[
  ['就職の動画',255],['後置就職を教えて',258],['前置就職の動画',255],['名詞を就職する動画',255],
