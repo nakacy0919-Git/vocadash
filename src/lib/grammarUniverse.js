@@ -1,4 +1,5 @@
 import {FACTBOOK_BROWSE_CHAPTERS,browseFactbook} from './factbookSearch.js';
+import {GRAMMAR_COMPARISONS} from './grammarComparisons.js';
 
 // Editorial grammar relationships; lesson mapping uses the existing numbered video catalogue.
 const profiles={
@@ -63,8 +64,8 @@ for(const n of lessons.filter(n=>n.video.chapter&&n.video.number)){if(!numberNod
 export const GRAMMAR_VIDEO_COUNT=lessons.length;
 export function grammarVideoNode(video){return video?.id?GRAMMAR_BY_ID.get('v:'+video.id):null;}
 const links=new Map(GRAMMAR_NODES.map(n=>[n.id,[]]));
-function directed(a,b,type,reason,examples=null){if(!links.has(a)||!links.has(b)||a===b||links.get(a).some(x=>x.id===b))return;links.get(a).push({id:b,type,reason,examples});}
-function connect(a,b,type,reason,examples=null){directed(a,b,type,reason,examples);directed(b,a,type,reason,examples?[...examples].reverse():null);}
+function directed(a,b,type,reason,examples=null,comparison=null){if(!links.has(a)||!links.has(b)||a===b)return;const list=links.get(a),i=list.findIndex(x=>x.id===b);const edge={id:b,type,reason,examples,comparison};if(i<0)list.push(edge);else if(comparison)list[i]=edge;}
+function connect(a,b,type,reason,examples=null,comparison=null){directed(a,b,type,reason,examples,comparison);directed(b,a,type,reason,examples?[...examples].reverse():null,comparison);}
 for(const n of coreNodes.filter(n=>n.topic)){directed('c'+n.chapter,n.id,'detail','このカテゴリーの詳細テーマ');directed(n.id,'c'+n.chapter,'foundation','この項目の上位カテゴリー');}
 const cross=[
 ['c1','c4','structure','目的語を主語にする受動態と文型の関係'],
@@ -323,6 +324,9 @@ const lessonPairs=[
 [320,321,'contrast','接続詞asと「〜として」の前置詞asは後続要素が異なる。']
 ];
 for(const [a,b,type,reason,examples] of lessonPairs){const x=numberNodes.get(a),y=numberNodes.get(b);if(x&&y)connect(x.id,y.id,type,reason,examples||null);}
+for(const [a,b,type,reason,common,difference,first,second,rewrite] of GRAMMAR_COMPARISONS){const x=numberNodes.get(a),y=numberNodes.get(b);if(x&&y)connect(x.id,y.id,type,reason,[first,second],{common,difference,rewrite,sourceA:x.label,sourceB:y.label,first,second});}
+// Same-number variants may share a title, but the exact video contents have not been compared.
+for(const n of lessons.filter(n=>n.video.chapter&&n.video.number)){const first=numberNodes.get(n.video.number);if(first&&first.id!==n.id)connect(first.id,n.id,'supplement','同じ番号・文法テーマの別動画です。内容の一致は未確認です。');}
 for(const n of lessons){
  const t=GRAMMAR_BY_ID.get(n.topicId);
  directed(t.id,n.id,'lesson','「'+n.label+'」は「'+t.label+'」の具体的な学習動画。索引上のテーマに基づく分類です。');
@@ -338,12 +342,12 @@ export function grammarRelatedVideos(id){
  const result=[],seen=new Set(n.video?[n.video.id]:[]);
  const add=(candidate,edge)=>{if(!candidate?.video||seen.has(candidate.video.id))return;seen.add(candidate.video.id);result.push({node:candidate,video:candidate.video,...edge});};
  const edges=grammarRelations(id);
- for(const e of edges)if(e.node.video&&e.type!=='lesson')add(e.node,e);
+ for(const e of [...edges].sort((a,b)=>Number(Boolean(b.comparison))-Number(Boolean(a.comparison))))if(e.node.video&&e.type!=='lesson')add(e.node,e);
  const ownTopic=n.video?n.topicId:n.topic?n.id:null;
  if(!n.video){
   const children=lessons.filter(v=>ownTopic?v.topicId===ownTopic:v.chapter===n.chapter);
   for(const child of children)for(const e of grammarRelations(child.id).filter(e=>e.node.video&&e.type!=='lesson'&&e.type!=='supplement'&&(ownTopic?e.node.topicId!==ownTopic:e.node.chapter!==n.chapter))){
-   add(e.node,{type:e.type,reason:'「'+child.label+'」とのつながり：'+e.reason,examples:e.examples});
+   add(e.node,{type:e.type,reason:'「'+child.label+'」とのつながり：'+e.reason,examples:e.examples,comparison:e.comparison||null});
   }
  }
  if(ownTopic)for(const c of lessons.filter(v=>v.topicId===ownTopic))add(c,{type:'lesson',reason:'同じ詳細テーマ「'+GRAMMAR_BY_ID.get(ownTopic).label+'」に属する動画です。',examples:null});
@@ -351,7 +355,9 @@ export function grammarRelatedVideos(id){
  // Recommend from explicitly connected detailed themes, not arbitrary distant chapters.
  const topicLinks=ownTopic?grammarRelations(ownTopic):edges;
  for(const e of topicLinks.filter(e=>e.node.topic&&!e.node.video&&['contrast','structure','extension'].includes(e.type)))for(const c of lessons.filter(v=>v.topicId===e.node.id))add(c,{type:e.type,reason:'テーマ間のつながり：'+e.reason+'。この動画は関連テーマ「'+e.node.label+'」の解説です。',examples:null});
- return result;
+ return result.sort((a,b)=>Number(Boolean(b.comparison))-Number(Boolean(a.comparison)));
 }
 export function grammarRelations(id){return (links.get(id)||[]).map(edge=>({...edge,node:GRAMMAR_BY_ID.get(edge.id)}));}
 export function findGrammarNodes(query){const q=query.trim().toLowerCase().replace(/[\s　]/g,'');if(!q)return [];return GRAMMAR_NODES.filter(n=>[n.label,n.topic?'':n.en,n.symbol,n.video?.number?'No.'+n.video.number:''].some(s=>s.toLowerCase().replace(/[\s　]/g,'').includes(q))).slice(0,40);}
+
+export function grammarComparisonStats(){const numbered=lessons.filter(n=>n.video.chapter),seen=new Set(),detailed=new Set();let unlinked=0;for(const n of numbered){const edges=grammarRelations(n.id).filter(e=>e.node.video?.chapter);if(!edges.length)unlinked++;for(const e of edges){const key=[n.id,e.id].sort().join('|');seen.add(key);if(e.comparison)detailed.add(key);}}return {numbered:numbered.length,directPairs:seen.size,detailedPairs:detailed.size,unlinked};}
