@@ -24,4 +24,6 @@ Multi-example review (chapters 4–6): visually checked the PDF slide sequences,
 
 Multi-example review (chapters 7–9): visually checked pages 788–1098, adding distinct participle, comparison and relative-clause sentences and selected explanatory variants. Missing numbered videos and ambiguous or erroneous annotations are not assigned as verified video examples. Playback correspondence remains a title/sequence-based candidate.
 
+Multi-example review (chapters 10–13): visually checked pages 1099–1350, adding conditional, negation, question and emphasis/reported-speech examples, including dialogue responses and selected comparison slides. The numbered catalogue is unchanged; missing lesson numbers remain unassigned. Shared dialogue slides are counted once as images. Correspondence is based on source sequence and topic, not independently verified playback.
+
 Voice commands route through `parseGrammarCommand` to the existing Grammar Search panel. Search matches indexed titles, verified text, translations, lexical forms, phrases, grammar tags, and sentence structure; title relevance prioritizes grammar explanations. Unlinked visual examples appear separately. Unverified OCR text never appears in the learner UI.

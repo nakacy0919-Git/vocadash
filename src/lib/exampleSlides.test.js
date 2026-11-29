@@ -6,6 +6,12 @@ import exampleData from '../data/factbookExamples.json' with {type:'json'};
 import videoData from '../data/factbookVideoIndex.json' with {type:'json'};
 import {factbookReferenceExamples} from './factbookReferenceSlides.js';
 import audit from '../data/factbookVideoImageAudit.json' with {type:'json'};
+test('conditional, negation, tag questions and reported speech retain their additional source examples',()=>{
+ for(const [number,min] of [[178,2],[186,4],[191,4],[195,4],[199,5],[207,3],[210,3],[216,6],[219,10]]){
+  const row=audit.videos.find(v=>v.number===number);assert.ok(row.exampleIds.length>=min,`${number}: ${row.exampleIds.length}`);
+  for(const page of row.pages)assert.ok(existsSync(new URL('../../public'+exampleSlideImage(page),import.meta.url)));
+ }
+});
 test('multi-example review covers participles, comparatives and relative clauses with distinct full sentences',()=>{
  for(const [number,min] of [[139,3],[145,3],[163,3],[169,8],[175,4],[176,2],[177,2]]){
   const row=audit.videos.find(v=>v.number===number);assert.ok(row.exampleIds.length>=min,`${number}: ${row.exampleIds.length}`);
