@@ -1,5 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readVoiceLanguage,rememberVoiceLanguage} from './voice.js';
+test('Dash defaults to browser language and persists explicit selection',()=>{
+ const map=new Map(),storage={getItem:key=>map.get(key),setItem:(key,value)=>map.set(key,value)};
+ assert.equal(readVoiceLanguage(storage,'ja-JP'),'ja-JP');
+ assert.equal(readVoiceLanguage(storage,'en-US'),'en-US');
+ rememberVoiceLanguage('en-US',storage);
+ assert.equal(readVoiceLanguage(storage,'ja-JP'),'en-US');
+ rememberVoiceLanguage('invalid',storage);
+ assert.equal(readVoiceLanguage(storage,'ja-JP'),'en-US');
+});
 import {parseVoice,extractWake,routeVoice,wordCandidates,suggestVoiceWords,speechSegments,opensVoiceUniverse,quickVoiceEntry,returnsToAssistant} from './voice.js';
 test('voice commands',()=>{for(const [input,kind,value] of [['Show me connect','search','connect'],['Open the universe of connect','universe','connect'],['Expand synonyms','filter','synonym'],['Focus on connection','focus','connection'],['Read the second sentence','read','second'],['Show me collocations','filter','collocation'],['Stop listening','stop','']])assert.deepEqual(parseVoice(input),{kind,value});});
 

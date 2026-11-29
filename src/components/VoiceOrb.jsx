@@ -3,7 +3,7 @@ import './VoiceOrb.css';
 import {createEnergyRenderer} from '../lib/voiceEnergyRenderer.js';
 const particles=Array.from({length:960},(_,i)=>{const t=(i+.5)/960,h=1-2*t;return {arm:i%5,t,h,angle:i*2.39996323,r:.76+.23*((i*73%97)/97),weight:.45+(i%7)*.14};});
 const stars=Array.from({length:100},(_,i)=>({x:(Math.sin(i*87.31)*43758.5453%1+1)%1,y:(Math.sin(i*42.78+7)*26378.72%1+1)%1,r:.3+(i%4)*.25}));
-export default function VoiceOrb({visible=false,supports=true,status,onStart,onClose,enabled,phase,micState,busy,full,meter,meterReady,transcript,interim,notice,suggestions,onChoose,onMinimize,onExpand,onStop}){
+export default function VoiceOrb({visible=false,supports=true,status,onStart,onClose,enabled,phase,micState,busy,full,meter,meterReady,transcript,interim,notice,suggestions,onChoose,onMinimize,onExpand,onStop,voiceLang='en-US',onVoiceLangChange}){
  const canvas=useRef(null),cinematic=useRef(null),live=useRef({});live.current={phase,micState,busy,meterReady};
  useEffect(()=>{
   if((!enabled&&!full)||!canvas.current)return;
@@ -53,7 +53,7 @@ export default function VoiceOrb({visible=false,supports=true,status,onStart,onC
  return <div className={'vd-orb-overlay '+(full?'vd-orb-full ':'vd-orb-compact ')+'vd-orb-'+state}>
   {(enabled||full)&&<canvas ref={canvas} className="vd-orb-canvas" aria-hidden="true"/>}
   {full&&<canvas ref={cinematic} className="vd-orb-canvas vd-orb-cinematic" aria-hidden="true"/>}
-  {full&&<div className="vd-orb-top"><span>DASH<span className="vd-orb-brand-accent"> ASSISTANT</span><small className="vd-orb-edition">NEURAL INTERFACE</small></span><div className="vd-orb-top-actions"><button type="button" aria-label="Minimize assistant" onClick={onMinimize}>−</button><button type="button" aria-label="Close assistant" onClick={onClose}>×</button></div></div>}
+  {full&&<div className="vd-orb-top"><span>DASH<span className="vd-orb-brand-accent"> ASSISTANT</span><small className="vd-orb-edition">NEURAL INTERFACE</small></span><div className="vd-orb-top-actions"><div className="vd-orb-language" role="group" aria-label="音声認識言語"><button type="button" lang="ja" aria-pressed={voiceLang==='ja-JP'} onClick={()=>onVoiceLangChange?.('ja-JP')}>日本語</button><button type="button" lang="en" aria-pressed={voiceLang==='en-US'} onClick={()=>onVoiceLangChange?.('en-US')}>English</button></div><button type="button" aria-label="Minimize assistant" onClick={onMinimize}>−</button><button type="button" aria-label="Close assistant" onClick={onClose}>×</button></div></div>}
   <div className="vd-orb-copy">
    {(enabled||full)&&<div id="vd-voice-live" role="status" className="vd-orb-label">{label}</div>}
    {enabled&&transcript&&<div className={'vd-orb-transcript'+(interim?' is-interim':'')}>“{transcript}”</div>}

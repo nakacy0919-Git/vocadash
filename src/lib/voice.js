@@ -1,4 +1,13 @@
 import {parseGrammarCommand} from './grammarCommand.js';
+const VOICE_LANGUAGE_KEY='vd-dash-voice-language';
+export function readVoiceLanguage(storage,locale){
+ try{const value=(storage??globalThis.localStorage)?.getItem(VOICE_LANGUAGE_KEY);if(value==='ja-JP'||value==='en-US')return value;}catch{}
+ return /^ja(?:-|$)/i.test(locale??globalThis.navigator?.language??'')?'ja-JP':'en-US';
+}
+export function rememberVoiceLanguage(value,storage){
+ if(value!=='ja-JP'&&value!=='en-US')return;
+ try{(storage??globalThis.localStorage)?.setItem(VOICE_LANGUAGE_KEY,value);}catch{}
+}
 // A wake word is recognized only at the start of a final utterance.
 export function extractWake(raw,mode='both') {
  const t=String(raw||'').trim();

@@ -45,7 +45,7 @@ function SourceControls({compact=false}){
   {notice&&<p role="status">{notice}</p>}
  </div>;
 }
-function SlideCanvas({pageNumber,focus=false,large=false}){
+function SlideCanvas({pageNumber,focus=false,large=false,fullPage=false}){
  const {doc}=useContext(Context);const ref=useRef(null);const [state,setState]=useState('loading');const [ratio,setRatio]=useState('16 / 9');
  useEffect(()=>{if(!doc||!pageNumber)return;let canceled=false,renderTask,work;setState('loading');
   (async()=>{try{const page=await doc.getPage(pageNumber);if(canceled)return;
@@ -53,11 +53,11 @@ function SlideCanvas({pageNumber,focus=false,large=false}){
    work=document.createElement('canvas');work.width=Math.ceil(viewport.width);work.height=Math.ceil(viewport.height);
    renderTask=page.render({canvasContext:work.getContext('2d',{alpha:false}),canvas:work,viewport});await renderTask.promise;
    if(canceled||!ref.current)return;
-   const crop=slideCrop(work.width,work.height,focus),out=ref.current;out.width=crop.width;out.height=crop.height;
+   const crop=slideCrop(work.width,work.height,focus,!fullPage),out=ref.current;out.width=crop.width;out.height=crop.height;
    out.getContext('2d',{alpha:false}).drawImage(work,crop.x,crop.y,crop.width,crop.height,0,0,crop.width,crop.height);setRatio(crop.width+' / '+crop.height);setState('ready');
   }catch(e){if(!canceled)setState('error');}finally{if(work){work.width=0;work.height=0;}}})();
   return()=>{canceled=true;renderTask?.cancel();if(ref.current){ref.current.width=0;ref.current.height=0;}};
- },[doc,pageNumber,focus,large]);
+ },[doc,pageNumber,focus,large,fullPage]);
  return <div className={'fb-slide-canvas'+(large?' is-large':'')} style={{aspectRatio:ratio}} aria-busy={state==='loading'}><canvas ref={ref} aria-label={'元PDF '+pageNumber+'ページの例文画像'} style={{visibility:state==='ready'?'visible':'hidden'}}/>{state!=='ready'&&<span role="status">{state==='loading'?'画像を読み込み中…':'画像を読み込めませんでした'}</span>}</div>;
 }
 export function ExampleSlidePreview({example,onPresent}){
@@ -67,22 +67,22 @@ export function ExampleSlidePreview({example,onPresent}){
  if(!pages.length)return null;
  return <section className="fb-example-slide-preview" aria-label="教材の例文画像">
   <header><div><small>VISUAL EXAMPLE</small><h4>教材の例文画像</h4></div><span>{pages.length} 枚</span></header>
-  {doc&&status==='ready'?<><button className="fb-slide-thumbnail" onClick={onPresent} aria-label="例文画像を大きく表示"><SlideCanvas pageNumber={selected}/><span>⛶ 大きく表示</span></button><div className="fb-slide-preview-pages"><button aria-label="前の画像" disabled={index===0} onClick={()=>setIndex(i=>boundedPageIndex(i-1,pages.length))}>‹</button><span>PDF {selected}ページ · {boundedPageIndex(index,pages.length)+1}/{pages.length}</span><button aria-label="次の画像" disabled={index>=pages.length-1} onClick={()=>setIndex(i=>boundedPageIndex(i+1,pages.length))}>›</button></div></>:<SourceControls compact/>}
-  <button className="fb-present-launch" onClick={onPresent}>⛶ 授業用・例文画像ビューア</button>
+  {doc&&status==='ready'?<><button className="fb-slide-thumbnail" onClick={()=>onPresent?.(boundedPageIndex(index,pages.length))} aria-label="例文画像を大きく表示"><SlideCanvas pageNumber={selected}/><span>⛶ 大きく表示</span></button><div className="fb-slide-preview-pages"><button aria-label="前の画像" disabled={index===0} onClick={()=>setIndex(i=>boundedPageIndex(i-1,pages.length))}>‹</button><span>PDF {selected}ページ · {boundedPageIndex(index,pages.length)+1}/{pages.length}</span><button aria-label="次の画像" disabled={index>=pages.length-1} onClick={()=>setIndex(i=>boundedPageIndex(i+1,pages.length))}>›</button></div></>:<SourceControls compact/>}
+  <button className="fb-present-launch" onClick={()=>onPresent?.(boundedPageIndex(index,pages.length))}>⛶ 授業用・例文画像ビューア</button>
   <small className="fb-slide-note">元PDFのページ画像 · 動画との対応は索引に基づく候補</small>
  </section>;
 }
-export function ExampleSlideViewer({examples,initialIndex=0,onClose}){
- const {doc,status}=useContext(Context);const [index,setIndex]=useState(initialIndex),[pageIndex,setPageIndex]=useState(0),[focus,setFocus]=useState(false),[zoom,setZoom]=useState(1),[showText,setShowText]=useState(true);
+export function ExampleSlideViewer({examples,initialIndex=0,initialPageIndex=0,video,onClose}){
+ const {doc,status}=useContext(Context);const [index,setIndex]=useState(initialIndex),[pageIndex,setPageIndex]=useState(initialPageIndex),[focus,setFocus]=useState(false),[zoom,setZoom]=useState(1),[showText,setShowText]=useState(true),[fullPage,setFullPage]=useState(false),[immersive,setImmersive]=useState(false);
  const example=examples[boundedPageIndex(index,examples.length)],pages=exampleSlidePages(example),safe=boundedPageIndex(pageIndex,pages.length),page=pages[safe];
  const close=useRef(null),stage=useRef(null);useEffect(()=>{const prior=document.activeElement;close.current?.focus();return()=>prior?.focus?.();},[]);
  const changeExample=n=>{setIndex(boundedPageIndex(n,examples.length));setPageIndex(0);setZoom(1);};
  const changePage=n=>{setPageIndex(boundedPageIndex(n,pages.length));setZoom(1);};
- return <div className="fb-slide-overlay"><section className="fb-slide-viewer" role="dialog" aria-modal="true" aria-labelledby="fb-slide-title" onKeyDown={e=>{if(e.key==='ArrowLeft'&&e.target.tagName!=='INPUT'){e.preventDefault();changePage(safe-1);}if(e.key==='ArrowRight'&&e.target.tagName!=='INPUT'){e.preventDefault();changePage(safe+1);}}}>
-  <header className="fb-slide-viewer-head"><div><small>CLASSROOM · VISUAL EXAMPLES</small><h3 id="fb-slide-title">例文画像プレゼンテーション</h3></div><button ref={close} aria-label="例文画像を閉じる" onClick={onClose}>✕ 閉じる</button></header>
-  <div className="fb-slide-toolbar"><button disabled={index<=0} onClick={()=>changeExample(index-1)}>‹ 前の例文</button><strong>例文 {index+1} / {examples.length}</strong><button disabled={index>=examples.length-1} onClick={()=>changeExample(index+1)}>次の例文 ›</button><span className="fb-slide-spacer"/><button aria-pressed={focus} onClick={()=>{setFocus(v=>!v);setZoom(1);}}>{focus?'全ページ表示':'例文領域を拡大'}</button><button aria-pressed={!showText} onClick={()=>setShowText(v=>!v)}>{showText?'英文欄を隠す':'英文欄を表示'}</button><button onClick={()=>{const el=stage.current;if(document.fullscreenElement)document.exitFullscreen?.();else if(el?.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(el?.webkitRequestFullscreen)el.webkitRequestFullscreen();}} title="対応端末では全画面表示">⛶ 全画面</button></div>
-  {showText&&example&&<div className="fb-slide-caption"><strong lang="en">{example.en}</strong>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>}
-  {doc&&status==='ready'&&page?<><div ref={stage} className="fb-slide-stage"><div className="fb-slide-zoom-content" style={{width:zoom*100+'%',minHeight:zoom*100+'%'}}><SlideCanvas pageNumber={page} focus={focus} large/></div></div><div className="fb-slide-bottom"><button aria-label="前の画像" disabled={safe<=0} onClick={()=>changePage(safe-1)}>‹</button><strong>{safe+1} / {pages.length} 枚 · PDF {page}ページ</strong><button aria-label="次の画像" disabled={safe>=pages.length-1} onClick={()=>changePage(safe+1)}>›</button><span className="fb-slide-spacer"/><button aria-label="縮小" disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.25))}>−</button><button aria-label="ズームをリセット" onClick={()=>setZoom(1)}>{Math.round(zoom*100)}%</button><button aria-label="拡大" disabled={zoom>=2.5} onClick={()=>setZoom(z=>Math.min(2.5,z+.25))}>＋</button></div></>:<div className="fb-slide-setup"><div><h4>元PDFから教材画像を表示</h4><p>例文に登録されたページをそのまま画像化します。ページ番号：{pages.join('・')||'未登録'}</p><SourceControls/></div></div>}
-  <footer className="fb-slide-viewer-foot"><span>教材画像：元PDF · ページ照合に基づく表示</span>{doc&&status==='ready'&&<SourceControls compact/>}</footer>
+ return <div className={'fb-slide-overlay'+(immersive?' is-immersive':'')}><section className={'fb-slide-viewer'+(immersive?' is-immersive':'')} role="dialog" aria-modal="true" aria-labelledby="fb-slide-title" onKeyDown={e=>{if(e.key==='ArrowLeft'&&e.target.tagName!=='INPUT'){e.preventDefault();changePage(safe-1);}if(e.key==='ArrowRight'&&e.target.tagName!=='INPUT'){e.preventDefault();changePage(safe+1);}}}>
+  <header className="fb-slide-viewer-head"><div><small>CLASSROOM · VISUAL EXAMPLES</small><h3 id="fb-slide-title">{video?.title||'例文画像プレゼンテーション'}</h3></div><button ref={close} aria-label="例文画像を閉じる" onClick={onClose}>✕ 閉じる</button></header>
+  <div className="fb-slide-toolbar"><button disabled={index<=0} onClick={()=>changeExample(index-1)}>‹ 前の例文</button><strong>例文 {index+1} / {examples.length}</strong><button disabled={index>=examples.length-1} onClick={()=>changeExample(index+1)}>次の例文 ›</button><span className="fb-slide-spacer"/><button aria-pressed={focus} onClick={()=>{setFocus(v=>!v);setZoom(1);}}>{focus?'スライド全体':'例文領域を拡大'}</button><button aria-pressed={!showText} onClick={()=>setShowText(v=>!v)}>{showText?'英文欄を隠す':'英文欄を表示'}</button><button aria-pressed={fullPage} onClick={()=>{setFullPage(v=>!v);setFocus(false);setZoom(1);}}>{fullPage?"余白を除く":"元PDF全ページ"}</button><button aria-pressed={immersive} onClick={()=>{setImmersive(v=>!v);setZoom(1);}}>{immersive?"全画面を終了":"⛶ 全画面"}</button></div>
+  {showText&&!immersive&&example&&<div className="fb-slide-caption"><strong lang="en">{example.en}</strong>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>}
+  {doc&&status==='ready'&&page?<><div ref={stage} className="fb-slide-stage"><div className="fb-slide-zoom-content" style={{width:zoom*100+'%',minHeight:zoom*100+'%'}}><SlideCanvas pageNumber={page} focus={focus} fullPage={fullPage} large/></div></div><div className="fb-slide-bottom"><button aria-label="前の画像" disabled={safe<=0} onClick={()=>changePage(safe-1)}>‹</button><strong>{safe+1} / {pages.length} 枚 · PDF {page}ページ</strong><button aria-label="次の画像" disabled={safe>=pages.length-1} onClick={()=>changePage(safe+1)}>›</button><span className="fb-slide-spacer"/><button aria-label="縮小" disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.25))}>−</button><button aria-label="ズームをリセット" onClick={()=>setZoom(1)}>{Math.round(zoom*100)}%</button><button aria-label="拡大" disabled={zoom>=2.5} onClick={()=>setZoom(z=>Math.min(2.5,z+.25))}>＋</button></div></>:<div className="fb-slide-setup"><div><h4>元PDFから教材画像を表示</h4><p>例文に登録されたページをそのまま画像化します。ページ番号：{pages.join('・')||'未登録'}</p><SourceControls/></div></div>}
+  <footer className="fb-slide-viewer-foot" hidden={immersive}><span>教材画像：元PDF · ページ照合に基づく表示</span>{doc&&status==='ready'&&<SourceControls compact/>}</footer>
  </section></div>;
 }

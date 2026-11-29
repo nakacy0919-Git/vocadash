@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {parseGrammarCommand} from './grammarCommand.js';
 import {parseVoice,extractWake} from './voice.js';
 import {FACTBOOK_COVERAGE,FACTBOOK_BROWSE_CHAPTERS,browseFactbook,searchFactbook} from './factbookSearch.js';
+import {matchedVideoIds} from './factbookSearch.js';
+test('only visually verified, explicit matching chapter and video numbers are attached',()=>{
+ const videos=[{id:'a',number:1,chapter:1,kind:'numbered'},{id:'b',number:2,chapter:1,kind:'numbered'},{id:'c',number:1,chapter:2,kind:'numbered'}];
+ const example={textVerification:'visual',videoIds:['a','b','c'],number:1,chapter:1};
+ assert.deepEqual(matchedVideoIds(example,videos),['a']);
+ assert.deepEqual(matchedVideoIds({...example,videoIds:[]},videos),[]);
+ assert.deepEqual(matchedVideoIds({...example,textVerification:'ocr'},videos),[]);
+});
 
 test('grammar requests have their own voice route',()=>{
  for(const q of ['関係詞がわからない','家庭法を教えて','主語は何か','現在分詞','形容詞','副詞','show me present participle','英文法動画で natto']){

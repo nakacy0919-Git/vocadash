@@ -25,7 +25,13 @@ const TOPIC_RANGES={
  18:[['等位接続詞 and・but・or',305,308],['条件・譲歩・理由',309,313],['目的・対比',314,316],['時・比例・as',317,322]],
 };
 const browseExamplesById=new Map();
-for(const e of factbookExamples.examples.filter(e=>e.textVerification==='visual'))for(const id of e.videoIds||[]){const rows=browseExamplesById.get(id)||[];rows.push(e);browseExamplesById.set(id,rows);}
+// Do not attach an example to a video on keyword similarity alone.
+export function matchedVideoIds(example,videos){
+ if(example.textVerification!=='visual')return [];
+ const ids=new Set(example.videoIds||[]);
+ return videos.filter(v=>ids.has(v.id)&&v.kind==='numbered'&&v.number===example.number&&v.chapter===example.chapter).map(v=>v.id);
+}
+for(const e of factbookExamples.examples)for(const id of matchedVideoIds(e,factbookVideoIndex.videos)){const rows=browseExamplesById.get(id)||[];rows.push(e);browseExamplesById.set(id,rows);}
 export const FACTBOOK_BROWSE_CHAPTERS=[...FACTBOOK_CHAPTERS.map(c=>({...c,topics:(TOPIC_RANGES[c.chapter]||[]).map(([label,start,end])=>({label,start,end}))})),{chapter:0,category:'補足動画・Shorts',topics:[]}].map(c=>({...c,count:factbookVideoIndex.videos.filter(v=>v.id&&(c.chapter===0?!v.chapter:v.chapter===c.chapter)).length}));
 export function browseFactbook(chapter,topic=null){
  return factbookVideoIndex.videos.filter(v=>v.id&&(chapter===0?!v.chapter:v.chapter===chapter)&&(!topic||(v.number>=topic.start&&v.number<=topic.end))).sort((a,b)=>(a.number??9999)-(b.number??9999)||a.title.localeCompare(b.title,'ja')).map(v=>({...v,examples:browseExamplesById.get(v.id)||[]}));
@@ -66,7 +72,7 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
  const examplesById=new Map(), unlinked=[];
  const scoreByExample=new Map(eligible.map(e=>[e.id,exampleScore(e,q,qSentence,hints)]));
  for(const e of eligible){
-  const ids=e.videoIds??videoIndex.videos.filter(v=>v.kind==='numbered'&&v.number===e.number&&v.chapter===e.chapter).map(v=>v.id);
+  const ids=matchedVideoIds(e,videoIndex.videos);
   if(!ids.length){if((!chapter||e.chapter===chapter)&&scoreByExample.get(e.id)>0)unlinked.push(e);continue;}
   for(const id of ids){if(!examplesById.has(id))examplesById.set(id,[]);examplesById.get(id).push(e);}
  }

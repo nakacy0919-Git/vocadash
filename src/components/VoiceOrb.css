@@ -3,6 +3,10 @@
 
 /* Voice-first mode: the particle sphere itself is the only microphone control. */
 .vd-orb-top-actions{display:flex;align-items:center;gap:10px}
+.vd-orb-language{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid #e4e9ef70;border-radius:22px;background:#14213ab3;letter-spacing:0;flex:none}
+.vd-orb-top .vd-orb-language button{width:auto;height:34px;padding:0 11px;border:0;border-radius:18px;background:transparent;color:#fff;font:700 12px system-ui;white-space:nowrap}
+.vd-orb-top .vd-orb-language button[aria-pressed=true]{background:#e5f4fa;color:#12364b;box-shadow:0 1px 7px #090e2c66}
+@media(max-width:520px){.vd-orb-top{left:12px;right:12px;letter-spacing:.1em;gap:5px}.vd-orb-top-actions{gap:5px}.vd-orb-top-actions>button{width:34px;height:34px;font-size:21px}.vd-orb-top .vd-orb-language button{height:32px;padding:0 8px;font-size:11px}.vd-orb-edition{display:none}}
 .vd-orb-full .vd-orb-copy{top:clamp(65px,12dvh,115px);bottom:auto;left:50%;width:min(90%,720px);max-height:23dvh;pointer-events:none;z-index:4}
 .vd-orb-full .vd-orb-copy:has(.vd-orb-suggestions){pointer-events:none}
 .vd-orb-full .vd-orb-top{z-index:5}
