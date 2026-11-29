@@ -6,6 +6,15 @@ import exampleData from '../data/factbookExamples.json' with {type:'json'};
 import videoData from '../data/factbookVideoIndex.json' with {type:'json'};
 import {factbookReferenceExamples} from './factbookReferenceSlides.js';
 import audit from '../data/factbookVideoImageAudit.json' with {type:'json'};
+test('passive perfect and progressive lesson includes distinct complete sentences and all five slide images',()=>{
+ const rows=exampleData.examples.filter(e=>e.videoIds?.includes('4Jm9okwEyzA'));
+ assert.ok(rows.some(e=>e.en==="We have been invited to Hiro's New Year's party."));
+ assert.ok(rows.some(e=>e.en==='A new cafeteria is being built at our school.'));
+ assert.ok(rows.some(e=>e.en==='My house is being renovated.'));
+ assert.ok(rows.some(e=>e.en==='We have been invited to their wedding party.'));
+ assert.deepEqual([...new Set(rows.flatMap(e=>e.pages))].sort((a,b)=>a-b),[555,556,558,559,566]);
+ for(const page of [555,556,558,559,566])assert.ok(existsSync(new URL('../../public'+exampleSlideImage(page),import.meta.url)));
+});
 test('all previously linked videos contain existing images; all nine untitled videos have reference-only slides',()=>{
  const linked=audit.videos.filter(v=>v.pages.length);
  assert.equal(linked.length,340);

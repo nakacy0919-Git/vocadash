@@ -7,6 +7,7 @@ import {grammarVideoNode} from '../lib/grammarUniverse.js';
 import {ExampleSlidesProvider,ExampleSlidePreview,ExampleSlideViewer} from './ExampleSlides.jsx';
 import {originalGrammarExamples,markedExampleParts,grammarExampleMode} from '../lib/grammarOriginalExamples.js';
 import {factbookReferenceExamples} from '../lib/factbookReferenceSlides.js';
+import {exampleSlideImage,exampleSlidePages} from '../lib/exampleSlides.js';
 
 const chapterIcons=['S V O','TENSE','CAN','BE + PP','TO','-ING','V-ING','AS / THAN','WHO','IF','NOT','WH?','!','NOUN','ADJ','ADV','IN / ON','AND'];
 const roles={S:'主語',V:'動詞',O:'目的語',C:'補語',M:'修飾語'};
@@ -50,6 +51,12 @@ function Thumb({video,onClick,active=false,compact=false,recommended=false}){
  </button>;
 }
 function OriginalExampleCard({example}){return <section className="fb-original-card"><div className="fb-original-label">VOCADASH ORIGINAL</div><p lang="en">{markedExampleParts(example.marked).map((part,i)=>part.focus?<mark key={i}>{part.text}</mark>:<React.Fragment key={i}>{part.text}</React.Fragment>)}</p><div className="fb-original-ja">{example.ja}</div><div className="fb-original-point"><small>文法ポイント</small><span>{example.point}</span></div></section>;}
+function LessonExampleGallery({examples,index,onSelect}){
+ const cards=examples.map((e,i)=>({e,i,pages:exampleSlidePages(e).filter(exampleSlideImage)})).filter(c=>c.pages.length);
+ if(cards.length<2)return null;
+ const pageCount=new Set(cards.flatMap(c=>c.pages)).size;
+ return <section className="fb-example-gallery" aria-label="教材例文画像一覧"><header><strong>例文画像一覧</strong><small>{cards.length}例・{pageCount}枚</small></header><div className="fb-example-gallery-strip">{cards.map(({e,i,pages})=><button type="button" key={e.id} aria-label={`例文 ${i+1}: ${e.en}`} aria-pressed={i===index} onClick={()=>onSelect(i)}><img src={exampleSlideImage(pages[0])} alt="" loading="lazy" decoding="async"/><span>例文 {i+1}{pages.length>1?` · ${pages.length}枚`:''}</span></button>)}</div></section>;
+}
 function LessonDetail({video,onPresent}){
  const [exampleIndex,setExampleIndex]=useState(0),[tab,setTab]=useState('sentence'),[wordPage,setWordPage]=useState(0);
  const references=useMemo(()=>factbookReferenceExamples(video),[video]);
@@ -71,7 +78,7 @@ function LessonDetail({video,onPresent}){
   </div>:example?<><div className="fb-example-nav"><span>例文 {exampleIndex+1} / {examples.length}</span><div><button aria-label="前の例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></div></div>
    <div className="fb-detail-tabs" role="tablist"><button role="tab" aria-selected={tab==='sentence'} onClick={()=>setTab('sentence')}>例文・構文</button><button role="tab" aria-selected={tab==='words'} onClick={()=>setTab('words')}>語彙・品詞</button></div>
    <div className="fb-detail-content" role="tabpanel">
-    {tab==='sentence'?<><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>
+    {tab==='sentence'?<><LessonExampleGallery examples={examples} index={exampleIndex} onSelect={step}/><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>
      <ExampleSlidePreview example={example} onPresent={pageIndex=>onPresent({examples,index:exampleIndex,pageIndex,video})}/>
      <section className="fb-detail-section"><h4>文の構造 <b>{example.structure||'—'}</b></h4><div className="fb-roles">{Object.entries(example.roles||{}).filter(([,phrases])=>phrases.length).map(([role,phrases])=><div key={role} className={`fb-role fb-role-${role}`}><span>{role} · {roles[role]||role}</span><strong>{phrases.join(' / ')}</strong></div>)}</div></section>
      {!!example.tags?.length&&<section className="fb-detail-section"><h4>文法ポイント</h4><div className="fb-tags">{example.tags.map(tag=><span key={tag}>{tag}</span>)}</div></section>}

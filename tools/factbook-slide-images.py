@@ -9,6 +9,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("pdf", type=Path)
+parser.add_argument("--missing-only", action="store_true", help="Keep existing images and render only newly reviewed pages")
 args = parser.parse_args()
 data = json.loads((ROOT / "src/data/factbookExamples.json").read_text())
 assert args.pdf.stat().st_size == 284293382, "Wrong source PDF"
@@ -20,6 +21,8 @@ pages = sorted({p for e in data["examples"] if e.get("textVerification") == "vis
 folder = ROOT / "public/images/factbook-slides"
 folder.mkdir(parents=True, exist_ok=True)
 for number in pages:
+    if args.missing_only and (folder / f"{number}.webp").is_file():
+        continue
     page = doc[number - 1]
     rect = page.rect
     height = rect.width * 9 / 16

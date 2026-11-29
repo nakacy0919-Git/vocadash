@@ -8,15 +8,15 @@
     "ocrCompletedPages": 1731,
     "ocrNoTextPages": 120,
     "ocrErrorPages": 0,
-    "pagesWithReviewedExamples": 368,
+    "pagesWithReviewedExamples": 412,
     "pagesNeedingFullReview": 1851,
-    "examples": 360,
-    "linkedExamples": 350,
+    "examples": 398,
+    "linkedExamples": 388,
     "unmatchedExamples": 10,
     "videos": 351,
     "uniqueLinkedVideos": 340,
-    "tokenOccurrences": 2512,
-    "uniqueWordForms": 821,
+    "tokenOccurrences": 2793,
+    "uniqueWordForms": 861,
     "fullReviewComplete": false,
     "referenceBookStatus": "separate reference-book file not located; no invented join"
   },
@@ -19763,6 +19763,377 @@
       ]
     },
     {
+      "id": "fb-visual-551-360",
+      "chapter": 4,
+      "number": 93,
+      "en": "The suspect was attacked by the dog.",
+      "ja": "容疑者はその犬に襲われた。",
+      "pages": [
+        551
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "過去分詞"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "JP6_fSJtjRI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=JP6_fSJtjRI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "suspect",
+          "lemma": "suspect",
+          "lemmas": [
+            "suspect"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "attacked",
+          "lemma": "attack",
+          "lemmas": [
+            "attack"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "by",
+          "lemma": "by",
+          "lemmas": [
+            "by"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "dog",
+          "lemma": "dog",
+          "lemmas": [
+            "dog"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "過去分詞"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "past participle",
+        "participle",
+        "The",
+        "suspect",
+        "was",
+        "attacked",
+        "by",
+        "the",
+        "dog",
+        "be",
+        "attack"
+      ]
+    },
+    {
+      "id": "fb-visual-552-361",
+      "chapter": 4,
+      "number": 94,
+      "en": "I wanted to return some books, but the library was closed.",
+      "ja": "本を返したかったが、図書館は閉まっていた。",
+      "pages": [
+        552
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "状態"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "xAlKDdfZIqI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=xAlKDdfZIqI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "wanted",
+          "lemma": null,
+          "lemmas": [
+            "want",
+            "wanted"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "return",
+          "lemma": "return",
+          "lemmas": [
+            "return"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "some",
+          "lemma": "some",
+          "lemmas": [
+            "some"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "books",
+          "lemma": "book",
+          "lemmas": [
+            "book"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "but",
+          "lemma": "but",
+          "lemmas": [
+            "but"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "library",
+          "lemma": "library",
+          "lemmas": [
+            "library"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "closed",
+          "lemma": "closed",
+          "lemmas": [
+            "closed"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "状態"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "I",
+        "wanted",
+        "to",
+        "return",
+        "some",
+        "books",
+        "but",
+        "the",
+        "library",
+        "was",
+        "closed",
+        "i",
+        "want",
+        "book",
+        "be"
+      ]
+    },
+    {
       "id": "fb-visual-553-237",
       "chapter": 4,
       "number": 94,
@@ -20176,6 +20547,502 @@
       ]
     },
     {
+      "id": "fb-visual-556-362",
+      "chapter": 4,
+      "number": 95,
+      "en": "A new cafeteria is being built at our school.",
+      "ja": "私たちの学校では新しいカフェテリアが建設中です。",
+      "pages": [
+        556,
+        558
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "進行形"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "4Jm9okwEyzA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=4Jm9okwEyzA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "A",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "cafeteria",
+          "lemma": "cafeteria",
+          "lemmas": [
+            "cafeteria"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "being",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "built",
+          "lemma": null,
+          "lemmas": [
+            "build",
+            "built"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "at",
+          "lemma": "at",
+          "lemmas": [
+            "at"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "our",
+          "lemma": "our",
+          "lemmas": [
+            "our"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "lemmas": [
+            "school"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "進行形"
+      ],
+      "keywordsEn": [
+        "progressive tense",
+        "continuous tense",
+        "passive voice",
+        "A",
+        "new",
+        "cafeteria",
+        "is",
+        "being",
+        "built",
+        "at",
+        "our",
+        "school",
+        "a",
+        "be",
+        "build"
+      ]
+    },
+    {
+      "id": "fb-visual-559-363",
+      "chapter": 4,
+      "number": 95,
+      "en": "My house is being renovated.",
+      "ja": "僕の家は改装中です。",
+      "pages": [
+        559
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "進行形"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "4Jm9okwEyzA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=4Jm9okwEyzA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "My",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "house",
+          "lemma": "house",
+          "lemmas": [
+            "house"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "being",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "renovated",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "進行形"
+      ],
+      "keywordsEn": [
+        "progressive tense",
+        "continuous tense",
+        "passive voice",
+        "My",
+        "house",
+        "is",
+        "being",
+        "renovated",
+        "my",
+        "be"
+      ]
+    },
+    {
+      "id": "fb-visual-562-365",
+      "chapter": 4,
+      "number": 96,
+      "en": "Our school sports day will be held next Sunday.",
+      "ja": "私たちの学校の運動会は来週の日曜日に開催されます。",
+      "pages": [
+        562
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "助動詞",
+        "will"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "zMC6bplW2L8"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=zMC6bplW2L8"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Our",
+          "lemma": "our",
+          "lemmas": [
+            "our"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "lemmas": [
+            "school"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sports",
+          "lemma": "sports",
+          "lemmas": [
+            "sports"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "day",
+          "lemma": "day",
+          "lemmas": [
+            "day"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "will",
+          "lemma": "will",
+          "lemmas": [
+            "will"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "held",
+          "lemma": null,
+          "lemmas": [
+            "held",
+            "hold"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "next",
+          "lemma": "next",
+          "lemmas": [
+            "next"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Sunday",
+          "lemma": "sunday",
+          "lemmas": [
+            "sunday"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "助動詞",
+        "will"
+      ],
+      "keywordsEn": [
+        "modal verb",
+        "modal verbs",
+        "auxiliary verb",
+        "passive voice",
+        "Our",
+        "school",
+        "sports",
+        "day",
+        "will",
+        "be",
+        "held",
+        "next",
+        "Sunday",
+        "our",
+        "hold",
+        "sunday"
+      ]
+    },
+    {
       "id": "fb-visual-564-83",
       "chapter": 4,
       "number": 96,
@@ -20342,6 +21209,424 @@
       ]
     },
     {
+      "id": "fb-visual-566-364",
+      "chapter": 4,
+      "number": 95,
+      "en": "We have been invited to their wedding party.",
+      "ja": "私たちは彼らの結婚パーティーに招待されています。",
+      "pages": [
+        566
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "現在完了形"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "4Jm9okwEyzA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=4Jm9okwEyzA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "We",
+          "lemma": "we",
+          "lemmas": [
+            "we"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "been",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "invited",
+          "lemma": null,
+          "lemmas": [
+            "invite",
+            "invited"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "their",
+          "lemma": "their",
+          "lemmas": [
+            "their"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "wedding",
+          "lemma": "wedding",
+          "lemmas": [
+            "wedding"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "party",
+          "lemma": "party",
+          "lemmas": [
+            "party"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "現在完了形"
+      ],
+      "keywordsEn": [
+        "present perfect",
+        "passive voice",
+        "We",
+        "have",
+        "been",
+        "invited",
+        "to",
+        "their",
+        "wedding",
+        "party",
+        "we",
+        "be",
+        "invite"
+      ]
+    },
+    {
+      "id": "fb-visual-568-366",
+      "chapter": 4,
+      "number": 97,
+      "en": "Is French spoken in Canada?",
+      "ja": "カナダではフランス語が話されていますか。",
+      "pages": [
+        568
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "疑問文"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Z1J0bIJ4SkQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Z1J0bIJ4SkQ"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "French",
+          "lemma": "french",
+          "lemmas": [
+            "french"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "spoken",
+          "lemma": null,
+          "lemmas": [
+            "speak",
+            "spoken"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Canada",
+          "lemma": "canada",
+          "lemmas": [
+            "canada"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "疑問文"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "question sentence",
+        "interrogative",
+        "Is",
+        "French",
+        "spoken",
+        "in",
+        "Canada",
+        "be",
+        "french",
+        "speak",
+        "canada"
+      ]
+    },
+    {
+      "id": "fb-visual-569-367",
+      "chapter": 4,
+      "number": 97,
+      "en": "French is spoken in Canada.",
+      "ja": "カナダではフランス語が話されています。",
+      "pages": [
+        569
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "肯定文"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Z1J0bIJ4SkQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Z1J0bIJ4SkQ"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "French",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "spoken",
+          "lemma": null,
+          "lemmas": [
+            "speak",
+            "spoken"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Canada",
+          "lemma": "canada",
+          "lemmas": [
+            "canada"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "肯定文"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "French",
+        "is",
+        "spoken",
+        "in",
+        "Canada",
+        "be",
+        "speak",
+        "canada"
+      ]
+    },
+    {
       "id": "fb-visual-571-238",
       "chapter": 4,
       "number": 97,
@@ -20499,6 +21784,181 @@
         "question",
         "be",
         "not",
+        "answer",
+        "teach"
+      ]
+    },
+    {
+      "id": "fb-visual-572-368",
+      "chapter": 4,
+      "number": 97,
+      "en": "Some questions were not answered by the teacher.",
+      "ja": "いくつかの質問には先生が答えなかった。",
+      "pages": [
+        572
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "否定文"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Z1J0bIJ4SkQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Z1J0bIJ4SkQ"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Some",
+          "lemma": "some",
+          "lemmas": [
+            "some"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "questions",
+          "lemma": "question",
+          "lemmas": [
+            "question"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "were",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "lemmas": [
+            "not"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "answered",
+          "lemma": null,
+          "lemmas": [
+            "answer",
+            "answered"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "by",
+          "lemma": "by",
+          "lemmas": [
+            "by"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "teacher",
+          "lemma": null,
+          "lemmas": [
+            "teach",
+            "teacher"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "否定文"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "negation",
+        "Some",
+        "questions",
+        "were",
+        "not",
+        "answered",
+        "by",
+        "the",
+        "teacher",
+        "some",
+        "question",
+        "be",
         "answer",
         "teach"
       ]
@@ -20688,6 +22148,401 @@
         "subject",
         "verb",
         "modifier"
+      ]
+    },
+    {
+      "id": "fb-visual-576-369",
+      "chapter": 4,
+      "number": 98,
+      "en": "We were surprised at the news.",
+      "ja": "私たちはそのニュースを聞いて驚きました。",
+      "pages": [
+        576
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "surprised at"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "fVpE-Wfd8kA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=fVpE-Wfd8kA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "We",
+          "lemma": "we",
+          "lemmas": [
+            "we"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "were",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "surprised",
+          "lemma": null,
+          "lemmas": [
+            "surprise",
+            "surprised"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞",
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "at",
+          "lemma": "at",
+          "lemmas": [
+            "at"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "news",
+          "lemma": "news",
+          "lemmas": [
+            "news"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "surprised at"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "We",
+        "were",
+        "surprised",
+        "at",
+        "the",
+        "news",
+        "we",
+        "be",
+        "surprise"
+      ]
+    },
+    {
+      "id": "fb-visual-577-370",
+      "chapter": 4,
+      "number": 98,
+      "en": "The news surprised John.",
+      "ja": "そのニュースはジョンを驚かせました。",
+      "pages": [
+        577
+      ],
+      "structure": "要確認",
+      "tags": [
+        "能動態",
+        "受動態との比較",
+        "surprise"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "fVpE-Wfd8kA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=fVpE-Wfd8kA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "The",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "news",
+          "lemma": "news",
+          "lemmas": [
+            "news"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "surprised",
+          "lemma": null,
+          "lemmas": [
+            "surprise",
+            "surprised"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞",
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "John",
+          "lemma": "john",
+          "lemmas": [
+            "john"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "能動態",
+        "受動態との比較",
+        "surprise",
+        "受動態"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "comparison",
+        "comparative",
+        "superlative",
+        "The",
+        "news",
+        "surprised",
+        "John",
+        "the",
+        "surprise",
+        "john"
+      ]
+    },
+    {
+      "id": "fb-visual-579-371",
+      "chapter": 4,
+      "number": 99,
+      "en": "John was attacked by the dog.",
+      "ja": "ジョンはその犬に襲われた。",
+      "pages": [
+        579
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "前置詞",
+        "by"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "WApsYBaZWYQ"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=WApsYBaZWYQ"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "John",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "attacked",
+          "lemma": "attack",
+          "lemmas": [
+            "attack"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "by",
+          "lemma": "by",
+          "lemmas": [
+            "by"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "dog",
+          "lemma": "dog",
+          "lemmas": [
+            "dog"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "前置詞",
+        "by"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "preposition",
+        "prepositions",
+        "John",
+        "was",
+        "attacked",
+        "by",
+        "the",
+        "dog",
+        "be",
+        "attack"
       ]
     },
     {
@@ -21046,13 +22901,187 @@
       ]
     },
     {
+      "id": "fb-visual-590-372",
+      "chapter": 4,
+      "number": 100,
+      "en": "An award was given to our science club.",
+      "ja": "賞が私たちの科学クラブに与えられました。",
+      "pages": [
+        590
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "授与型",
+        "to"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "RTJ_HHWPwRE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=RTJ_HHWPwRE"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "An",
+          "lemma": "an",
+          "lemmas": [
+            "an"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "award",
+          "lemma": "award",
+          "lemmas": [
+            "award"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "given",
+          "lemma": null,
+          "lemmas": [
+            "give",
+            "given"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "our",
+          "lemma": "our",
+          "lemmas": [
+            "our"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "science",
+          "lemma": "science",
+          "lemmas": [
+            "science"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "club",
+          "lemma": "club",
+          "lemmas": [
+            "club"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "授与型",
+        "to"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "An",
+        "award",
+        "was",
+        "given",
+        "to",
+        "our",
+        "science",
+        "club",
+        "an",
+        "be",
+        "give"
+      ]
+    },
+    {
       "id": "fb-visual-595-86",
       "chapter": 4,
       "number": 101,
       "en": "Christopher is called Chris by his friends.",
       "ja": "クリストファーは友人にクリスと呼ばれている。",
       "pages": [
-        595
+        595,
+        597
       ],
       "structure": "SVC",
       "tags": [
@@ -21411,6 +23440,177 @@
         "be",
         "ask",
         "english"
+      ]
+    },
+    {
+      "id": "fb-visual-611-373",
+      "chapter": 4,
+      "number": 103,
+      "en": "I was brought up in a big family.",
+      "ja": "私は大家族で育てられました。",
+      "pages": [
+        611
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "句動詞",
+        "bring up"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "2xO2_uhWogE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=2xO2_uhWogE"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "brought",
+          "lemma": null,
+          "lemmas": [
+            "bring",
+            "brought"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "up",
+          "lemma": "up",
+          "lemmas": [
+            "up"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "big",
+          "lemma": "big",
+          "lemmas": [
+            "big"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "family",
+          "lemma": "family",
+          "lemmas": [
+            "family"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "句動詞",
+        "bring up"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "I",
+        "was",
+        "brought",
+        "up",
+        "in",
+        "a",
+        "big",
+        "family",
+        "i",
+        "be",
+        "bring"
       ]
     },
     {
@@ -21785,13 +23985,264 @@
       ]
     },
     {
+      "id": "fb-visual-623-374",
+      "chapter": 4,
+      "number": 105,
+      "en": "I wanted to watch TV, but I was made to do my homework.",
+      "ja": "テレビを見たかったのに宿題をさせられました。",
+      "pages": [
+        623
+      ],
+      "structure": "要確認",
+      "tags": [
+        "受動態",
+        "使役動詞",
+        "to不定詞"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "pHCZ_7PBHSk"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=pHCZ_7PBHSk"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "wanted",
+          "lemma": null,
+          "lemmas": [
+            "want",
+            "wanted"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "watch",
+          "lemma": "watch",
+          "lemmas": [
+            "watch"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "TV",
+          "lemma": "tv",
+          "lemmas": [
+            "tv"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "but",
+          "lemma": "but",
+          "lemmas": [
+            "but"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "made",
+          "lemma": null,
+          "lemmas": [
+            "made",
+            "make"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "lemmas": [
+            "do"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "homework",
+          "lemma": "homework",
+          "lemmas": [
+            "homework"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "受動態",
+        "使役動詞",
+        "to不定詞"
+      ],
+      "keywordsEn": [
+        "causative verb",
+        "passive voice",
+        "infinitive",
+        "I",
+        "wanted",
+        "to",
+        "watch",
+        "TV",
+        "but",
+        "was",
+        "made",
+        "do",
+        "my",
+        "homework",
+        "i",
+        "want",
+        "tv",
+        "be",
+        "make"
+      ]
+    },
+    {
       "id": "fb-visual-625-243",
       "chapter": 4,
       "number": 105,
       "en": "Two students were seen to enter the library.",
       "ja": "2人の学生が図書館に入るのを見られていました。",
       "pages": [
-        625
+        625,
+        628
       ],
       "structure": "要確認",
       "tags": [
@@ -21961,7 +24412,8 @@
       "en": "To make new friends is not so easy.",
       "ja": "新しい友だちを作ることはそれほど簡単ではありません。",
       "pages": [
-        634
+        634,
+        638
       ],
       "structure": "SVC",
       "tags": [
@@ -22161,13 +24613,198 @@
       ]
     },
     {
+      "id": "fb-visual-642-375",
+      "chapter": 5,
+      "number": 107,
+      "en": "I like to play video games with my friends.",
+      "ja": "友達とテレビゲームをするのが好きです。",
+      "pages": [
+        642
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "目的語"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "8idPhMuFjgs"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=8idPhMuFjgs"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "like",
+          "lemma": "like",
+          "lemmas": [
+            "like"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "play",
+          "lemma": "play",
+          "lemmas": [
+            "play"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "video",
+          "lemma": "video",
+          "lemmas": [
+            "video"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "games",
+          "lemma": "game",
+          "lemmas": [
+            "game"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "with",
+          "lemma": "with",
+          "lemmas": [
+            "with"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "friends",
+          "lemma": "friend",
+          "lemmas": [
+            "friend"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "目的語"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I",
+        "like",
+        "to",
+        "play",
+        "video",
+        "games",
+        "with",
+        "my",
+        "friends",
+        "i",
+        "game",
+        "friend"
+      ]
+    },
+    {
       "id": "fb-visual-643-244",
       "chapter": 5,
       "number": 107,
       "en": "I like to play video games with my brother.",
       "ja": "兄弟とテレビゲームをするのが好きです。",
       "pages": [
-        643
+        643,
+        644
       ],
       "structure": "要確認",
       "tags": [
@@ -22345,6 +24982,127 @@
         "brother",
         "i",
         "game"
+      ]
+    },
+    {
+      "id": "fb-visual-647-376",
+      "chapter": 5,
+      "number": 108,
+      "en": "To see is to believe.",
+      "ja": "百聞は一見にしかず。",
+      "pages": [
+        647
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "補語"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "yN1pCl-7H4o"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=yN1pCl-7H4o"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "To",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "see",
+          "lemma": "see",
+          "lemmas": [
+            "see"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "believe",
+          "lemma": "believe",
+          "lemmas": [
+            "believe"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "補語"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "To",
+        "see",
+        "is",
+        "to",
+        "believe",
+        "be"
       ]
     },
     {
@@ -22705,6 +25463,188 @@
         "be",
         "it",
         "friend"
+      ]
+    },
+    {
+      "id": "fb-visual-656-377",
+      "chapter": 5,
+      "number": 110,
+      "en": "I make it a rule to exercise every day.",
+      "ja": "毎日運動することにしています。",
+      "pages": [
+        656
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "形式目的語"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "FpTOMOYJ6LI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=FpTOMOYJ6LI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "make",
+          "lemma": "make",
+          "lemmas": [
+            "make"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "it",
+          "lemma": "it",
+          "lemmas": [
+            "it"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "rule",
+          "lemma": "rule",
+          "lemmas": [
+            "rule"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "exercise",
+          "lemma": "exercise",
+          "lemmas": [
+            "exercise"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "every",
+          "lemma": "every",
+          "lemmas": [
+            "every"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "day",
+          "lemma": "day",
+          "lemmas": [
+            "day"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "形式目的語"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I",
+        "make",
+        "it",
+        "a",
+        "rule",
+        "to",
+        "exercise",
+        "every",
+        "day",
+        "i"
       ]
     },
     {
@@ -23092,6 +26032,513 @@
       ]
     },
     {
+      "id": "fb-visual-665-378",
+      "chapter": 5,
+      "number": 111,
+      "en": "I have a lot of homework to do.",
+      "ja": "やるべき宿題がたくさんあります。",
+      "pages": [
+        665
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "形容詞的用法"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "gWrj4kdmlcA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=gWrj4kdmlcA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "lot",
+          "lemma": "lot",
+          "lemmas": [
+            "lot"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "of",
+          "lemma": "of",
+          "lemmas": [
+            "of"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "homework",
+          "lemma": "homework",
+          "lemmas": [
+            "homework"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "do",
+          "lemma": "do",
+          "lemmas": [
+            "do"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "形容詞的用法"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "adjective",
+        "adjectives",
+        "I",
+        "have",
+        "a",
+        "lot",
+        "of",
+        "homework",
+        "to",
+        "do",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-669-379",
+      "chapter": 5,
+      "number": 111,
+      "en": "I have two hamsters to look after.",
+      "ja": "世話をするべきハムスターが2匹います。",
+      "pages": [
+        669
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "形容詞的用法"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "gWrj4kdmlcA"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=gWrj4kdmlcA"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "two",
+          "lemma": "two",
+          "lemmas": [
+            "two"
+          ],
+          "pos": "数詞",
+          "posCandidates": [
+            "数詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "hamsters",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "look",
+          "lemma": "look",
+          "lemmas": [
+            "look"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "after",
+          "lemma": "after",
+          "lemmas": [
+            "after"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "形容詞的用法"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "adjective",
+        "adjectives",
+        "I",
+        "have",
+        "two",
+        "hamsters",
+        "to",
+        "look",
+        "after",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-677-380",
+      "chapter": 5,
+      "number": 113,
+      "en": "Many Japanese students go to Australia to practice English.",
+      "ja": "多くの日本人学生が英語を練習するためにオーストラリアへ行きます。",
+      "pages": [
+        677
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "副詞的用法",
+        "目的"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "sHKwwz_sMFI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=sHKwwz_sMFI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Many",
+          "lemma": "many",
+          "lemmas": [
+            "many"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Japanese",
+          "lemma": "japanese",
+          "lemmas": [
+            "japanese"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "students",
+          "lemma": "student",
+          "lemmas": [
+            "student"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "go",
+          "lemma": "go",
+          "lemmas": [
+            "go"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Australia",
+          "lemma": "australia",
+          "lemmas": [
+            "australia"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "practice",
+          "lemma": "practice",
+          "lemmas": [
+            "practice"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "English",
+          "lemma": "english",
+          "lemmas": [
+            "english"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "副詞的用法",
+        "目的"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "adverb",
+        "adverbs",
+        "Many",
+        "Japanese",
+        "students",
+        "go",
+        "to",
+        "Australia",
+        "practice",
+        "English",
+        "many",
+        "japanese",
+        "student",
+        "australia",
+        "english"
+      ]
+    },
+    {
       "id": "fb-visual-682-89",
       "chapter": 5,
       "number": 113,
@@ -23335,6 +26782,160 @@
       ]
     },
     {
+      "id": "fb-visual-685-381",
+      "chapter": 5,
+      "number": 113,
+      "en": "I'm going to Egypt to go skydiving.",
+      "ja": "スカイダイビングをするためにエジプトへ行きます。",
+      "pages": [
+        685
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "目的"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "sHKwwz_sMFI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=sHKwwz_sMFI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I'm",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "i"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "going",
+          "lemma": null,
+          "lemmas": [
+            "go",
+            "going"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "不定詞マーカー",
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "Egypt",
+          "lemma": "egypt",
+          "lemmas": [
+            "egypt"
+          ],
+          "pos": "固有名詞候補",
+          "posCandidates": [
+            "固有名詞候補"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "go",
+          "lemma": "go",
+          "lemmas": [
+            "go"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "skydiving",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "目的"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I'm",
+        "going",
+        "to",
+        "Egypt",
+        "go",
+        "skydiving",
+        "be",
+        "i",
+        "egypt"
+      ]
+    },
+    {
       "id": "fb-visual-687-247",
       "chapter": 5,
       "number": 114,
@@ -23510,6 +27111,370 @@
       ]
     },
     {
+      "id": "fb-visual-690-382",
+      "chapter": 5,
+      "number": 114,
+      "en": "She must be rich to buy such an expensive car.",
+      "ja": "そんな高価な車を買うなんて彼女はお金持ちに違いありません。",
+      "pages": [
+        690
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "判断の根拠"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "oilP4pstKW0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=oilP4pstKW0"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "She",
+          "lemma": "she",
+          "lemmas": [
+            "she"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "must",
+          "lemma": "must",
+          "lemmas": [
+            "must"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "rich",
+          "lemma": "rich",
+          "lemmas": [
+            "rich"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "buy",
+          "lemma": "buy",
+          "lemmas": [
+            "buy"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "such",
+          "lemma": "such",
+          "lemmas": [
+            "such"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "an",
+          "lemma": "an",
+          "lemmas": [
+            "an"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "expensive",
+          "lemma": "expensive",
+          "lemmas": [
+            "expensive"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "car",
+          "lemma": "car",
+          "lemmas": [
+            "car"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "判断の根拠"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "She",
+        "must",
+        "be",
+        "rich",
+        "to",
+        "buy",
+        "such",
+        "an",
+        "expensive",
+        "car",
+        "she"
+      ]
+    },
+    {
+      "id": "fb-visual-693-383",
+      "chapter": 5,
+      "number": 114,
+      "en": "He grew up to be a famous architect.",
+      "ja": "彼は成長して有名な建築家になりました。",
+      "pages": [
+        693
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "結果"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "oilP4pstKW0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=oilP4pstKW0"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "He",
+          "lemma": "he",
+          "lemmas": [
+            "he"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "grew",
+          "lemma": null,
+          "lemmas": [
+            "grew",
+            "grow"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "up",
+          "lemma": "up",
+          "lemmas": [
+            "up"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "famous",
+          "lemma": "famous",
+          "lemmas": [
+            "famous"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "architect",
+          "lemma": "architect",
+          "lemmas": [
+            "architect"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "結果"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "He",
+        "grew",
+        "up",
+        "to",
+        "be",
+        "a",
+        "famous",
+        "architect",
+        "he",
+        "grow"
+      ]
+    },
+    {
       "id": "fb-visual-697-248",
       "chapter": 5,
       "number": 115,
@@ -23644,6 +27609,148 @@
         "too",
         "much",
         "try"
+      ]
+    },
+    {
+      "id": "fb-visual-698-384",
+      "chapter": 5,
+      "number": 115,
+      "en": "It's OK not to be perfect!",
+      "ja": "完璧でなくてもいいんだよ！",
+      "pages": [
+        698
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "否定"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "opb67AJZ2Uk"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=opb67AJZ2Uk"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "It's",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "it"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "OK",
+          "lemma": "ok",
+          "lemmas": [
+            "ok"
+          ],
+          "pos": "間投詞",
+          "posCandidates": [
+            "間投詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "not",
+          "lemma": "not",
+          "lemmas": [
+            "not"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "perfect",
+          "lemma": "perfect",
+          "lemmas": [
+            "perfect"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "否定"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "negation",
+        "It's",
+        "OK",
+        "not",
+        "to",
+        "be",
+        "perfect",
+        "it",
+        "ok"
       ]
     },
     {
@@ -24023,6 +28130,191 @@
       ]
     },
     {
+      "id": "fb-visual-712-385",
+      "chapter": 5,
+      "number": 118,
+      "en": "She seems to be happy in her new school.",
+      "ja": "彼女は新しい学校で楽しそうです。",
+      "pages": [
+        712
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "seem"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "4sjcJnRsgGY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=4sjcJnRsgGY"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "She",
+          "lemma": "she",
+          "lemmas": [
+            "she"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "seems",
+          "lemma": null,
+          "lemmas": [
+            "see",
+            "seem"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "lemmas": [
+            "happy"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "in",
+          "lemma": "in",
+          "lemmas": [
+            "in"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "her",
+          "lemma": "her",
+          "lemmas": [
+            "her"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "school",
+          "lemma": "school",
+          "lemmas": [
+            "school"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "seem"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "She",
+        "seems",
+        "to",
+        "be",
+        "happy",
+        "in",
+        "her",
+        "new",
+        "school",
+        "she",
+        "see",
+        "seem"
+      ]
+    },
+    {
       "id": "fb-visual-713-250",
       "chapter": 5,
       "number": 118,
@@ -24203,6 +28495,210 @@
         "school",
         "she",
         "appear"
+      ]
+    },
+    {
+      "id": "fb-visual-716-386",
+      "chapter": 5,
+      "number": 119,
+      "en": "I'm glad to have made so many new friends here.",
+      "ja": "ここでたくさんの新しい友達ができてうれしいです。",
+      "pages": [
+        716
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "完了形"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "l3m1k1nsbcY"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=l3m1k1nsbcY"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I'm",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "i"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "glad",
+          "lemma": "glad",
+          "lemmas": [
+            "glad"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "made",
+          "lemma": null,
+          "lemmas": [
+            "made",
+            "make"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "so",
+          "lemma": "so",
+          "lemmas": [
+            "so"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "many",
+          "lemma": "many",
+          "lemmas": [
+            "many"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "friends",
+          "lemma": "friend",
+          "lemmas": [
+            "friend"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "here",
+          "lemma": "here",
+          "lemmas": [
+            "here"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "完了形"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I'm",
+        "glad",
+        "to",
+        "have",
+        "made",
+        "so",
+        "many",
+        "new",
+        "friends",
+        "here",
+        "be",
+        "i",
+        "make",
+        "friend"
       ]
     },
     {
@@ -24553,6 +29049,393 @@
       ]
     },
     {
+      "id": "fb-visual-723-387",
+      "chapter": 5,
+      "number": 120,
+      "en": "Tell me when to start.",
+      "ja": "いつ始めればいいか教えてください。",
+      "pages": [
+        723
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "疑問詞",
+        "when"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "3Nm8ppVM1uE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=3Nm8ppVM1uE"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Tell",
+          "lemma": "tell",
+          "lemmas": [
+            "tell"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "me",
+          "lemma": "me",
+          "lemmas": [
+            "me"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "when",
+          "lemma": "when",
+          "lemmas": [
+            "when"
+          ],
+          "pos": "接続詞",
+          "posCandidates": [
+            "接続詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "start",
+          "lemma": "start",
+          "lemmas": [
+            "start"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "疑問詞",
+        "when"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "question words",
+        "wh questions",
+        "Tell",
+        "me",
+        "when",
+        "to",
+        "start",
+        "tell"
+      ]
+    },
+    {
+      "id": "fb-visual-725-388",
+      "chapter": 5,
+      "number": 120,
+      "en": "I know where to find them.",
+      "ja": "どこで彼らを見つけられるか知っています。",
+      "pages": [
+        725
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "疑問詞",
+        "where"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "3Nm8ppVM1uE"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=3Nm8ppVM1uE"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "know",
+          "lemma": "know",
+          "lemmas": [
+            "know"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "where",
+          "lemma": "where",
+          "lemmas": [
+            "where"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "find",
+          "lemma": "find",
+          "lemmas": [
+            "find"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "them",
+          "lemma": "them",
+          "lemmas": [
+            "them"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "疑問詞",
+        "where"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "question words",
+        "wh questions",
+        "I",
+        "know",
+        "where",
+        "to",
+        "find",
+        "them",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-728-389",
+      "chapter": 5,
+      "number": 121,
+      "en": "She is sure to win.",
+      "ja": "彼女は必ず勝ちます。",
+      "pages": [
+        728
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "可能性"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Zw3X7wiebj0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Zw3X7wiebj0"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "She",
+          "lemma": "she",
+          "lemmas": [
+            "she"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "is",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sure",
+          "lemma": "sure",
+          "lemmas": [
+            "sure"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "win",
+          "lemma": "win",
+          "lemmas": [
+            "win"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "可能性"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "She",
+        "is",
+        "sure",
+        "to",
+        "win",
+        "she",
+        "be"
+      ]
+    },
+    {
       "id": "fb-visual-731-252",
       "chapter": 5,
       "number": 121,
@@ -24868,6 +29751,780 @@
       ]
     },
     {
+      "id": "fb-visual-736-390",
+      "chapter": 5,
+      "number": 122,
+      "en": "OK. I'm ready to go.",
+      "ja": "出発の準備ができました。",
+      "pages": [
+        736
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "ready"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Hnad-tLwOXM"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Hnad-tLwOXM"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "OK",
+          "lemma": "ok",
+          "lemmas": [
+            "ok"
+          ],
+          "pos": "間投詞",
+          "posCandidates": [
+            "間投詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I'm",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "i"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "ready",
+          "lemma": "ready",
+          "lemmas": [
+            "ready"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "go",
+          "lemma": "go",
+          "lemmas": [
+            "go"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "ready"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "OK",
+        "I'm",
+        "ready",
+        "to",
+        "go",
+        "ok",
+        "be",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-738-391",
+      "chapter": 5,
+      "number": 122,
+      "en": "I'm happy to lend you my tennis racket.",
+      "ja": "喜んでテニスラケットを貸しますよ。",
+      "pages": [
+        738
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "happy"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Hnad-tLwOXM"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Hnad-tLwOXM"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I'm",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "i"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "happy",
+          "lemma": "happy",
+          "lemmas": [
+            "happy"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "lend",
+          "lemma": "lend",
+          "lemmas": [
+            "lend"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "you",
+          "lemma": "you",
+          "lemmas": [
+            "you"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "my",
+          "lemma": "my",
+          "lemmas": [
+            "my"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "tennis",
+          "lemma": "tennis",
+          "lemmas": [
+            "tennis"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "racket",
+          "lemma": "racket",
+          "lemmas": [
+            "racket"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "happy"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I'm",
+        "happy",
+        "to",
+        "lend",
+        "you",
+        "my",
+        "tennis",
+        "racket",
+        "be",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-740-392",
+      "chapter": 5,
+      "number": 122,
+      "en": "Be careful to check the bill before paying.",
+      "ja": "支払う前に請求書を確認するよう気をつけてください。",
+      "pages": [
+        740
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "careful"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Hnad-tLwOXM"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Hnad-tLwOXM"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "careful",
+          "lemma": null,
+          "lemmas": [
+            "care",
+            "careful"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞",
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "check",
+          "lemma": "check",
+          "lemmas": [
+            "check"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "bill",
+          "lemma": "bill",
+          "lemmas": [
+            "bill"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "before",
+          "lemma": "before",
+          "lemmas": [
+            "before"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "paying",
+          "lemma": null,
+          "lemmas": [
+            "pay",
+            "paying"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "careful"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "Be",
+        "careful",
+        "to",
+        "check",
+        "the",
+        "bill",
+        "before",
+        "paying",
+        "be",
+        "care",
+        "pay"
+      ]
+    },
+    {
+      "id": "fb-visual-742-393",
+      "chapter": 5,
+      "number": 122,
+      "en": "I'm sorry to hear that.",
+      "ja": "それを聞いてお気の毒に思います。",
+      "pages": [
+        742
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "sorry"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "Hnad-tLwOXM"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=Hnad-tLwOXM"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I'm",
+          "lemma": null,
+          "lemmas": [
+            "be",
+            "i"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "代名詞",
+            "助動詞／be動詞"
+          ],
+          "role": "V",
+          "roles": [
+            "V"
+          ],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "sorry",
+          "lemma": "sorry",
+          "lemmas": [
+            "sorry"
+          ],
+          "pos": "間投詞",
+          "posCandidates": [
+            "間投詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "hear",
+          "lemma": "hear",
+          "lemmas": [
+            "hear"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "that",
+          "lemma": "that",
+          "lemmas": [
+            "that"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "sorry"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I'm",
+        "sorry",
+        "to",
+        "hear",
+        "that",
+        "be",
+        "i"
+      ]
+    },
+    {
+      "id": "fb-visual-743-394",
+      "chapter": 5,
+      "number": 123,
+      "en": "I have enough money to buy a new smartphone.",
+      "ja": "新しいスマートフォンを買うのに十分なお金があります。",
+      "pages": [
+        743
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "enough to"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "5MwwQT_mIbI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=5MwwQT_mIbI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "have",
+          "lemma": "have",
+          "lemmas": [
+            "have"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "enough",
+          "lemma": "enough",
+          "lemmas": [
+            "enough"
+          ],
+          "pos": "限定詞",
+          "posCandidates": [
+            "限定詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "money",
+          "lemma": "money",
+          "lemmas": [
+            "money"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "buy",
+          "lemma": "buy",
+          "lemmas": [
+            "buy"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "a",
+          "lemma": "a",
+          "lemmas": [
+            "a"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "new",
+          "lemma": "new",
+          "lemmas": [
+            "new"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "smartphone",
+          "lemma": null,
+          "lemmas": [],
+          "pos": "要確認",
+          "posCandidates": [],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "要確認"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "enough to"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I",
+        "have",
+        "enough",
+        "money",
+        "to",
+        "buy",
+        "a",
+        "new",
+        "smartphone",
+        "i"
+      ]
+    },
+    {
       "id": "fb-visual-747-253",
       "chapter": 5,
       "number": 123,
@@ -25002,6 +30659,344 @@
         "speak",
         "i",
         "be"
+      ]
+    },
+    {
+      "id": "fb-visual-749-395",
+      "chapter": 5,
+      "number": 123,
+      "en": "I was too shocked to move.",
+      "ja": "ショックを受けすぎて動けませんでした。",
+      "pages": [
+        749
+      ],
+      "structure": "要確認",
+      "tags": [
+        "不定詞",
+        "too to"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "5MwwQT_mIbI"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=5MwwQT_mIbI"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "was",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "too",
+          "lemma": "too",
+          "lemmas": [
+            "too"
+          ],
+          "pos": "副詞",
+          "posCandidates": [
+            "副詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "shocked",
+          "lemma": "shocked",
+          "lemmas": [
+            "shocked"
+          ],
+          "pos": "形容詞",
+          "posCandidates": [
+            "形容詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "move",
+          "lemma": "move",
+          "lemmas": [
+            "move"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "不定詞",
+        "too to"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "I",
+        "was",
+        "too",
+        "shocked",
+        "to",
+        "move",
+        "i",
+        "be"
+      ]
+    },
+    {
+      "id": "fb-visual-750-396",
+      "chapter": 5,
+      "number": 124,
+      "en": "To tell the truth, I didn't study for the test.",
+      "ja": "実を言うと、テストの勉強をしませんでした。",
+      "pages": [
+        750
+      ],
+      "structure": "要確認",
+      "tags": [
+        "独立不定詞",
+        "to tell the truth"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "VC1lOOM4ZA0"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=VC1lOOM4ZA0"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "To",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "tell",
+          "lemma": "tell",
+          "lemmas": [
+            "tell"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "truth",
+          "lemma": "truth",
+          "lemmas": [
+            "truth"
+          ],
+          "pos": "名詞",
+          "posCandidates": [
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "I",
+          "lemma": "i",
+          "lemmas": [
+            "i"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "didn't",
+          "lemma": null,
+          "lemmas": [
+            "do",
+            "not"
+          ],
+          "pos": "助動詞",
+          "posCandidates": [
+            "助動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "study",
+          "lemma": "study",
+          "lemmas": [
+            "study"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "for",
+          "lemma": "for",
+          "lemmas": [
+            "for"
+          ],
+          "pos": "前置詞",
+          "posCandidates": [
+            "前置詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "the",
+          "lemma": "the",
+          "lemmas": [
+            "the"
+          ],
+          "pos": "冠詞",
+          "posCandidates": [
+            "冠詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "test",
+          "lemma": "test",
+          "lemmas": [
+            "test"
+          ],
+          "pos": "要確認",
+          "posCandidates": [
+            "動詞",
+            "名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "独立不定詞",
+        "to tell the truth",
+        "不定詞"
+      ],
+      "keywordsEn": [
+        "infinitive",
+        "To",
+        "tell",
+        "the",
+        "truth",
+        "I",
+        "didn't",
+        "study",
+        "for",
+        "test",
+        "to",
+        "i",
+        "do",
+        "not"
       ]
     },
     {
@@ -25165,6 +31160,7 @@
       "en": "Making new friends is not so easy.",
       "ja": "新しい友だちを作ることはそれほど簡単ではありません。",
       "pages": [
+        758,
         760
       ],
       "structure": "要確認",
@@ -26758,6 +32754,139 @@
         "nobody",
         "like",
         "be",
+        "scold"
+      ]
+    },
+    {
+      "id": "fb-visual-783-397",
+      "chapter": 6,
+      "number": 131,
+      "en": "Nobody likes to be scolded.",
+      "ja": "誰も叱られるのは好きではありません。",
+      "pages": [
+        783
+      ],
+      "structure": "要確認",
+      "tags": [
+        "動名詞",
+        "受動態",
+        "不定詞との比較"
+      ],
+      "phrases": [],
+      "roles": {
+        "S": [],
+        "V": [],
+        "O": [],
+        "C": [],
+        "M": []
+      },
+      "source": "Factbook PDF.pdf",
+      "textVerification": "visual",
+      "videoMatch": "visually reviewed PDF slide and title/sequence correspondence; playback not verified",
+      "exampleType": "example_type_unconfirmed",
+      "numberStatus": "topic_candidate",
+      "videoMatchStatus": "topic_candidate",
+      "videoIds": [
+        "t2go7jLW34o"
+      ],
+      "videoUrls": [
+        "https://www.youtube.com/watch?v=t2go7jLW34o"
+      ],
+      "translationStatus": "authored_translation",
+      "tokens": [
+        {
+          "surface": "Nobody",
+          "lemma": "nobody",
+          "lemmas": [
+            "nobody"
+          ],
+          "pos": "代名詞",
+          "posCandidates": [
+            "代名詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "likes",
+          "lemma": "like",
+          "lemmas": [
+            "like"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "to",
+          "lemma": "to",
+          "lemmas": [
+            "to"
+          ],
+          "pos": "不定詞マーカー",
+          "posCandidates": [
+            "不定詞マーカー"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "be",
+          "lemma": "be",
+          "lemmas": [
+            "be"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        },
+        {
+          "surface": "scolded",
+          "lemma": "scold",
+          "lemmas": [
+            "scold"
+          ],
+          "pos": "動詞",
+          "posCandidates": [
+            "動詞"
+          ],
+          "role": "要確認",
+          "roles": [],
+          "analysisStatus": "辞書・形態候補"
+        }
+      ],
+      "keywordsJa": [
+        "動名詞",
+        "受動態",
+        "不定詞との比較"
+      ],
+      "keywordsEn": [
+        "passive voice",
+        "infinitive",
+        "gerund",
+        "gerunds",
+        "comparison",
+        "comparative",
+        "superlative",
+        "noun",
+        "nouns",
+        "Nobody",
+        "likes",
+        "to",
+        "be",
+        "scolded",
+        "nobody",
+        "like",
         "scold"
       ]
     },
