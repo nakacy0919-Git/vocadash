@@ -14,6 +14,25 @@ test('speech hypotheses prefer an identified specific grammar term in context',(
  assert.equal(grammarSpeechAlternatives(['冠詞の動画','漢詩のざの動画'])[0],'冠詞 theの動画');
  assert.equal(grammarSpeechAlternatives(['show me happy','冠詞の動画'])[0],'show me happy');
 });
+test('expanded Japanese grammar correction covers modifiers, case, verb forms and mixed English',()=>{
+ const cases=[
+ ['就職の動画',255],['後置就職を教えて',258],['前置就職の動画',255],['名詞を就職する動画',255],
+ ['現在分子の後置就職',132],['名詞を就職する関係代名詞',163],
+ ['関係代名詞の主角',163],['関係大名詞の所有角',165],['目的角の解説',244],
+ ['先行詩の動画',163],['形式主護の動画',109],['名刺的用法の動画',106],
+ ['不定詞の名詞的用法の目的語',107],['前置詞の目的語',275],
+ ['負荷疑問文の動画',199],['比較球を教えて',153],['最上球の動画',159],
+ ['間接和法の動画',215],['再起代名詞の動画',246],['限定子の動画',227],
+ ['前置詞のイン',293],['前置詞のオン',296],['助動詞のマスト',65],
+ ['関係代名詞のウィッチ',164],['関係代名詞のザット',167],['関係代名詞のフーム',164],
+ ['関係副詞のウェン',171],['関係副詞のホワイ',172],
+ ['しゅうしょくの動画',255],['かんけいだいめいしのしょゆうかく',165],
+ ['ケイシキシュゴの動画',109],['フカギモンブンの動画',199],
+ ];
+ for(const [raw,number] of cases){const parsed=parseVoice(normalizeGrammarSpeech(raw));assert.equal(parsed.kind,'grammar',raw);assert.equal(searchFactbook(parsed.value).results[0]?.number,number,raw);}
+ for(const raw of ['就職活動の動画','就職面接の解説','保護者の動画','名刺交換の動画','監視カメラの動画','名詞同士','show me complement'])assert.equal(normalizeGrammarSpeech(raw),raw);
+ assert.equal(parseVoice('show me complement').kind,'search');
+});
 test('return phrases are commands only, not arbitrary sentences',()=>{
  for(const q of ['バック','バックして戻れ','戻って','元の画面に戻って','ダッシュに戻ってください','Back','Go back','Return to Dash'])assert.ok(isGrammarReturnCommand(q),q);
  for(const q of ['バックグラウンド','戻ってくるという例文','関係詞の動画'])assert.equal(isGrammarReturnCommand(q),false,q);
