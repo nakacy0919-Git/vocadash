@@ -48,7 +48,7 @@ const coreNodes=FACTBOOK_BROWSE_CHAPTERS.filter(c=>c.chapter>0).flatMap(c=>{
 // Only index identifiable lessons. A supplemental video is assigned by its explicit title.
 const extraTargets={
  'XHJgLr0rWWg':298,'Y7Gah11QUVw':311,'pjH_929qRYc':88,'Xfnq90lk7JE':188,'h6jcLTMB17M':178,'LnAb6cqgBlo':153,'_1ooeJY1qnI':185,'W56crb6wZSI':125,'CD-ied_37xg':132,'-WtqcCCF2vU':220,
- 'q6VkbsxRoRs':293,'PCWzyAdgBpA':296,'vmFXQky_G3o':298,'DCLFpKB7zxQ':58,'Arx_F-VK8Ac':302,'it7VV9RLks8':54,'4KswFGah4c8':295,'Crp_CsuqSdc':276,'BERJsnBmUX0':59,'G7vcQvKx050':54,'Woefw2TwWa4':282,'PdrdFncMiw4':294,'YYFCwYDvTeE':291,'ewjBa63L2fs':153,'7yovFukGG0Q':280,'Fpq8YPc9YTA':304,'9ciCBHIzBXg':278,'mk8YQvA5XhQ':59,'Q7tsbwW2s2A':300,'mDVOeIFWeQs':299,'-E1NfRKp5FA':279,'djLUcopJzC4':286,'EijuM6z7SfA':292,'qtiBqRUBcIg':284,'Er4AqDbtQOc':303,'PLF_7tUXMH0':277,'ebHvhPeVkvE':283,'drvbpzFiDa4':285,'WQlWyNDjGa8':288,'902ODisrUVo':290,'SB5ErLjyngM':163,'N_68E1T-dvM':307,'9kcRhoO68sg':283,'zwP6Q2KHNNQ':287
+ 'q6VkbsxRoRs':293,'PCWzyAdgBpA':296,'vmFXQky_G3o':298,'DCLFpKB7zxQ':58,'Arx_F-VK8Ac':302,'it7VV9RLks8':54,'4KswFGah4c8':295,'Crp_CsuqSdc':276,'BERJsnBmUX0':54,'G7vcQvKx050':54,'Woefw2TwWa4':282,'PdrdFncMiw4':294,'YYFCwYDvTeE':291,'ewjBa63L2fs':153,'7yovFukGG0Q':280,'Fpq8YPc9YTA':304,'9ciCBHIzBXg':278,'mk8YQvA5XhQ':59,'Q7tsbwW2s2A':300,'mDVOeIFWeQs':299,'-E1NfRKp5FA':279,'djLUcopJzC4':286,'EijuM6z7SfA':292,'qtiBqRUBcIg':284,'Er4AqDbtQOc':303,'PLF_7tUXMH0':277,'ebHvhPeVkvE':283,'drvbpzFiDa4':285,'WQlWyNDjGa8':288,'902ODisrUVo':290,'SB5ErLjyngM':163,'N_68E1T-dvM':307,'9kcRhoO68sg':283,'zwP6Q2KHNNQ':287
 };
 const numberTopics=coreNodes.filter(n=>n.topic);
 const identifiable=v=>v.id&&!v.title.includes('題名に詳細なし');
@@ -329,7 +329,7 @@ for(const n of lessons){
  directed(n.id,t.id,'foundation','「'+n.label+'」を理解する上で、上位テーマ「'+t.label+'」の全体像を確認できます。');
  if(!n.video.chapter){
   const target=numberNodes.get(extraTargets[n.video.id]);
-  if(target)connect(n.id,target.id,'supplement','「'+n.label+'」の補足学習として、関連する「'+target.label+'」の解説を比較できます。タイトルに基づく関連付けです。');
+  if(target)connect(n.id,target.id,'supplement','「'+n.label+'」と「'+target.label+'」は関連する学習テーマです。タイトルを手掛かりにした補足候補であり、同じ内容の動画とは限りません。');
  }
 }
 // Ordered links to individual videos. Same-topic suggestions are explicitly labelled as such.
@@ -340,6 +340,12 @@ export function grammarRelatedVideos(id){
  const edges=grammarRelations(id);
  for(const e of edges)if(e.node.video&&e.type!=='lesson')add(e.node,e);
  const ownTopic=n.video?n.topicId:n.topic?n.id:null;
+ if(!n.video){
+  const children=lessons.filter(v=>ownTopic?v.topicId===ownTopic:v.chapter===n.chapter);
+  for(const child of children)for(const e of grammarRelations(child.id).filter(e=>e.node.video&&e.type!=='lesson'&&e.type!=='supplement'&&(ownTopic?e.node.topicId!==ownTopic:e.node.chapter!==n.chapter))){
+   add(e.node,{type:e.type,reason:'「'+child.label+'」とのつながり：'+e.reason,examples:e.examples});
+  }
+ }
  if(ownTopic)for(const c of lessons.filter(v=>v.topicId===ownTopic))add(c,{type:'lesson',reason:'同じ詳細テーマ「'+GRAMMAR_BY_ID.get(ownTopic).label+'」に属する動画です。',examples:null});
  else if(!n.video)for(const c of lessons.filter(v=>v.chapter===n.chapter))add(c,{type:'lesson',reason:'同じ章「'+n.label+'」の個別解説です。',examples:null});
  // Recommend from explicitly connected detailed themes, not arbitrary distant chapters.

@@ -1,6 +1,5 @@
 import React,{useMemo,useState} from 'react';
 import {GRAMMAR_NODES,GRAMMAR_BY_ID,RELATION_LABELS,grammarRelations,findGrammarNodes,grammarRelatedVideos,GRAMMAR_VIDEO_COUNT} from '../lib/grammarUniverse.js';
-import {browseFactbook} from '../lib/factbookSearch.js';
 import './GrammarUniverse.css';
 import GrammarConnections from './GrammarConnections.jsx';
 const positions=[[18,18],[50,14],[82,18],[18,82],[50,86],[82,82]];
