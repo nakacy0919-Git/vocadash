@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import data from '../data/factbookVideoIndex.json' with {type:'json'};
+import {originalGrammarExamples,markedExampleParts,grammarExampleMode} from './grammarOriginalExamples.js';
+test('title-aligned original examples cover 340 identifiable videos and never unnamed videos',()=>{const covered=data.videos.filter(v=>originalGrammarExamples(v).length);assert.equal(covered.length,340);assert.ok(data.videos.filter(v=>v.title.includes('題名に詳細なし')).every(v=>!originalGrammarExamples(v).length));for(const v of covered)for(const e of originalGrammarExamples(v)){assert.ok(e.en&&e.ja&&e.point);assert.ok(markedExampleParts(e.marked).some(p=>p.focus));assert.equal(markedExampleParts(e.marked).map(p=>p.text).join(''),e.en);assert.equal(e.source,'VocaDash original');}});
+test('supplemental videos match their own explicit topic rather than approximate numbering',()=>{assert.match(originalGrammarExamples({id:'h6jcLTMB17M',title:'過去の状況についての仮定法'})[0].en,/had left/);assert.match(originalGrammarExamples({id:'BERJsnBmUX0',title:'現在完了：継続'})[0].en,/for five years/);assert.match(originalGrammarExamples({id:'ebHvhPeVkvE',title:'前置詞along'})[0].en,/along/);});
+test('source mode falls back to original when no source and compare needs both',()=>{assert.equal(grammarExampleMode('source',false,true),'original');assert.equal(grammarExampleMode('compare',true,true),'compare');assert.equal(grammarExampleMode('compare',true,false),'source');assert.equal(grammarExampleMode('compare',false,false),'none');});

@@ -6,6 +6,7 @@ import GrammarUniverse from './GrammarUniverse.jsx';
 import GrammarConnections from './GrammarConnections.jsx';
 import {grammarVideoNode} from '../lib/grammarUniverse.js';
 import {ExampleSlidesProvider,ExampleSlidePreview,ExampleSlideViewer} from './ExampleSlides.jsx';
+import {originalGrammarExamples,markedExampleParts,grammarExampleMode} from '../lib/grammarOriginalExamples.js';
 
 const chapterIcons=['S V O','TENSE','CAN','BE + PP','TO','-ING','V-ING','AS / THAN','WHO','IF','NOT','WH?','!','NOUN','ADJ','ADV','IN / ON','AND'];
 const roles={S:'主語',V:'動詞',O:'目的語',C:'補語',M:'修飾語'};
@@ -44,16 +45,27 @@ function ChapterCard({chapter:c,onClick}){
 function Thumb({video,onClick,active=false,compact=false}){
  return <button type="button" className={`fb-video-card${compact?' fb-video-mini':''}${active?' is-active':''}`} onClick={onClick} aria-label={`${video.title} を見る`} aria-current={active?'true':undefined}>
   <div className="fb-video-image"><div className="fb-thumbnail-fallback" aria-hidden="true"><span>{video.chapter?chapterIcons[video.chapter-1]:'GRAMMAR'}</span><small>{labelNo(video)}</small></div><img alt="" loading="lazy" src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`} onError={e=>{e.currentTarget.style.visibility='hidden';}}/><span className="fb-play-mark" aria-hidden="true"/>{active&&<b className="fb-playing">選択中</b>}</div>
-  <div className="fb-video-caption"><small>{labelNo(video)}{video.chapter?` · CH ${video.chapter}`:''}</small><strong>{video.title}</strong>{!compact&&<span>{video.examples?.length?`${video.examples.length} 例文`:'動画解説'}</span>}</div>
+  <div className="fb-video-caption"><small>{labelNo(video)}{video.chapter?` · CH ${video.chapter}`:''}</small><strong>{video.title}</strong>{!compact&&<span>{video.examples?.length?`教材 ${video.examples.length}例`:'動画解説'}{originalGrammarExamples(video).length?` · 独自 ${originalGrammarExamples(video).length}例`:''}</span>}</div>
  </button>;
 }
+function OriginalExampleCard({example}){return <section className="fb-original-card"><div className="fb-original-label">VOCADASH ORIGINAL</div><p lang="en">{markedExampleParts(example.marked).map((part,i)=>part.focus?<mark key={i}>{part.text}</mark>:<React.Fragment key={i}>{part.text}</React.Fragment>)}</p><div className="fb-original-ja">{example.ja}</div><div className="fb-original-point"><small>文法ポイント</small><span>{example.point}</span></div></section>;}
 function LessonDetail({video,onPresent}){
  const [exampleIndex,setExampleIndex]=useState(0),[tab,setTab]=useState('sentence'),[wordPage,setWordPage]=useState(0);
  const examples=video.examples||[],example=examples[exampleIndex],tokens=example?.tokens||[];
+ const original=useMemo(()=>originalGrammarExamples(video),[video.id,video.number,video.title]);
+ const [preferredMode,setPreferredMode]=useState('source'),[originalIndex,setOriginalIndex]=useState(0);
+ const mode=grammarExampleMode(preferredMode,!!examples.length,!!original.length),originalExample=original[originalIndex];
  const step=n=>{setExampleIndex(n);setWordPage(0);};
  return <aside className="fb-detail" aria-label="例文と詳細情報">
   <header className="fb-detail-head"><div><span>LESSON NOTES</span><h3>例文・文法解説</h3></div><small>{labelNo(video)}</small></header>
-  {example?<><div className="fb-example-nav"><span>例文 {exampleIndex+1} / {examples.length}</span><div><button aria-label="前の例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></div></div>
+  <div className="fb-example-source-tabs" role="tablist" aria-label="例文の種類"><button role="tab" aria-selected={mode==='source'} disabled={!examples.length} onClick={()=>setPreferredMode('source')}>教材例文 <small>{examples.length}</small></button><button role="tab" aria-selected={mode==='original'} disabled={!original.length} onClick={()=>setPreferredMode('original')}>VocaDash例文 <small>{original.length}</small></button><button role="tab" aria-selected={mode==='compare'} disabled={!examples.length||!original.length} onClick={()=>setPreferredMode('compare')}>比較表示</button></div>
+  {mode==='original'||mode==='compare'?<div className="fb-detail-content fb-original-content" role="tabpanel">
+   {mode==='compare'&&example&&<><div className="fb-compare-topic"><small>共通の学習テーマ</small><strong>{video.title}</strong><p>同じ動画テーマで例文を比べます。教材例文との動画対応は索引に基づく候補で、同義の言い換えとは限りません。</p></div><section className="fb-compare-source"><header><b>教材例文</b><span>{exampleIndex+1} / {examples.length}</span><button aria-label="前の教材例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の教材例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></header><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div><ExampleSlidePreview example={example} onPresent={()=>onPresent({examples,index:exampleIndex})}/></section></>}
+   {originalExample&&<><div className="fb-original-nav"><b>オリジナル例文</b><span>{originalIndex+1} / {original.length}</span><button aria-label="前のオリジナル例文" disabled={originalIndex===0} onClick={()=>setOriginalIndex(i=>i-1)}>‹</button><button aria-label="次のオリジナル例文" disabled={originalIndex+1>=original.length} onClick={()=>setOriginalIndex(i=>i+1)}>›</button></div><OriginalExampleCard example={originalExample}/></>}
+   {mode==='compare'&&<div className="fb-compare-note"><b>見比べるポイント</b><p>対象の文法表現、主語・動詞・修飾語、場面や意味の違いを確認しましょう。緑色の強調部分はVocaDash例文で学ぶ文法の目印です。</p></div>}
+   {!examples.length&&<small className="fb-original-notice">この動画の教材例文は未照合です。以下の例文は独自作成したものです。</small>}
+   <small className="fb-original-notice">VocaDash独自作成 · 動画タイトルに対応した学習例文 · PDFや動画の引用ではありません。</small>
+  </div>:example?<><div className="fb-example-nav"><span>例文 {exampleIndex+1} / {examples.length}</span><div><button aria-label="前の例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></div></div>
    <div className="fb-detail-tabs" role="tablist"><button role="tab" aria-selected={tab==='sentence'} onClick={()=>setTab('sentence')}>例文・構文</button><button role="tab" aria-selected={tab==='words'} onClick={()=>setTab('words')}>語彙・品詞</button></div>
    <div className="fb-detail-content" role="tabpanel">
     {tab==='sentence'?<><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>
