@@ -200,3 +200,5 @@ body:has(.vd-library-home) .vd-voice-shell:not(.in-universe) .vd-orb-full{
 
 /* Trim the white margin of the supplied promotional image in the small callout. */
 .lh-sheet-hint-open>img{width:100%;aspect-ratio:1.8;object-fit:cover;object-position:center 55%}
+
+.lh-quick .lh-grammar-universe-entry{background:linear-gradient(135deg,#dfe8cf,#f4edcf);color:#36573e;border:1px solid #9eb68d;font-weight:850;box-shadow:0 2px 7px #28453122}.lh-quick .lh-grammar-universe-entry:hover{background:#f3f7e6}
