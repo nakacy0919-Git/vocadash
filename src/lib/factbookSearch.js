@@ -30,7 +30,7 @@ const browseExamplesById=new Map();
 export function matchedVideoIds(example,videos){
  if(example.textVerification!=='visual')return [];
  const ids=new Set(example.videoIds||[]);
- return videos.filter(v=>ids.has(v.id)&&v.kind==='numbered'&&v.number===example.number&&v.chapter===example.chapter).map(v=>v.id);
+ return videos.filter(v=>ids.has(v.id)&&((v.kind==='numbered'&&v.number===example.number&&v.chapter===example.chapter&&!/題名に詳細なし|テーマ不明/.test(v.title||''))||(['Shorts','サンプル'].includes(v.kind)&&(example.supplementalMatches||[]).some(m=>m.id===v.id&&m.title===v.title&&m.kind===v.kind)))).map(v=>v.id);
 }
 for(const e of factbookExamples.examples)for(const id of matchedVideoIds(e,factbookVideoIndex.videos)){const rows=browseExamplesById.get(id)||[];rows.push(e);browseExamplesById.set(id,rows);}
 export const FACTBOOK_BROWSE_CHAPTERS=[...FACTBOOK_CHAPTERS.map(c=>({...c,topics:(TOPIC_RANGES[c.chapter]||[]).map(([label,start,end])=>({label,start,end}))})),{chapter:0,category:'補足動画・Shorts',topics:[]}].map(c=>({...c,count:factbookVideoIndex.videos.filter(v=>v.id&&(c.chapter===0?!v.chapter:v.chapter===c.chapter)).length}));
@@ -89,7 +89,7 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
   if(v.kind==="教材紹介"||v.kind==="その他"||!v.id)continue;
   if(chapter&&v.chapter!==chapter)continue;
   const title=v.title||"",category=v.category||"";
-  const examples=v.kind==="numbered"?(examplesById.get(v.id)||[]):[];
+  const examples=examplesById.get(v.id)||[];
   const matches=[];
   let titleScore=0,relatedScore=0;
   if(q&&phraseHas(title,q)){titleScore=125;matches.push("解説タイトル")}

@@ -45,6 +45,14 @@ test('only visually verified, explicit matching chapter and video numbers are at
  assert.deepEqual(matchedVideoIds({...example,textVerification:'ocr'},videos),[]);
 });
 
+test('supplemental videos attach only the manually reviewed exact ID and title',()=>{
+ const videos=[{id:'s',kind:'Shorts',title:'前置詞in'},{id:'t',kind:'Shorts',title:'前置詞in'}];
+ const example={textVerification:'visual',videoIds:['s','t'],supplementalMatches:[{id:'s',kind:'Shorts',title:'前置詞in'}]};
+ assert.deepEqual(matchedVideoIds(example,videos),['s']);
+ assert.deepEqual(matchedVideoIds(example,[{...videos[0],title:'前置詞on'}]),[]);
+ assert.deepEqual(matchedVideoIds({...example,textVerification:'ocr'},videos),[]);
+});
+
 test('grammar requests have their own voice route',()=>{
  for(const q of ['関係詞がわからない','家庭法を教えて','主語は何か','現在分詞','形容詞','副詞','show me present participle','英文法動画で natto']){
   assert.equal(parseVoice(q).kind,'grammar',q);

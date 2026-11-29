@@ -74,7 +74,7 @@ function LessonDetail({video,onPresent}){
      {!!example.tags?.length&&<section className="fb-detail-section"><h4>文法ポイント</h4><div className="fb-tags">{example.tags.map(tag=><span key={tag}>{tag}</span>)}</div></section>}
      {!!example.phrases?.length&&<section className="fb-detail-section"><h4>重要フレーズ</h4><p>{example.phrases.join(' · ')}</p></section>}
     </>:<><div className="fb-example fb-example-small"><p lang="en">{example.en}</p></div><div className="fb-word-table"><div className="fb-word-header"><span>単語・原形</span><span>品詞 / 文要素</span></div>{tokens.slice(wordPage*5,(wordPage+1)*5).map((t,i)=><div className="fb-word-row" key={`${wordPage}-${i}`}><span><b>{t.surface}</b><small>{t.lemma||t.lemmas?.join(' / ')||'原形未確認'}</small></span><span>{t.pos}<small>{t.role}</small></span></div>)}</div><Pager page={wordPage} total={tokens.length} size={5} onPage={setWordPage} label="語彙"/></>}
-   </div><footer className="fb-detail-source">PDF {example.pages?.join('・')}ページ · {example.videoMatchStatus==='topic_candidate'?'動画との対応候補':'PDF確認済み'} · 品詞・構文は解析情報</footer>
+   </div><footer className="fb-detail-source">PDF {example.pages?.join('・')}ページ · {['Shorts','サンプル'].includes(video.kind)?'同テーマの教材画像（動画内の一致は未確認）':example.videoMatchStatus==='topic_candidate'?'動画との対応候補':'PDF確認済み'} · 品詞・構文は解析情報</footer>
   </>:<div className="fb-detail-content fb-notes-unavailable"><div className="fb-note-symbol">Aa</div><h4>{video.title}</h4><p>{video.summary||'この動画の例文は現在照合中です。動画の解説を視聴できます。'}</p><small>確認できた例文のみを掲載します。</small></div>}
  </aside>;
 }
