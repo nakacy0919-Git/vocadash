@@ -16,3 +16,36 @@
 .fb-thumbnail-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:radial-gradient(circle at 30% 20%,#78976a55,transparent 52%),linear-gradient(135deg,#425e48,#1d3830);color:#e3e8c8;overflow:hidden}.fb-thumbnail-fallback span{font:800 clamp(18px,3vw,42px) Georgia,serif;letter-spacing:.045em;opacity:.8}.fb-thumbnail-fallback small{font-size:10px;color:#c4ccab;letter-spacing:.1em}.fb-video-image img{position:relative}.fb-play-mark{background:#172b247d;border:1px solid #f5f8e5bb}.fb-play-mark::after{content:'';width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid white;margin-left:3px}.fb-video-mini .fb-thumbnail-fallback span{font-size:10px}.fb-video-mini .fb-thumbnail-fallback small{display:none}.fb-video-mini .fb-play-mark::after{border-top-width:5px;border-bottom-width:5px;border-left-width:7px;margin-left:2px}
 @media(min-width:650px) and (min-height:540px){.fb-example>span{font-size:14px}.fb-detail-section h4{font-size:13px}.fb-role span{font-size:11px}.fb-role strong{font-size:14px}.fb-role{padding:8px 10px}.fb-tags span{font-size:12px}.fb-detail-section p{font-size:14px}.fb-detail-source{font-size:10px}.fb-word-row{font-size:13px}.fb-word-row b{font-size:15px}.fb-word-row small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.fb-grammar *{transition:none!important}}
+
+/* On a portrait phone the iframe must follow the video, not a percentage of
+   the available theater height. A wide, shallow iframe letterboxes 16:9 video. */
+@media(max-width:649px) and (orientation:portrait){
+ .fb-view-player{gap:6px}
+ .fb-view-player .fb-grammar-header{padding-bottom:5px}
+ .fb-view-player .fb-breadcrumb{min-height:21px}
+ .fb-theater{grid-template-rows:auto minmax(0,1fr);gap:8px}
+ .fb-player-column{gap:5px;align-self:start}
+ .fb-video-frame:not(:fullscreen){position:relative;flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+ .fb-video-frame:not(:fullscreen) iframe{position:absolute;inset:0;width:100%;height:100%}
+ .fb-lesson-title h3{line-height:1.2;margin:1px 0}
+ .fb-lesson-title button{padding:6px 9px}
+ .fb-player-actions button{padding:4px 8px}
+ /* Keep all note sections readable on short devices. Scroll the note card as
+    one surface instead of squeezing its content into a few remaining pixels. */
+ .fb-detail{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .fb-detail-content{flex:none;overflow:visible}
+ .fb-detail-content>*{flex-shrink:0}
+ .fb-expanded .fb-theater{grid-template-rows:minmax(0,1fr)}
+ .fb-expanded .fb-player-column{align-self:center}
+}
+@media(max-width:649px) and (orientation:portrait) and (max-height:740px){
+ .fb-view-player .fb-brand-icon{width:30px;height:30px;font-size:20px}
+ .fb-view-player .fb-brand h2{font-size:20px}
+ .fb-view-player .fb-breadcrumb{min-height:18px;font-size:10px}
+ .fb-view-player .fb-lesson-title h3{font-size:15px}
+ .fb-view-player .fb-detail{gap:4px;padding:7px}
+ .fb-view-player .fb-example-nav button{height:22px;width:26px}
+ .fb-view-player .fb-detail-tabs button{padding:4px 6px}
+ .fb-view-player .fb-detail-source{padding-top:4px}
+ .fb-view-player .fb-lesson-strip{height:51px;padding-top:5px}
+}
