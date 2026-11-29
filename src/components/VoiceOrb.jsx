@@ -56,12 +56,12 @@ export default function VoiceOrb({visible=false,supports=true,status,onStart,onC
   {full&&<div className="vd-orb-top"><span>DASH<span className="vd-orb-brand-accent"> ASSISTANT</span><small className="vd-orb-edition">NEURAL INTERFACE</small></span><div className="vd-orb-top-actions"><div className="vd-orb-language" role="group" aria-label="音声認識言語"><button type="button" lang="ja" aria-pressed={voiceLang==='ja-JP'} onClick={()=>onVoiceLangChange?.('ja-JP')}>日本語</button><button type="button" lang="en" aria-pressed={voiceLang==='en-US'} onClick={()=>onVoiceLangChange?.('en-US')}>English</button></div><button type="button" aria-label="Minimize assistant" onClick={onMinimize}>−</button><button type="button" aria-label="Close assistant" onClick={onClose}>×</button></div></div>}
   <div className="vd-orb-copy">
    {(enabled||full)&&<div id="vd-voice-live" role="status" className="vd-orb-label">{label}</div>}
-   {enabled&&transcript&&<div className={'vd-orb-transcript'+(interim?' is-interim':'')}>“{transcript}”</div>}
+   {!full&&enabled&&transcript&&<div className={'vd-orb-transcript'+(interim?' is-interim':'')}>“{transcript}”</div>}
    {notice&&<div role="status" className="vd-orb-notice">{notice}</div>}
    {suggestions.length>0&&<div className="vd-orb-suggestions">{suggestions.map((word,i)=><button key={word} type="button" onClick={()=>onChoose(word)}>{i+1}. {word}</button>)}</div>}
   </div>
   {full&&<button className="vd-orb-touch" type="button" aria-label={enabled?'マイクを停止':'マイクを開始'} aria-pressed={enabled} aria-describedby="vd-orb-touch-hint" disabled={!supports&&!enabled} onClick={enabled?onStop:onStart}/>}
-  {full&&<div className="vd-orb-touch-status" id="vd-orb-touch-hint"><span className="vd-orb-state-dot" data-enabled={enabled}/><span>{!supports?'このブラウザは音声認識に対応していません':enabled?'タップしてマイクを停止':'中央の光をタップして開始'}</span>{status&&<small role="status">{status}</small>}</div>}
+  {full&&<div className="vd-orb-touch-status" id="vd-orb-touch-hint"><span className="vd-orb-state-dot" data-enabled={enabled}/><span>{!supports?'このブラウザは音声認識に対応していません':enabled?'タップしてマイクを停止':'中央の光をタップして開始'}</span>{enabled&&transcript?<small className={'vd-orb-bottom-transcript'+(interim?' is-interim':'')} aria-live="off">“{transcript}”</small>:status&&<small role="status">{status}</small>}</div>}
   {enabled&&!full&&<button className="vd-orb-expand" type="button" onClick={onExpand} aria-label="Expand assistant">⤢</button>}
  </div>;
 }

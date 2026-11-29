@@ -8,6 +8,7 @@ import VoiceOrb from './VoiceOrb';
 import GrammarSearchPanel from './GrammarSearchPanel.jsx';
 import {warmVocabularyIndex} from '../lib/vocabularyLookup.js';
 import {unlockProfileWarp,cancelProfileWarp,playProfileWarp} from '../lib/profileWarp.js';
+import {normalizeGrammarSpeech,grammarSpeechAlternatives,isGrammarReturnCommand,applyGrammarSpeechBias,disableGrammarSpeechBias} from '../lib/grammarSpeech.js';
 import {createVoiceMeter} from '../lib/voiceMeter.js';
 import {playModelSpeech} from '../lib/modelSpeech.js';
 
@@ -36,7 +37,7 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
  warmRef.current=word=>{if(!word||warmedWord.current===word)return;warmedWord.current=word;warmVocabularyIndex().catch(()=>{if(warmedWord.current===word)warmedWord.current='';});};
  const setSuggestions=(items,mode='next')=>{suggestionsRef.current=items;updateSuggestions(items);setSuggestionMode(mode);};
  const activeTimer=useRef(null),noticeTimer=useRef(null),commandEpoch=useRef(0),pending=useRef(null),pendingTimer=useRef(null),wasUniverseOpen=useRef(false),skipAutoReturn=useRef(false);
- const [grammarQuery,setGrammarQuery]=useState(null);
+ const [grammarQuery,setGrammarQuery]=useState(null),grammarRef=useRef(null),grammarPaused=useRef(false),grammarWarpUntil=useRef(0);
  const [compact,setCompact]=useState(false),[meterReady,setMeterReady]=useState(false);
  const meter=useRef(null),meterRetry=useRef(false);
  const releaseMeter=()=>{const m=meter.current;meter.current=null;m?.close();setMeterReady(false);};
@@ -70,7 +71,7 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
  const suggestNext=(result,alternatives,relations)=>{if(!result?.word)return;const known=recognizedSearchTerms(alternatives).filter(k=>lookupUniverse(k)||localIndex.has(k));const links=relations||getRelations(result);setSuggestions(nextVoiceWords(result.word,known,links),'next');};
  async function execute(raw,alternatives=[]){
   const addressed=extractWake(raw);const parsed=parseVoice(addressed?.command||raw);
-  if(parsed.kind==='grammar'){stop();setOpen(false);setCompact(true);setGrammarQuery(parsed.value||'');playProfileWarp(warpSound);return;}
+  if(parsed.kind==='grammar'){if(grammarRef.current!==null&&grammarRef.current===(parsed.value||''))return;commandEpoch.current++;processing.current=false;pending.current=null;clearTimeout(pendingTimer.current);clearTimeout(warmTimer.current);clearTimeout(activeTimer.current);setBusy(false);setSuggestions([]);setHelpOpen(false);setResultOpen(false);grammarRef.current=parsed.value||'';grammarPaused.current=false;grammarWarpUntil.current=Date.now()+850;setOpen(false);setCompact(true);setGrammarQuery(parsed.value||'');setInterim('');clearTimeout(captureTimer.current);if(wanted.current){try{recognition.current?.abort();}catch{running.current=false;restart();}}playProfileWarp(warpSound);return;}
   if(returnsToAssistant(parsed.kind,universeOpen)){returnAssistant();return;}
   if(parsed.kind==='stop'){stop();setStatus('音声操作を停止しました');return;}
   // Keep the next valid command while an asynchronous search is still resolving.
@@ -150,26 +151,28 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
   timer.current=setTimeout(()=>{
    if(!wanted.current)return;
    if(document.hidden){stop();setStatus('画面が非表示になったため停止しました');return;}
-   if(modelPlaying.current||window.speechSynthesis?.speaking||suspendRef.current){restart();return;}
+   if(grammarPaused.current)return;
+   if(modelPlaying.current||window.speechSynthesis?.speaking||suspendRef.current||Date.now()<grammarWarpUntil.current){restart();return;}
    if(running.current)return;
    setMicState('starting');
-   try{if(recognition.current)recognition.current.lang=voiceLangRef.current;recognition.current?.start();clearTimeout(captureTimer.current);captureTimer.current=setTimeout(()=>{if(!wanted.current||modelPlaying.current)return;stop();setStatus('音声認識サービスから応答がありません。中央の光を再度タップしてください');},15000);}catch{
+   try{if(recognition.current){recognition.current.lang=voiceLangRef.current;applyGrammarSpeechBias(recognition.current,voiceLangRef.current);}recognition.current?.start();clearTimeout(captureTimer.current);captureTimer.current=setTimeout(()=>{if(!wanted.current||modelPlaying.current)return;stop();setStatus('音声認識サービスから応答がありません。中央の光を再度タップしてください');},15000);}catch{
     if(++restartFailures.current>=3){stop();setStatus('音声認識を再開できません。中央の光をタップしてください');}
     else restart();
    }
   },voiceRestartDelay(restartFailures.current));
  }
- function start(){
-  setCompact(false);setOpen(true);setResultOpen(false);setHelpOpen(false);setTranscript('');setInterim('');setSuggestions([]);setNotice('');
+ function start(inGrammar=false){
+  if(inGrammar!==true){setCompact(false);setOpen(true);}setResultOpen(false);setHelpOpen(false);setTranscript('');setInterim('');setSuggestions([]);setNotice('');
   if(!supports){setStatus('このブラウザでは音声認識に対応していません。');return;}
   if(suspended){flash('音読モードから戻ってから開始してください');return;}
   if(wanted.current){stop();setStatus('停止しました');return;}
   void unlockProfileWarp();
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const r=new SR();recognition.current=r;r.lang=voiceLangRef.current;const appleTouch=isAppleTouchDevice(navigator.userAgent,navigator.platform,navigator.maxTouchPoints);r.continuous=!appleTouch;r.interimResults=true;r.maxAlternatives=5;
+  applyGrammarSpeechBias(r,voiceLangRef.current);
   restartFailures.current=0;audioRetry.current=0;meterRetry.current=false;running.current=false;
   wanted.current=true;setEnabled(true);setMicState('starting');
-  activate();
+  if(inGrammar===true){changePhase('active');setStatus('音声操作を開始しています');}else activate();
   setStatus('マイクを許可してください');
   const live=()=>recognition.current===r&&wanted.current;
   const reconnectCapture=()=>{if(!live()||modelPlaying.current)return;clearTimeout(captureTimer.current);if(++audioRetry.current>3){stop();setStatus('音声入力が開始できません。マイク権限と接続をご確認ください');return;}setMicState('reconnecting');setStatus('音声入力を再接続しています');try{r.abort();}catch{running.current=false;restart();}};
@@ -181,14 +184,22 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
   r.onspeechend=()=>{if(live()&&!modelPlaying.current)setMicState('listening');};
   r.onnomatch=()=>{if(live()){setInterim('');flash('聞き取れませんでした。もう一度話してください');}};
   r.onresult=e=>{
-   if(recognition.current!==r||r.lang!==voiceLangRef.current||!wanted.current||suspendRef.current||document.hidden||modelPlaying.current||window.speechSynthesis?.speaking)return;
+   if(recognition.current!==r||r.lang!==voiceLangRef.current||!wanted.current||suspendRef.current||document.hidden||modelPlaying.current||window.speechSynthesis?.speaking||grammarPaused.current||Date.now()<grammarWarpUntil.current)return;
    captured();const segments=speechSegments(e);
-   if(segments.interim){setInterim(segments.interim);setMicState('speaking');const profileWord=speculativeProfileWord(segments.interim);if(profileWord&&phaseRef.current==='active')warmRef.current?.(profileWord);const word=speculativeVoiceWord(segments.interim);clearTimeout(warmTimer.current);if(word&&phaseRef.current==='active')warmTimer.current=setTimeout(()=>warmRef.current?.(word),100);}
+   if(segments.interim){setInterim(normalizeGrammarSpeech(segments.interim));setMicState('speaking');if(grammarRef.current===null){const profileWord=speculativeProfileWord(segments.interim);if(profileWord&&phaseRef.current==='active')warmRef.current?.(profileWord);const word=speculativeVoiceWord(segments.interim);clearTimeout(warmTimer.current);if(word&&phaseRef.current==='active')warmTimer.current=setTimeout(()=>warmRef.current?.(word),100);}}
    if(!segments.final.length)return;
    clearTimeout(warmTimer.current);setInterim('');
-   for(const alternatives of segments.final){
+   for(const hypotheses of segments.final){
     if(!wanted.current)break;
+    const alternatives=grammarSpeechAlternatives(hypotheses);
     setTranscript(alternatives[0]||'');
+    if(grammarRef.current!==null){
+     if(alternatives.some(isGrammarReturnCommand)){returnFromGrammar();break;}
+     if(alternatives.some(t=>parseVoice(t).kind==='stop')){stop();break;}
+     const next=alternatives.find(t=>parseVoice(t).kind==='grammar');
+     if(next)latest.current?.(next,alternatives);
+     continue;
+    }
     const routed=routeVoice(alternatives,phaseRef.current,{universeOpen:universeRef.current,candidates:suggestionsRef.current});
     if(!routed)continue;
     if(routed.kind==='wake'){
@@ -200,6 +211,7 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
    }
   };
   r.onerror=e=>{if(!live())return;clearTimeout(captureTimer.current);if(modelPlaying.current&&e.error==='aborted')return;
+   if(e.error==='phrases-not-supported'){disableGrammarSpeechBias(r);running.current=false;restart();return;}
    if(['not-allowed','service-not-allowed'].includes(e.error)){stop();setStatus('マイクへのアクセスが拒否されました');flash('ブラウザのマイク権限をご確認ください');return;}
    if(e.error==='audio-capture'&&meter.current&&!meterRetry.current){meterRetry.current=true;releaseMeter();}
    if(['audio-capture','network'].includes(e.error)){if(++audioRetry.current>3){stop();setStatus('音声認識を再接続できません');flash('マイクまたはネットワークをご確認ください');return;}setMicState('reconnecting');flash('音声認識を再接続しています');try{r.abort();}catch{};captureTimer.current=setTimeout(()=>{if(live()&&running.current){running.current=false;restart();}},2500);}
@@ -211,10 +223,12 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
    if(!appleTouch){const m=createVoiceMeter();meter.current=m;m.start().then(ok=>{if(meter.current===m&&wanted.current){setMeterReady(ok);if(!ok)releaseMeter();}});}
   }catch{stop();flash('マイクを開始できませんでした');}
  }
+ function returnFromGrammar(){cancelProfileWarp();grammarRef.current=null;grammarPaused.current=false;grammarWarpUntil.current=0;setGrammarQuery(null);setOpen(true);setCompact(false);setTranscript('');setInterim('');if(wanted.current){activate();restart();}}
+ function grammarPlayback(active){grammarPaused.current=active;if(!wanted.current)return;if(active){clearTimeout(timer.current);clearTimeout(captureTimer.current);setInterim('');try{recognition.current?.abort();}catch{running.current=false;}}else restart();}
  useEffect(()=>{const handler=e=>{modelPlaying.current=Boolean(e.detail?.playing);if(!wanted.current)return;if(modelPlaying.current){clearTimeout(timer.current);clearTimeout(captureTimer.current);setInterim('');setMicState('model');try{recognition.current?.abort();}catch{running.current=false;}}else{setMicState('reconnecting');restart();}};window.addEventListener('vd-model-speech',handler);return()=>window.removeEventListener('vd-model-speech',handler);},[]);
  useEffect(()=>{if(!open&&!enabled)return;const preload=()=>{warmVocabularyIndex().catch(()=>{});};const id=setTimeout(preload,50);return()=>clearTimeout(id);},[open,enabled]);
  useEffect(()=>{if(wasUniverseOpen.current&&!universeOpen){if(wanted.current&&!skipAutoReturn.current)stop();skipAutoReturn.current=false;}wasUniverseOpen.current=universeOpen;},[universeOpen,enabled]);
- useEffect(()=>{if(!dashboardOpen&&!universeOpen&&wanted.current&&!open)stop();},[dashboardOpen,universeOpen]);
+ useEffect(()=>{if(!dashboardOpen&&!universeOpen&&wanted.current&&!open&&grammarRef.current===null)stop();},[dashboardOpen,universeOpen]);
  useEffect(()=>{const show=()=>{setOpen(true);setCompact(false);setHelpOpen(false);setResultOpen(false);};window.addEventListener('vd-open-dash',show);return()=>window.removeEventListener('vd-open-dash',show);},[]);
  useEffect(()=>{const launch=()=>{if(wanted.current){setOpen(true);setCompact(false);return;}start();};window.addEventListener('vd-start-dash',launch);return()=>window.removeEventListener('vd-start-dash',launch);},[suspended]);
  useEffect(()=>{if(suspended&&wanted.current){stop();setStatus('音読と競合しないよう音声操作を停止しました');}},[suspended]);
@@ -224,10 +238,10 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
   return()=>{document.removeEventListener('visibilitychange',hidden);wanted.current=false;clearTimeout(captureTimer.current);meter.current?.close();meter.current=null;clearTimeout(timer.current);clearTimeout(noticeTimer.current);clearTimeout(pendingTimer.current);clearTimeout(activeTimer.current);clearTimeout(warmTimer.current);try{recognition.current?.abort();}catch{}};
  },[]);
  return createPortal(<div className={"vd-voice-shell"+(universeOpen?" in-universe":"")+(dashboardOpen&&!universeOpen&&!enabled&&!helpOpen&&!resultOpen?" vd-voice-home-idle":"")}>
-  {grammarQuery!==null&&<GrammarSearchPanel key={grammarQuery} initialQuery={grammarQuery} initialWarp closeLabel="Dashへ戻る" onClose={()=>{cancelProfileWarp();setGrammarQuery(null);setOpen(true);setCompact(false);}}/>}
-  {(!universeOpen||!voiceDock)&&<VoiceOrb voiceLang={voiceLang} onVoiceLangChange={chooseVoiceLang} enabled={enabled} phase={phase} micState={micState} busy={busy} visible={open&&!compact} full={open&&!compact&&!resultOpen&&!universeOpen&&!helpOpen} supports={supports} status={status} onStart={start} onClose={()=>{stop();setOpen(false);setCompact(true);}} meter={meter} meterReady={meterReady} onMinimize={()=>{setOpen(false);setCompact(true);}} onExpand={()=>{setOpen(true);setResultOpen(false);setHelpOpen(false);setCompact(false);}} onStop={()=>{stop();setStatus('マイクを停止しました');setOpen(true);setCompact(false);setResultOpen(false);setSuggestions([]);setHelpOpen(false);setNotice('');}} transcript={interim||transcript} interim={Boolean(interim)} notice={notice} suggestions={suggestions} onChoose={word=>{setSuggestions([]);execute(voiceCandidateCommand(word));}}/>}
-  {universeOpen&&voiceDock&&enabled&&createPortal(<div className="vu-live-voice"><span className="vu-live-indicator" data-state={micState}/><span role="status" className="vu-live-copy"><strong>{micState==='model'?<span className="vu-live-model-icon" role="img" aria-label="モデル音声を再生中"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>:micState==='starting'?'Connecting microphone…':micState==='reconnecting'?'Reconnecting…':busy?'Processing…':phase==='standby'?'Ready · Show me …':micState==='speaking'?'Listening to you…':micState==='listening'?'Listening…':'Microphone off'}</strong><small className="vu-live-transcript" title={interim||transcript||notice||''}>{interim||transcript||notice||'—'}</small></span><button type="button" className="vu-voice-lang" onClick={toggleVoiceLang} aria-label="音声認識言語を切り替える" title="音声認識: 日本語 / English">{voiceLang==='ja-JP'?'JP':'EN'}</button><button type="button" onClick={returnAssistant} aria-label="Return to full-screen Dash Assistant">↩ Dash</button><button type="button" className="vu-live-stop" onClick={()=>{stop();setStatus('音声操作を停止しました');}} aria-label="Stop listening">■</button>{<div className="vu-live-suggestions" aria-label="音声検索候補"><small className="vu-suggestion-caption">{suggestionMode==='retry'?'候補を選択':'Explore next'}</small>{suggestions.map((word,i)=><button key={word} onClick={()=>execute(voiceCandidateCommand(word))}><span className="vu-suggestion-number">{i+1}</span>{word}</button>)}</div>}</div>,voiceDock)}
-  {universeOpen&&voiceDock&&!enabled&&createPortal(<div className="vu-live-voice vu-voice-idle"><span className="vu-live-copy"><strong>Dash Assistant</strong></span><button type="button" className="vu-voice-lang" onClick={toggleVoiceLang} aria-label="音声認識言語を切り替える">{voiceLang==='ja-JP'?'JP':'EN'}</button><button type="button" onClick={()=>{setHelpOpen(v=>!v);setResultOpen(false);}} aria-label="音声コマンドのヘルプ" title="音声コマンド">?</button><button type="button" className="vu-dock-mic" onClick={start} aria-label="Start Voice Control" title="音声操作を開始"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg> Voice Control</button></div>,voiceDock)}
+  {grammarQuery!==null&&<GrammarSearchPanel key={grammarQuery} initialQuery={grammarQuery} initialWarp closeLabel="Dashへ戻る" voiceEnabled={enabled} voicePaused={grammarPaused.current} voiceTranscript={interim||transcript} onVoiceToggle={()=>enabled?stop():start(true)} onPlaybackChange={grammarPlayback} onClose={returnFromGrammar}/>}
+  {grammarQuery===null&&(!universeOpen||!voiceDock)&&<VoiceOrb voiceLang={voiceLang} onVoiceLangChange={chooseVoiceLang} enabled={enabled} phase={phase} micState={micState} busy={busy} visible={open&&!compact} full={open&&!compact&&!resultOpen&&!universeOpen&&!helpOpen} supports={supports} status={status} onStart={start} onClose={()=>{stop();setOpen(false);setCompact(true);}} meter={meter} meterReady={meterReady} onMinimize={()=>{setOpen(false);setCompact(true);}} onExpand={()=>{setOpen(true);setResultOpen(false);setHelpOpen(false);setCompact(false);}} onStop={()=>{stop();setStatus('マイクを停止しました');setOpen(true);setCompact(false);setResultOpen(false);setSuggestions([]);setHelpOpen(false);setNotice('');}} transcript={interim||transcript} interim={Boolean(interim)} notice={notice} suggestions={suggestions} onChoose={word=>{setSuggestions([]);execute(voiceCandidateCommand(word));}}/>}
+  {grammarQuery===null&&universeOpen&&voiceDock&&enabled&&createPortal(<div className="vu-live-voice"><span className="vu-live-indicator" data-state={micState}/><span role="status" className="vu-live-copy"><strong>{micState==='model'?<span className="vu-live-model-icon" role="img" aria-label="モデル音声を再生中"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>:micState==='starting'?'Connecting microphone…':micState==='reconnecting'?'Reconnecting…':busy?'Processing…':phase==='standby'?'Ready · Show me …':micState==='speaking'?'Listening to you…':micState==='listening'?'Listening…':'Microphone off'}</strong><small className="vu-live-transcript" title={interim||transcript||notice||''}>{interim||transcript||notice||'—'}</small></span><button type="button" className="vu-voice-lang" onClick={toggleVoiceLang} aria-label="音声認識言語を切り替える" title="音声認識: 日本語 / English">{voiceLang==='ja-JP'?'JP':'EN'}</button><button type="button" onClick={returnAssistant} aria-label="Return to full-screen Dash Assistant">↩ Dash</button><button type="button" className="vu-live-stop" onClick={()=>{stop();setStatus('音声操作を停止しました');}} aria-label="Stop listening">■</button>{<div className="vu-live-suggestions" aria-label="音声検索候補"><small className="vu-suggestion-caption">{suggestionMode==='retry'?'候補を選択':'Explore next'}</small>{suggestions.map((word,i)=><button key={word} onClick={()=>execute(voiceCandidateCommand(word))}><span className="vu-suggestion-number">{i+1}</span>{word}</button>)}</div>}</div>,voiceDock)}
+  {grammarQuery===null&&universeOpen&&voiceDock&&!enabled&&createPortal(<div className="vu-live-voice vu-voice-idle"><span className="vu-live-copy"><strong>Dash Assistant</strong></span><button type="button" className="vu-voice-lang" onClick={toggleVoiceLang} aria-label="音声認識言語を切り替える">{voiceLang==='ja-JP'?'JP':'EN'}</button><button type="button" onClick={()=>{setHelpOpen(v=>!v);setResultOpen(false);}} aria-label="音声コマンドのヘルプ" title="音声コマンド">?</button><button type="button" className="vu-dock-mic" onClick={start} aria-label="Start Voice Control" title="音声操作を開始"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg> Voice Control</button></div>,voiceDock)}
   {helpOpen&&<section className="vd-voice-panel vd-voice-help" aria-label="Voice help">
    <header><strong>Dash Assistant · Commands</strong><button type="button" onClick={()=>setHelpOpen(false)} aria-label="Close help">×</button></header>
    <p>{status} · マイクは手動でオンにしてください。起動後は「Show me ...」と続けて指示できます。待機を選んだ場合はDashと呼びかけてください。</p><form onSubmit={e=>{e.preventDefault();if(typed.trim()){const addressed=extractWake(typed.trim());if(addressed){if(wanted.current)activate();if(addressed.command)execute(addressed.command);}else execute(typed.trim());setTyped('');setHelpOpen(false);}}}><input aria-label="Type a voice command" value={typed} onChange={e=>setTyped(e.target.value)} placeholder="Show me beautiful"/><button type="submit">Go</button></form>
@@ -239,7 +253,7 @@ export default function VoiceControl({voiceDock,current,words,universeOpen,onOpe
    {entry.records?.map(r=><div key={r.senseId} className="vd-voice-sense"><b>{r.partOfSpeech} · {r.definitionEn}</b>{showJa&&<p>{r.meaningJa}</p>}{showExamples&&r.examples?.map(e=><div key={e.id}><p>{e.en} <button onClick={()=>speak(e.en)}>♫</button></p>{showJa&&<small>{e.ja}</small>}</div>)}</div>)}
    {!entry.records?.length&&showExamples&&entry.examples?.map((e,i)=><div key={i}><p>{e.en} <button onClick={()=>speak(e.en)}>♫</button></p>{showJa&&<small>{e.ja}</small>}</div>)}</div>}
   </section>}
-  <div className={"vd-voice-bottom"+(universeOpen&&voiceDock?" vd-voice-docked":"")}>
+  <div style={grammarQuery!==null?{display:'none'}:undefined} className={"vd-voice-bottom"+(universeOpen&&voiceDock?" vd-voice-docked":"")}>
    <button type="button" className="vd-voice-help-button" style={{width:'auto',padding:'0 9px',fontSize:11,whiteSpace:'nowrap'}} title="FACTBOOK 英文法検索" aria-label="英文法動画検索" onClick={()=>{stop();setOpen(false);setCompact(true);setGrammarQuery('');}}>文法</button>
    <button type="button" className="vd-voice-help-button" aria-label="Open Dash Assistant" title="Dash Assistant" onClick={()=>{setOpen(true);setCompact(false);setHelpOpen(false);setResultOpen(false);}}>?</button>
    <div className="vd-voice-launch">
