@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {exampleSlideImage} from './exampleSlides.js';
 import exampleData from '../data/factbookExamples.json' with {type:'json'};
+import videoData from '../data/factbookVideoIndex.json' with {type:'json'};
+import {factbookReferenceExamples} from './factbookReferenceSlides.js';
+import audit from '../data/factbookVideoImageAudit.json' with {type:'json'};
+test('all previously linked videos contain existing images; all nine untitled videos have reference-only slides',()=>{
+ const linked=audit.videos.filter(v=>v.pages.length);
+ assert.equal(linked.length,340);
+ for(const v of linked)for(const page of v.pages){assert.ok(exampleSlideImage(page),`${v.videoId} ${page}`);assert.ok(existsSync(new URL('../../public'+exampleSlideImage(page),import.meta.url)));}
+ const unnamed=videoData.videos.filter(v=>v.title==='題名に詳細なし');
+ assert.equal(unnamed.length,9);
+ for(const v of unnamed){const refs=factbookReferenceExamples(v);assert.ok(refs.length,v.id);for(const e of refs){assert.ok(e.referenceOnly);for(const page of e.pages)assert.ok(existsSync(new URL('../../public'+exampleSlideImage(page),import.meta.url)));}}
+ assert.deepEqual(factbookReferenceExamples({...unnamed[0],chapter:99}),[]);
+ assert.deepEqual(factbookReferenceExamples({...unnamed[0],examples:[{}]}),[]);
+ assert.deepEqual(factbookReferenceExamples(videoData.videos.find(v=>v.id==='SB5ErLjyngM')),[]);
+});
 test('every visually verified linked source page has a static cropped image, unknown pages do not',()=>{
  const pages=new Set(exampleData.examples.filter(e=>e.textVerification==='visual'&&e.videoIds?.length).flatMap(e=>e.pages));
  assert.ok(pages.size>=164);

@@ -14,7 +14,9 @@ data = json.loads((ROOT / "src/data/factbookExamples.json").read_text())
 assert args.pdf.stat().st_size == 284293382, "Wrong source PDF"
 doc = fitz.open(args.pdf)
 assert len(doc) == data["sourcePages"] == 1851
-pages = sorted({p for e in data["examples"] if e.get("textVerification") == "visual" and e.get("videoIds") for p in e["pages"]})
+# 1595 is a manually reviewed sequence-based reference for untitled No.265.
+# It is not a confirmed video correspondence.
+pages = sorted({p for e in data["examples"] if e.get("textVerification") == "visual" and e.get("videoIds") for p in e["pages"]} | {1595})
 folder = ROOT / "public/images/factbook-slides"
 folder.mkdir(parents=True, exist_ok=True)
 for number in pages:

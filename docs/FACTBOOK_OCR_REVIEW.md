@@ -18,4 +18,6 @@ The number and linked video are **title/topic candidates** using the existing vi
 
 ## Search behavior
 
+340 of the 351 videos have explicit title/topic-based image associations. Nine untitled numbered uploads now show separately labeled reference images: eight reuse the reviewed slide of a same-chapter, same-number peer, and No.265 shows the visually reviewed adverb-order slide on PDF page 1595. These references are not indexed as video-matched examples and do not affect rankings. The wh-ever Shorts has no identified corresponding slide; the promotional video is outside the example-image scope. Playback correspondence remains unverified.
+
 Voice commands route through `parseGrammarCommand` to the existing Grammar Search panel. Search matches indexed titles, verified text, translations, lexical forms, phrases, grammar tags, and sentence structure; title relevance prioritizes grammar explanations. Unlinked visual examples appear separately. Unverified OCR text never appears in the learner UI.

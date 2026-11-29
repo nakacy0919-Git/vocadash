@@ -6,6 +6,7 @@ import GrammarUniverse from './GrammarUniverse.jsx';
 import {grammarVideoNode} from '../lib/grammarUniverse.js';
 import {ExampleSlidesProvider,ExampleSlidePreview,ExampleSlideViewer} from './ExampleSlides.jsx';
 import {originalGrammarExamples,markedExampleParts,grammarExampleMode} from '../lib/grammarOriginalExamples.js';
+import {factbookReferenceExamples} from '../lib/factbookReferenceSlides.js';
 
 const chapterIcons=['S V O','TENSE','CAN','BE + PP','TO','-ING','V-ING','AS / THAN','WHO','IF','NOT','WH?','!','NOUN','ADJ','ADV','IN / ON','AND'];
 const roles={S:'主語',V:'動詞',O:'目的語',C:'補語',M:'修飾語'};
@@ -51,14 +52,16 @@ function Thumb({video,onClick,active=false,compact=false,recommended=false}){
 function OriginalExampleCard({example}){return <section className="fb-original-card"><div className="fb-original-label">VOCADASH ORIGINAL</div><p lang="en">{markedExampleParts(example.marked).map((part,i)=>part.focus?<mark key={i}>{part.text}</mark>:<React.Fragment key={i}>{part.text}</React.Fragment>)}</p><div className="fb-original-ja">{example.ja}</div><div className="fb-original-point"><small>文法ポイント</small><span>{example.point}</span></div></section>;}
 function LessonDetail({video,onPresent}){
  const [exampleIndex,setExampleIndex]=useState(0),[tab,setTab]=useState('sentence'),[wordPage,setWordPage]=useState(0);
- const examples=video.examples||[],example=examples[exampleIndex],tokens=example?.tokens||[];
+ const references=useMemo(()=>factbookReferenceExamples(video),[video]);
+ const examples=video.examples?.length?video.examples:references,example=examples[exampleIndex],tokens=example?.tokens||[];
  const original=useMemo(()=>originalGrammarExamples(video),[video.id,video.number,video.title]);
  const [preferredMode,setPreferredMode]=useState('source'),[originalIndex,setOriginalIndex]=useState(0);
  const mode=grammarExampleMode(preferredMode,!!examples.length,!!original.length),originalExample=original[originalIndex];
  const step=n=>{setExampleIndex(n);setWordPage(0);};
  return <aside className="fb-detail" aria-label="例文と詳細情報">
   <header className="fb-detail-head"><div><span>LESSON NOTES</span><h3>例文・文法解説</h3></div><small>{labelNo(video)}</small></header>
-  <div className="fb-example-source-tabs" role="tablist" aria-label="例文の種類"><button role="tab" aria-selected={mode==='source'} disabled={!examples.length} onClick={()=>setPreferredMode('source')}>教材例文 <small>{examples.length}</small></button><button role="tab" aria-selected={mode==='original'} disabled={!original.length} onClick={()=>setPreferredMode('original')}>VocaDash例文 <small>{original.length}</small></button><button role="tab" aria-selected={mode==='compare'} disabled={!examples.length||!original.length} onClick={()=>setPreferredMode('compare')}>比較表示</button></div>
+  <div className="fb-example-source-tabs" role="tablist" aria-label="例文の種類"><button role="tab" aria-selected={mode==='source'} disabled={!examples.length} onClick={()=>setPreferredMode('source')}>{references.length?'参考教材':'教材例文'} <small>{examples.length}</small></button><button role="tab" aria-selected={mode==='original'} disabled={!original.length} onClick={()=>setPreferredMode('original')}>VocaDash例文 <small>{original.length}</small></button><button role="tab" aria-selected={mode==='compare'} disabled={!examples.length||!original.length||!!references.length} onClick={()=>setPreferredMode('compare')}>比較表示</button></div>
+  {!!references.length&&<small className="fb-detail-source">{references[0].referenceReason}です。動画内の一致は未確認です。</small>}
   {mode==='original'||mode==='compare'?<div className="fb-detail-content fb-original-content" role="tabpanel">
    {mode==='compare'&&example&&<><div className="fb-compare-topic"><small>共通の学習テーマ</small><strong>{video.title}</strong><p>同じ動画テーマで例文を比べます。教材例文との動画対応は索引に基づく候補で、同義の言い換えとは限りません。</p></div><section className="fb-compare-source"><header><b>教材例文</b><span>{exampleIndex+1} / {examples.length}</span><button aria-label="前の教材例文" disabled={exampleIndex===0} onClick={()=>step(exampleIndex-1)}>‹</button><button aria-label="次の教材例文" disabled={exampleIndex+1>=examples.length} onClick={()=>step(exampleIndex+1)}>›</button></header><div className="fb-example"><p lang="en">{example.exampleType==='counterexample'&&<small className="fb-warning">誤用例</small>}{example.en}</p>{example.ja&&<span>{example.ja}{example.translationStatus==='authored_translation'?'（参考訳）':''}</span>}</div>{!!example.tags?.length&&<div className="fb-tags">{example.tags.map(tag=><span key={tag}>{tag}</span>)}</div>}<ExampleSlidePreview example={example} onPresent={pageIndex=>onPresent({examples,index:exampleIndex,pageIndex,video})}/></section></>}
    {originalExample&&<><div className="fb-original-nav"><b>オリジナル例文</b><span>{originalIndex+1} / {original.length}</span><button aria-label="前のオリジナル例文" disabled={originalIndex===0} onClick={()=>setOriginalIndex(i=>i-1)}>‹</button><button aria-label="次のオリジナル例文" disabled={originalIndex+1>=original.length} onClick={()=>setOriginalIndex(i=>i+1)}>›</button></div><OriginalExampleCard example={originalExample}/></>}
@@ -74,8 +77,8 @@ function LessonDetail({video,onPresent}){
      {!!example.tags?.length&&<section className="fb-detail-section"><h4>文法ポイント</h4><div className="fb-tags">{example.tags.map(tag=><span key={tag}>{tag}</span>)}</div></section>}
      {!!example.phrases?.length&&<section className="fb-detail-section"><h4>重要フレーズ</h4><p>{example.phrases.join(' · ')}</p></section>}
     </>:<><div className="fb-example fb-example-small"><p lang="en">{example.en}</p></div><div className="fb-word-table"><div className="fb-word-header"><span>単語・原形</span><span>品詞 / 文要素</span></div>{tokens.slice(wordPage*5,(wordPage+1)*5).map((t,i)=><div className="fb-word-row" key={`${wordPage}-${i}`}><span><b>{t.surface}</b><small>{t.lemma||t.lemmas?.join(' / ')||'原形未確認'}</small></span><span>{t.pos}<small>{t.role}</small></span></div>)}</div><Pager page={wordPage} total={tokens.length} size={5} onPage={setWordPage} label="語彙"/></>}
-   </div><footer className="fb-detail-source">PDF {example.pages?.join('・')}ページ · {['Shorts','サンプル'].includes(video.kind)?'同テーマの教材画像（動画内の一致は未確認）':example.videoMatchStatus==='topic_candidate'?'動画との対応候補':'PDF確認済み'} · 品詞・構文は解析情報</footer>
-  </>:<div className="fb-detail-content fb-notes-unavailable"><div className="fb-note-symbol">Aa</div><h4>{video.title}</h4><p>{video.summary||'この動画の例文は現在照合中です。動画の解説を視聴できます。'}</p><small>確認できた例文のみを掲載します。</small></div>}
+   </div><footer className="fb-detail-source">PDF {example.pages?.join('・')}ページ · {example.referenceOnly?'参考教材（動画内の一致は未確認）':['Shorts','サンプル'].includes(video.kind)?'同テーマの教材画像（動画内の一致は未確認）':example.videoMatchStatus==='topic_candidate'?'動画との対応候補':'PDF確認済み'} · 品詞・構文は解析情報</footer>
+  </>:<div className="fb-detail-content fb-notes-unavailable"><div className="fb-note-symbol">Aa</div><h4>{video.title}</h4><p>{video.kind==='教材紹介'?'教材紹介動画のため、例文画像の対象外です。':video.summary||'この動画の例文は現在照合中です。動画の解説を視聴できます。'}</p><small>確認できた例文のみを掲載します。</small></div>}
  </aside>;
 }
 
