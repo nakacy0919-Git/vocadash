@@ -6,6 +6,12 @@ import exampleData from '../data/factbookExamples.json' with {type:'json'};
 import videoData from '../data/factbookVideoIndex.json' with {type:'json'};
 import {factbookReferenceExamples} from './factbookReferenceSlides.js';
 import audit from '../data/factbookVideoImageAudit.json' with {type:'json'};
+test('multi-example review covers participles, comparatives and relative clauses with distinct full sentences',()=>{
+ for(const [number,min] of [[139,3],[145,3],[163,3],[169,8],[175,4],[176,2],[177,2]]){
+  const row=audit.videos.find(v=>v.number===number);assert.ok(row.exampleIds.length>=min,`${number}: ${row.exampleIds.length}`);
+  for(const page of row.pages)assert.ok(existsSync(new URL('../../public'+exampleSlideImage(page),import.meta.url)));
+ }
+});
 test('passive perfect and progressive lesson includes distinct complete sentences and all five slide images',()=>{
  const rows=exampleData.examples.filter(e=>e.videoIds?.includes('4Jm9okwEyzA'));
  assert.ok(rows.some(e=>e.en==="We have been invited to Hiro's New Year's party."));

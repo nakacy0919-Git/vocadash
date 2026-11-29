@@ -22,4 +22,6 @@ The number and linked video are **title/topic candidates** using the existing vi
 
 Multi-example review (chapters 4–6): visually checked the PDF slide sequences, extended existing associations with additional distinct sentences, and retained comparison/structure slides only where educationally useful. No.95 now has four distinct sentences and five source images (555, 556, 558, 559, 566). The last two supplementary themes match the lesson topic, not verified video playback. The example gallery exposes all indexed sentences in each lesson; the original PDF remains outside the application. Additional chapters still require full review.
 
+Multi-example review (chapters 7–9): visually checked pages 788–1098, adding distinct participle, comparison and relative-clause sentences and selected explanatory variants. Missing numbered videos and ambiguous or erroneous annotations are not assigned as verified video examples. Playback correspondence remains a title/sequence-based candidate.
+
 Voice commands route through `parseGrammarCommand` to the existing Grammar Search panel. Search matches indexed titles, verified text, translations, lexical forms, phrases, grammar tags, and sentence structure; title relevance prioritizes grammar explanations. Unlinked visual examples appear separately. Unverified OCR text never appears in the learner UI.
