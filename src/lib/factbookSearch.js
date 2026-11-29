@@ -1,6 +1,7 @@
 import factbookVideoIndex from '../data/factbookVideoIndex.json' with {type:'json'};
 import factbookExamples from '../data/factbookExamples.json' with {type:'json'};
 import {GRAMMAR_TOPICS,normalizeGrammar,phraseHas,matchGrammarTopics} from './grammarCommand.js';
+import {lessonPriorities,detailTopicNames,lessonTitlePriorities} from './grammarLessonTopics.js';
 export const FACTBOOK_CHAPTERS=factbookVideoIndex.chapters;
 export const FACTBOOK_COVERAGE={...factbookExamples.stats,videos:factbookVideoIndex.videos.length,examples:factbookExamples.examples.length,sourcePages:factbookExamples.sourcePages};
 // Browse by the numbered catalogue; unlike ranked search this never hides later lessons.
@@ -67,6 +68,10 @@ function exampleScore(e,q,qSentence,hints){
 export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null}={}){
  const q=normalizeGrammar(query).replace(/^(?:factbook|英文法(?:動画)?|文法動画)[\s:：をでの]*/,"").replace(/[。？！!?]+$/,"").trim();
  const hints=getTopicHints(q),qSentence=normalizeSentence(q);
+ const curated=hints.filter(h=>lessonPriorities.has(h.name)).sort((a,b)=>
+  Number(detailTopicNames.has(b.name)||b.name==='非制限用法')-Number(detailTopicNames.has(a.name)||a.name==='非制限用法')||
+  b.match.length-a.match.length||lessonPriorities.get(a.name).length-lessonPriorities.get(b.name).length);
+ const focus=curated[0],priority=focus?lessonPriorities.get(focus.name):[];
  // Direct, specific title matches outrank general chapter associations. A rarer
  // requested term is more informative than a broad term in the same utterance.
  const directHints=hints.map(t=>({t,count:videoIndex.videos.filter(v=>phraseHas(v.title,t.name)||phraseHas(v.title,t.match)).length}));
@@ -95,6 +100,10 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
   }
   const direct=directHints.filter(({t,count})=>count>0&&(phraseHas(title,t.name)||phraseHas(title,t.match))).sort((a,b)=>a.count-b.count);
   if(direct.length){titleScore=Math.max(titleScore,155+90/direct[0].count+(v.chapter===direct[0].t.chapter?8:0));matches.unshift('指定文法：'+direct[0].t.name);}
+  const numberedPriority=v.kind==='numbered'&&v.chapter===focus?.chapter&&!/題名に詳細なし|テーマ不明/.test(title)?priority.indexOf(v.number):-1;
+  const titlePriority=lessonTitlePriorities.get(focus?.name)?.indexOf(title)??-1;
+  const priorityRank=numberedPriority>=0?numberedPriority:titlePriority>=0?priority.length+titlePriority:-1;
+  if(priorityRank>=0){titleScore=Math.max(titleScore,320-priorityRank*12);matches.unshift('文法索引：'+focus.name);}
   const matchedExamples=[];
   for(const e of examples){
    const score=scoreByExample.get(e.id)||0;
@@ -108,7 +117,7 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
   if(v.kind==="Shorts")score-=5;
   if(/題名に詳細なし|テーマ不明/.test(title))score-=12;
   if(score<=0)continue;
-  results.push({...v,score,reason:matches.join(" / ")||"章・番号順",directTopic:direct[0]?.t.name||null,examples:matchedExamples.length?[...matchedExamples,...examples.filter(e=>!matchedExamples.includes(e))]:examples});
+  results.push({...v,score,reason:matches.join(" / ")||"章・番号順",directTopic:priorityRank>=0?focus.name:direct[0]?.t.name||null,examples:matchedExamples.length?[...matchedExamples,...examples.filter(e=>!matchedExamples.includes(e))]:examples});
  }
  results.sort((a,b)=>b.score-a.score||(a.number??9999)-(b.number??9999)||a.id.localeCompare(b.id));
  unlinked.sort((a,b)=>scoreByExample.get(b.id)-scoreByExample.get(a.id)||a.pages[0]-b.pages[0]);

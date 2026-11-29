@@ -79,8 +79,10 @@ function LessonDetail({video,onPresent}){
  </aside>;
 }
 
-export default function GrammarSearchPanel({initialQuery='',initialView='chapters',onClose,closeLabel='⌂ ホーム'}){
+export default function GrammarSearchPanel({initialQuery='',initialView='chapters',initialWarp=false,onClose,closeLabel='⌂ ホーム'}){
  const {width,height}=useWindowSize(),initial=initialQuery.trim();
+ const [warp,setWarp]=useState(initialWarp);
+ useEffect(()=>{if(!initialWarp)return;const t=setTimeout(()=>setWarp(false),740);return()=>clearTimeout(t);},[initialWarp]);
  const [view,setView]=useState(initial?'gallery':initialView==='universe'?'universe':'chapters'),[chapter,setChapter]=useState(null),[topic,setTopic]=useState(null),[query,setQuery]=useState(initial),[page,setPage]=useState(0),[selectedId,setSelectedId]=useState(null),[expanded,setExpanded]=useState(false);
  const [universeState,setUniverseState]=useState({id:'c1',trail:[]}),[fromUniverse,setFromUniverse]=useState(false),[presentation,setPresentation]=useState(null),[universeVideo,setUniverseVideo]=useState(null);
  const dialogRef=useRef(null),playerRef=useRef(null),closeRef=useRef(onClose),presentationRef=useRef(false),universeVideoRef=useRef(null);universeVideoRef.current=universeVideo;closeRef.current=onClose;presentationRef.current=Boolean(presentation);
@@ -105,6 +107,7 @@ export default function GrammarSearchPanel({initialQuery='',initialView='chapter
  const title=selectedChapter?.category||(query?`「${query}」`:'文法カテゴリー');
  const miniSize=width<650?2:width<1000?3:5,miniStart=Math.floor(Math.max(0,activeIndex)/miniSize)*miniSize;
  return createPortal(<ExampleSlidesProvider><div className="fb-grammar-backdrop">
+  {warp&&<div className="fb-dash-warp" aria-hidden="true"><div className="fb-warp-ring"/><div className="fb-warp-ring is-second"/>{Array.from({length:36},(_,i)=><i key={i} style={{'--angle':(i*10)+'deg','--length':(16+(i*11)%32)+'vmin','--delay':(i%6)*.017+'s','--color':i%3===0?'#f5d887':i%3===1?'#92f2bb':'#76d9ef'}}/>)}<div className="fb-warp-label"><small>DASH ASSISTANT · WARP</small><strong>{videos[0]?.directTopic||'Grammar Library'}</strong><span>関連動画へ移動</span></div></div>}
   <section className={`fb-grammar fb-view-${view}${expanded?' fb-expanded':''}`} role="dialog" aria-modal="true" aria-labelledby="fb-grammar-title" ref={dialogRef} tabIndex={-1}>
    <header className="fb-grammar-header"><div className="fb-brand"><span className="fb-brand-icon" aria-hidden="true">G</span><div><small>VOCADASH · ENGLISH GRAMMAR</small><h2 id="fb-grammar-title">{view==='universe'?'Grammar Universe':'Grammar Library'} <span>{view==='universe'?'文法のつながり':'英文法動画'}</span></h2></div></div><div className="fb-header-controls"><button type="button" className="gu-switch" onClick={view==='universe'?chapters:view==='player'&&grammarVideoNode(selected)?()=>exploreGrammar(grammarVideoNode(selected).id):openUniverse}>{view==='universe'?'動画一覧':'✦ Universe'}</button><button className="fb-home" onClick={onClose} aria-label={closeLabel==='⌂ ホーム'?'VocaDashホームへ戻る':closeLabel}>{closeLabel}</button></div></header>
    <nav className="fb-breadcrumb" aria-label="現在の場所"><button onClick={chapters} aria-current={view==='chapters'?'page':undefined}>全カテゴリー</button>{view==='universe'?<><span>›</span><b>Grammar Universe</b></>:view!=='chapters'&&<><span>›</span><button onClick={gallery} aria-current={view==='gallery'?'page':undefined}>{title}</button></>}{view==='player'&&selected&&<><span>›</span><b>{labelNo(selected)}</b></>}{fromUniverse&&view!=='universe'&&<button type="button" onClick={openUniverse}>✦ マップへ戻る</button>}</nav>
