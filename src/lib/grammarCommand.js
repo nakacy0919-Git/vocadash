@@ -345,6 +345,12 @@ export const GRAMMAR_TOPICS = [
     ]
   ],
   [
+    "非制限用法",
+    9,
+    ["非制限的用法","継続用法","non-restrictive","nonrestrictive","non-defining","non defining relative clause"],
+    ["非制限用法","非制限的用法","継続用法"]
+  ],
+  [
     "関係詞",
     9,
     [

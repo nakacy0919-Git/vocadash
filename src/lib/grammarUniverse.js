@@ -63,6 +63,12 @@ const numberNodes=new Map();
 for(const n of lessons.filter(n=>n.video.chapter&&n.video.number)){if(!numberNodes.has(n.video.number))numberNodes.set(n.video.number,n);}
 export const GRAMMAR_VIDEO_COUNT=lessons.length;
 export function grammarVideoNode(video){return video?.id?GRAMMAR_BY_ID.get('v:'+video.id):null;}
+export function grammarNodeVideos(id){
+ const node=GRAMMAR_BY_ID.get(id);
+ if(!node)return [];
+ if(node.video)return [node.video];
+ return lessons.filter(n=>node.topic?n.topicId===node.id:n.chapter===node.chapter).map(n=>n.video);
+}
 const links=new Map(GRAMMAR_NODES.map(n=>[n.id,[]]));
 function directed(a,b,type,reason,examples=null,comparison=null){if(!links.has(a)||!links.has(b)||a===b)return;const list=links.get(a),i=list.findIndex(x=>x.id===b);const edge={id:b,type,reason,examples,comparison};if(i<0)list.push(edge);else if(comparison)list[i]=edge;}
 function connect(a,b,type,reason,examples=null,comparison=null){directed(a,b,type,reason,examples,comparison);directed(b,a,type,reason,examples?[...examples].reverse():null,comparison);}

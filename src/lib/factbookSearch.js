@@ -67,6 +67,9 @@ function exampleScore(e,q,qSentence,hints){
 export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null}={}){
  const q=normalizeGrammar(query).replace(/^(?:factbook|英文法(?:動画)?|文法動画)[\s:：をでの]*/,"").replace(/[。？！!?]+$/,"").trim();
  const hints=getTopicHints(q),qSentence=normalizeSentence(q);
+ // Direct, specific title matches outrank general chapter associations. A rarer
+ // requested term is more informative than a broad term in the same utterance.
+ const directHints=hints.map(t=>({t,count:videoIndex.videos.filter(v=>phraseHas(v.title,t.name)||phraseHas(v.title,t.match)).length}));
  const broad=hints.length===1&&['関係詞','仮定法','形容詞','副詞','名詞','時制','助動詞','受動態','不定詞','動名詞','分詞','比較','否定','疑問文','前置詞','接続詞','基本文型'].includes(hints[0].name)&&normalizeGrammar(hints[0].match)===q;
  const eligible=exampleIndex.examples.filter(e=>e.textVerification==='visual');
  const examplesById=new Map(), unlinked=[];
@@ -90,6 +93,8 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
    if(main){titleScore=Math.max(titleScore,95);if(!matches.includes("解説テーマ"))matches.push("解説テーマ")}
    else if(v.chapter===t.chapter&&v.kind==="numbered"&&!/題名に詳細なし|テーマ不明/.test(title)){relatedScore=Math.max(relatedScore,18);if(!matches.includes("関連章"))matches.push("関連章")}
   }
+  const direct=directHints.filter(({t,count})=>count>0&&(phraseHas(title,t.name)||phraseHas(title,t.match))).sort((a,b)=>a.count-b.count);
+  if(direct.length){titleScore=Math.max(titleScore,155+90/direct[0].count+(v.chapter===direct[0].t.chapter?8:0));matches.unshift('指定文法：'+direct[0].t.name);}
   const matchedExamples=[];
   for(const e of examples){
    const score=scoreByExample.get(e.id)||0;
@@ -103,7 +108,7 @@ export function searchIndex(query,videoIndex,exampleIndex,{limit=15,chapter=null
   if(v.kind==="Shorts")score-=5;
   if(/題名に詳細なし|テーマ不明/.test(title))score-=12;
   if(score<=0)continue;
-  results.push({...v,score,reason:matches.join(" / ")||"章・番号順",examples:matchedExamples.length?[...matchedExamples,...examples.filter(e=>!matchedExamples.includes(e))]:examples});
+  results.push({...v,score,reason:matches.join(" / ")||"章・番号順",directTopic:direct[0]?.t.name||null,examples:matchedExamples.length?[...matchedExamples,...examples.filter(e=>!matchedExamples.includes(e))]:examples});
  }
  results.sort((a,b)=>b.score-a.score||(a.number??9999)-(b.number??9999)||a.id.localeCompare(b.id));
  unlinked.sort((a,b)=>scoreByExample.get(b.id)-scoreByExample.get(a.id)||a.pages[0]-b.pages[0]);

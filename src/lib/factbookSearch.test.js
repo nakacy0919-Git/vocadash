@@ -4,6 +4,15 @@ import {parseGrammarCommand} from './grammarCommand.js';
 import {parseVoice,extractWake} from './voice.js';
 import {FACTBOOK_COVERAGE,FACTBOOK_BROWSE_CHAPTERS,browseFactbook,searchFactbook} from './factbookSearch.js';
 import {matchedVideoIds} from './factbookSearch.js';
+test('specific spoken Japanese and English requests outrank generic relative pronoun lessons',()=>{
+ for(const q of ['関係代名詞の非制限用法がわからないんだけど関連の動画欲しい','関係代名詞の継続用法を教えて','non-defining relative clause']){
+  const r=searchFactbook(q);
+  assert.equal(r.results[0].number,175,q);
+  assert.equal(r.results[1].number,176,q);
+  assert.equal(r.results[0].directTopic,'非制限用法');
+ }
+ assert.equal(searchFactbook('現在分詞を教えて').results[0].chapter,7);
+});
 test('only visually verified, explicit matching chapter and video numbers are attached',()=>{
  const videos=[{id:'a',number:1,chapter:1,kind:'numbered'},{id:'b',number:2,chapter:1,kind:'numbered'},{id:'c',number:1,chapter:2,kind:'numbered'}];
  const example={textVerification:'visual',videoIds:['a','b','c'],number:1,chapter:1};

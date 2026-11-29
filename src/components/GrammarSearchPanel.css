@@ -205,3 +205,5 @@
 .fb-slide-viewer.is-immersive{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
 .fb-slide-viewer.is-immersive .fb-slide-viewer-foot{display:none}
 .fb-slide-viewer.is-immersive .fb-slide-stage{border-radius:0}
+.fb-grammar .fb-video-card.is-recommended{position:relative;border:2px solid #5aa75c;box-shadow:inset 0 0 0 1px #c5e9ad,0 0 14px #65ae65a0;background:#f2fae8}
+.fb-recommended-badge{position:absolute;top:7px;left:7px;z-index:3;background:#286b3b;color:#fff;border:1px solid #a7dc9c;border-radius:20px;padding:4px 8px;font-size:clamp(9px,1vw,12px);font-weight:800;box-shadow:0 2px 8px #1c542e55;white-space:nowrap}
