@@ -105,3 +105,17 @@ test('contraction highlighting colors only the suffix and handles both apostroph
  assert.deepEqual(highlighted("We are not sure.",'not'),['not']);
  assert.deepEqual(highlighted("We surveyed fifty students.",'survey'),['surveyed']);
 });
+
+import {bookMeaningGroups,bookWithSupplementalSenses} from './vocaSheet.js';
+test('multiple POS and translations remain visible without replacing the active example or serial',()=>{
+ const rows=[{wordId:'x',senseId:'x-n',headword:'book',partOfSpeech:'noun',meaningJa:'本',cefrHeadword:'A1',examples:[{en:'Read a book.'}]},{wordId:'x',senseId:'x-n2',headword:'book',partOfSpeech:'n',meaningJa:'書籍',cefrHeadword:'A1'},{wordId:'x',senseId:'x-v',headword:'book',partOfSpeech:'verb',meaningJa:'予約する',cefrHeadword:'A2',examples:[{en:'Book a room.'}]}];
+ const words=bookWords(rows);
+ assert.deepEqual(bookMeaningGroups(words[0].senses).map(g=>[g.posKind,g.meanings]),[['noun',['本','書籍']],['verb',['予約する']]]);
+ const filtered=bookFilter(words,'A2','','verb');
+ const entry=bookEntry(filtered[0]);assert.equal(entry.english,'Book a room.');assert.equal(entry.meaningGroups.length,2);assert.equal(entry.bookNumber,1);
+ const missing=bookWords(rows.slice(0,1)),extended=bookWithSupplementalSenses(missing);
+ assert.equal(extended[0].number,1);assert.equal(extended[0].senses[0].senseId,'x-n');assert.equal(extended[0].senses[1].meaningJa,'予約する');
+ assert.equal(bookFilter(extended,'all','','verb').length,1);
+ assert.deepEqual(bookWithSupplementalSenses(extended),extended);
+ assert.deepEqual(bookWithSupplementalSenses(words),words);
+});

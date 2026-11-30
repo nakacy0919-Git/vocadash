@@ -264,3 +264,11 @@
 @media(min-width:701px){.vs-root .vs-reader-bar .vs-pick-back{white-space:nowrap;min-height:40px}.vs-root .vs-reader-actions .vs-layout-switch button{min-height:36px}}
 @media(max-width:700px){.vs-root .vs-reader-bar{gap:5px}.vs-root .vs-reader-title{flex:1 1 110px}.vs-root .vs-reader-title h1{font-size:17px}.vs-root .vs-reader-title small{font-size:10px}.vs-root .vs-reader-actions{gap:4px}.vs-root .vs-reader-icon{min-width:42px;min-height:42px;padding:6px}.vs-root .vs-reader-icon span{display:none}.vs-root .vs-reader-actions .vs-layout-switch button{padding:5px 7px;min-height:38px}.vs-root .vs-reader-bar .vs-pick-back{padding:7px 6px;min-height:40px;font-size:11px}}
 @media(max-width:480px){.vs-root .vs-reader-actions{flex:1 0 100%;justify-content:flex-end}.vs-root .vs-reader-actions .vs-layout-switch{margin-right:auto}}
+
+/* POS labels use the existing palette; one aligned line per part of speech. */
+.rs-book-meanings{display:grid;gap:3px;min-width:0}
+.vs-root .rs-book-meanings .rs-book-meaning{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:start;gap:4px 6px}
+.vs-root .rs-book-meanings .rs-book-pos{display:inline-flex;align-self:start;justify-self:start;justify-content:center;box-sizing:border-box;min-width:3.3em;max-width:100%;padding:2px 5px;border-radius:5px;white-space:normal;line-height:1.35;text-align:center;overflow-wrap:anywhere;margin-top:2px}
+.vs-root .rs-book-meanings .rs-meaning{min-width:0;padding:1px 0;line-height:1.35;overflow-wrap:anywhere}
+.vs-root .rs-book-meanings .rs-book-pos[data-pos=other]{font-size:9px}
+@media(max-width:700px){.vs-root .rs-book-meanings .rs-book-meaning{grid-template-columns:4.5em minmax(0,1fr);gap:3px 5px}}
