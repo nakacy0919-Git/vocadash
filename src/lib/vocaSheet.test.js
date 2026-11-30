@@ -105,3 +105,28 @@ test('contraction highlighting colors only the suffix and handles both apostroph
  assert.deepEqual(highlighted("We are not sure.",'not'),['not']);
  assert.deepEqual(highlighted("We surveyed fifty students.",'survey'),['surveyed']);
 });
+
+import {bookMeaningGroups,bookWithSupplementalSenses} from './vocaSheet.js';
+test('multiple POS and translations remain visible without replacing the active example or serial',()=>{
+ const rows=[{wordId:'x',senseId:'x-n',headword:'book',partOfSpeech:'noun',meaningJa:'本',cefrHeadword:'A1',examples:[{en:'Read a book.'}]},{wordId:'x',senseId:'x-n2',headword:'book',partOfSpeech:'n',meaningJa:'書籍',cefrHeadword:'A1'},{wordId:'x',senseId:'x-v',headword:'book',partOfSpeech:'verb',meaningJa:'予約する',cefrHeadword:'A2',examples:[{en:'Book a room.'}]}];
+ const words=bookWords(rows);
+ assert.deepEqual(bookMeaningGroups(words[0].senses).map(g=>[g.posKind,g.meanings]),[['noun',['本','書籍']],['verb',['予約する']]]);
+ const filtered=bookFilter(words,'A2','','verb');
+ const entry=bookEntry(filtered[0]);assert.equal(entry.english,'Book a room.');assert.equal(entry.meaningGroups.length,2);assert.equal(entry.bookNumber,1);
+ const missing=bookWords(rows.slice(0,1)),extended=bookWithSupplementalSenses(missing);
+ assert.equal(extended[0].number,1);assert.equal(extended[0].senses[0].senseId,'x-n');assert.equal(extended[0].senses[1].meaningJa,'予約する');
+ assert.equal(bookFilter(extended,'all','','verb').length,1);
+ assert.deepEqual(bookWithSupplementalSenses(extended),extended);
+ assert.deepEqual(bookWithSupplementalSenses(words),words);
+});
+
+import {compactBookGroups} from './vocaSheet.js';
+test('compact preview keeps two POS rows and allows switching even after filtering',()=>{
+ const rows=['noun','verb','adjective','adverb'].map((partOfSpeech,i)=>({wordId:'x',senseId:'x-'+i,headword:'sample',partOfSpeech,meaningJa:'意味'+i,cefrHeadword:'A1',examples:[{en:'Example '+i}]}));
+ const filtered=bookFilter(bookWords(rows),'all','','verb')[0];
+ const first=bookEntry(filtered);assert.equal(first.partOfSpeech,'verb');assert.equal(first.senseCount,4);
+ const a=compactBookGroups(first.meaningGroups,first.senseIndex);assert.equal(a.primary.length,2);assert.equal(a.extra.length,2);
+ const idx=a.extra.find(g=>g.posKind==='adjective').indices[0];const chosen=bookEntry(filtered,idx);
+ assert.equal(chosen.partOfSpeech,'adjective');assert.equal(chosen.english,'Example 2');assert.equal(chosen.bookNumber,first.bookNumber);
+ assert.equal(compactBookGroups(chosen.meaningGroups,idx).primary[0].posKind,'adjective');
+});

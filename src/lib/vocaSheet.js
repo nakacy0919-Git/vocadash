@@ -1,5 +1,6 @@
 import {CATEGORY_WORDS} from './category.js';
 import {ELEMENTARY_WORDS} from '../data/vocasheet-elementary.js';
+import {ADDITIONAL_BOOK_SENSES} from '../data/vocasheet-extra-senses.js';
 
 export const BOOK_PAGE_SIZE=6;
 export const BOOK_LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -63,7 +64,7 @@ export function bookFilter(words,level='all',query='',pos='all',sort='number',to
  const q=String(query||'').trim().normalize('NFKC').toLowerCase();
  const rows=words.flatMap(w=>{
   const senses=w.senses.filter(s=>(level==='all'||s.cefrHeadword===level)&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)&&bookTopicMatches(s,topic)&&bookSchoolMatches(s,school)&&(!q||String(w.number)===q||w.headword.toLowerCase().includes(q)||String(s.meaningJa).includes(q)));
-  return senses.length?[{...w,senses,level:senses[0].cefrHeadword||w.level}]:[];
+  return senses.length?[{...w,senses,displaySenses:w.displaySenses||w.senses,level:senses[0].cefrHeadword||w.level}]:[];
  });
  if(sort==='alpha')rows.sort((a,b)=>a.headword.localeCompare(b.headword,'en')||a.number-b.number);
  if(sort==='level'){const rank=x=>{const n=BOOK_LEVELS.indexOf(x);return n<0?99:n;};rows.sort((a,b)=>rank(a.level)-rank(b.level)||a.number-b.number);}
@@ -95,9 +96,41 @@ export function bookPos(raw){
  if(k==='numeral')return {kind:'other',icon:'Num'};
  return {kind:'other',icon:'—'};
 }
+// Retain canonical word/sense IDs and only add an explicitly authored, missing part of speech.
+export function bookWithSupplementalSenses(words){
+ return words.map(w=>{
+  const candidates=ADDITIONAL_BOOK_SENSES[schoolKey(w.headword)];
+  if(!Array.isArray(candidates))return w;
+  const senses=[...w.senses];
+  for(const [partOfSpeech,meaningJa,en,ja] of candidates){
+   if(senses.some(s=>bookPos(s.partOfSpeech).kind===partOfSpeech))continue;
+   const senseId=w.id+':book-extra:'+partOfSpeech;
+   senses.push({wordId:w.id,senseId,headword:w.headword,partOfSpeech,meaningJa,cefrHeadword:w.level||'',sourceKind:'vocasheet-editorial-supplement',status:'draft-unreviewed',examples:en?[{id:senseId+':e01',en,ja}]:[]});
+  }
+  return senses.length===w.senses.length?w:{...w,senses};
+ });
+}
+// Group by normalized POS without losing separate Japanese meanings.
+export function bookMeaningGroups(senses=[]){
+ const groups=new Map();
+ for(const [index,s] of senses.entries()){
+  const meaning=String(s.meaningJa||'').trim();if(!meaning)continue;
+  const pos=bookPos(s.partOfSpeech),key=pos.kind==='other'?pos.icon+':'+(pos.icon==='—'?String(s.partOfSpeech||'').trim().toLowerCase():''):pos.kind;
+  if(!groups.has(key))groups.set(key,{key,partOfSpeech:s.partOfSpeech,posKind:pos.kind,meanings:[],indices:[]});
+  const g=groups.get(key);g.indices.push(index);if(!g.meanings.includes(meaning))g.meanings.push(meaning);
+ }
+ return [...groups.values()];
+}
+export function compactBookGroups(groups=[],activeIndex=0){
+ const active=groups.find(g=>g.indices.includes(activeIndex));
+ const ordered=active?[active,...groups.filter(g=>g!==active)]:groups;
+ return {primary:ordered.slice(0,2),extra:ordered.slice(2)};
+}
 export function bookEntry(w,index=0){
- const i=Math.max(0,Math.min(w.senses.length-1,Math.floor(Number(index)||0))),s=w.senses[i],pos=bookPos(s.partOfSpeech),ex=s.examples?.[0]||{};
- return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:w.senses.length,level:s.cefrHeadword||w.level,word:s.headword,meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
+ const matching=w.senses,ids=new Set(matching.map(s=>s.senseId));
+ const senses=[...matching,...(w.displaySenses||[]).filter(s=>!ids.has(s.senseId))];
+ const i=Math.max(0,Math.min(senses.length-1,Math.floor(Number(index)||0))),s=senses[i],pos=bookPos(s.partOfSpeech),ex=s.examples?.[0]||{};
+ return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:senses.length,meaningGroups:bookMeaningGroups(senses),allSenses:senses,level:s.cefrHeadword||w.level,word:s.headword,meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
 }
 
 export function lexicalRows(value){

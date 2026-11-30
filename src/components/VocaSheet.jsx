@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState,useRef} from 'react';
 import {loadDraftRecords} from '../lib/draftCorpus.js';
-import {BOOK_PAGE_SIZE,BOOK_STORAGE,BOOK_TOPICS,BOOK_POS_OPTIONS,BOOK_SCHOOLS,bookWithElementary,bookFilter,bookPage,bookEntry,pocketPageSize,remapBookPage} from '../lib/vocaSheet.js';
+import {BOOK_PAGE_SIZE,BOOK_STORAGE,BOOK_TOPICS,BOOK_POS_OPTIONS,BOOK_SCHOOLS,bookWithElementary,bookWithSupplementalSenses,bookFilter,bookPage,bookEntry,pocketPageSize,remapBookPage} from '../lib/vocaSheet.js';
 import RedSheet from './RedSheet.jsx';
 import PocketSettings from './PocketSettings.jsx';
 import VocaSheetDetail from './VocaSheetDetail.jsx';
@@ -15,7 +15,7 @@ export default function VocaSheet({sound,onSound,onSpeak,onStopAudio,onClose}){
  const initialSize=mobile?mobileSize:desktopSize;
  const [all,setAll]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  const [level,setLevel]=useState(initial.current.level||'all'),[page,setPage]=useState(()=>remapBookPage(Number(initial.current.page)||0,initial.current.effectiveSize||desktopSize,initialSize)),[size,setSize]=useState(desktopSize),[query,setQuery]=useState(''),[sense,setSense]=useState({}),[example,setExample]=useState(0),[jump,setJump]=useState(''),[pageInput,setPageInput]=useState(''),[note,setNote]=useState(''),[direction,setDirection]=useState(0);
- useEffect(()=>{let active=true;setLoading(true);setError('');loadDraftRecords().then(rows=>{if(active)setAll(bookWithElementary(rows));}).catch(e=>{if(active)setError(e.message||'教材を読み込めませんでした。');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false};},[retry]);
+ useEffect(()=>{let active=true;setLoading(true);setError('');loadDraftRecords().then(rows=>{if(active)setAll(bookWithSupplementalSenses(bookWithElementary(rows)));}).catch(e=>{if(active)setError(e.message||'教材を読み込めませんでした。');}).finally(()=>{if(active)setLoading(false);});return()=>{active=false};},[retry]);
  const [picker,setPicker]=useState(true),[topic,setTopic]=useState(BOOK_TOPICS.some(([id])=>id===initial.current.topic)?initial.current.topic:'all'),[school,setSchool]=useState(BOOK_SCHOOLS.some(([id])=>id===initial.current.school)?initial.current.school:'all');
  useEffect(()=>{if(picker)pickerTop.current?.scrollIntoView({block:'start',behavior:'instant'});},[picker]);
  const [layout,setLayout]=useState(initial.current.layout==='book'?'book':'cards');
