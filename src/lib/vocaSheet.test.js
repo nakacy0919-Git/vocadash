@@ -119,3 +119,14 @@ test('multiple POS and translations remain visible without replacing the active 
  assert.deepEqual(bookWithSupplementalSenses(extended),extended);
  assert.deepEqual(bookWithSupplementalSenses(words),words);
 });
+
+import {compactBookGroups} from './vocaSheet.js';
+test('compact preview keeps two POS rows and allows switching even after filtering',()=>{
+ const rows=['noun','verb','adjective','adverb'].map((partOfSpeech,i)=>({wordId:'x',senseId:'x-'+i,headword:'sample',partOfSpeech,meaningJa:'意味'+i,cefrHeadword:'A1',examples:[{en:'Example '+i}]}));
+ const filtered=bookFilter(bookWords(rows),'all','','verb')[0];
+ const first=bookEntry(filtered);assert.equal(first.partOfSpeech,'verb');assert.equal(first.senseCount,4);
+ const a=compactBookGroups(first.meaningGroups,first.senseIndex);assert.equal(a.primary.length,2);assert.equal(a.extra.length,2);
+ const idx=a.extra.find(g=>g.posKind==='adjective').indices[0];const chosen=bookEntry(filtered,idx);
+ assert.equal(chosen.partOfSpeech,'adjective');assert.equal(chosen.english,'Example 2');assert.equal(chosen.bookNumber,first.bookNumber);
+ assert.equal(compactBookGroups(chosen.meaningGroups,idx).primary[0].posKind,'adjective');
+});

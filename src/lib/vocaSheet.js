@@ -113,17 +113,24 @@ export function bookWithSupplementalSenses(words){
 // Group by normalized POS without losing separate Japanese meanings.
 export function bookMeaningGroups(senses=[]){
  const groups=new Map();
- for(const s of senses){
+ for(const [index,s] of senses.entries()){
   const meaning=String(s.meaningJa||'').trim();if(!meaning)continue;
   const pos=bookPos(s.partOfSpeech),key=pos.kind==='other'?pos.icon+':'+(pos.icon==='—'?String(s.partOfSpeech||'').trim().toLowerCase():''):pos.kind;
-  if(!groups.has(key))groups.set(key,{key,partOfSpeech:s.partOfSpeech,posKind:pos.kind,meanings:[]});
-  const g=groups.get(key);if(!g.meanings.includes(meaning))g.meanings.push(meaning);
+  if(!groups.has(key))groups.set(key,{key,partOfSpeech:s.partOfSpeech,posKind:pos.kind,meanings:[],indices:[]});
+  const g=groups.get(key);g.indices.push(index);if(!g.meanings.includes(meaning))g.meanings.push(meaning);
  }
  return [...groups.values()];
 }
+export function compactBookGroups(groups=[],activeIndex=0){
+ const active=groups.find(g=>g.indices.includes(activeIndex));
+ const ordered=active?[active,...groups.filter(g=>g!==active)]:groups;
+ return {primary:ordered.slice(0,2),extra:ordered.slice(2)};
+}
 export function bookEntry(w,index=0){
- const i=Math.max(0,Math.min(w.senses.length-1,Math.floor(Number(index)||0))),s=w.senses[i],pos=bookPos(s.partOfSpeech),ex=s.examples?.[0]||{};
- return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:w.senses.length,meaningGroups:bookMeaningGroups(w.displaySenses||w.senses),level:s.cefrHeadword||w.level,word:s.headword,meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
+ const matching=w.senses,ids=new Set(matching.map(s=>s.senseId));
+ const senses=[...matching,...(w.displaySenses||[]).filter(s=>!ids.has(s.senseId))];
+ const i=Math.max(0,Math.min(senses.length-1,Math.floor(Number(index)||0))),s=senses[i],pos=bookPos(s.partOfSpeech),ex=s.examples?.[0]||{};
+ return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:senses.length,meaningGroups:bookMeaningGroups(senses),allSenses:senses,level:s.cefrHeadword||w.level,word:s.headword,meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
 }
 
 export function lexicalRows(value){
