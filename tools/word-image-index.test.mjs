@@ -7,7 +7,7 @@ import {wordImageIndex} from './word-image-index.mjs';
 test('indexes new alphabet folders, old uploads, exact variants and encoded paths',()=>{
  const root=mkdtempSync(join(tmpdir(),'voca-images-'));
  try{
-  for(const file of ['a/apple.webp','s/school principal\'s office.webp','words/nested/blue.webp','c/color_colour.webp','g/go went.webp','g/go.webp','important-concept.webp','important-sleep-learning.webp','important-team-meeting.webp','g/go-ex1.webp','apple.webp']){
+  for(const file of ['a/apple.webp','s/school principal\'s office.webp','words/nested/blue.webp','c/color_colour.webp','g/go went.webp','g/go.webp','s/see saw.webp','important-concept.webp','important-sleep-learning.webp','important-team-meeting.webp','g/go-ex1.webp','apple.webp']){
    const path=join(root,file);mkdirSync(join(path,'..'),{recursive:true});writeFileSync(path,'fixture');
   }
   const map=wordImageIndex(root);
@@ -17,6 +17,8 @@ test('indexes new alphabet folders, old uploads, exact variants and encoded path
   assert.equal(map.colour,map.color);
   assert.equal(map.go,'/images/word-profiles/g/go.webp');
   assert.equal(map.went,'/images/word-profiles/g/go%20went.webp');
+  assert.equal(map.see,'/images/word-profiles/s/see%20saw.webp');
+  assert.equal(map.saw,undefined); // independently registered noun (のこぎり)
   assert.equal(map["school principal's office"],"/images/word-profiles/s/school%20principal's%20office.webp");
   assert.equal(map.important,'/images/word-profiles/important-concept.webp');
   assert.equal(map['important-sleep-learning'],undefined);

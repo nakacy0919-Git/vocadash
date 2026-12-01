@@ -6,9 +6,14 @@ export const BOOK_PAGE_SIZE=6;
 export const BOOK_LEVELS=['A1','A2','B1','B2','C1','C2'];
 export const BOOK_STORAGE='vd-vocasheet-place-v1';
 const sortId=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true});
+// Preserve original corpus IDs, but do not expose ambiguous source spellings
+// as interchangeable alternatives in the vocabulary book.
+const correctedBookHeadwords={'a.m./A.M./am/AM':'a.m.','p.m./P.M./pm/PM':'p.m.','short/shorts':'shorts'};
 export function bookWords(records=[]){
  const groups=new Map();
- for(const row of records){
+ for(const original of records){
+  const corrected=correctedBookHeadwords[original.headword];
+  const row=corrected?{...original,headword:corrected}:original;
   if(!row.wordId||!row.senseId||!row.headword||!row.meaningJa)continue;
   if(!groups.has(row.wordId))groups.set(row.wordId,[]);
   const senses=groups.get(row.wordId);
@@ -43,7 +48,7 @@ export function bookScopeCounts(words,route,ids){
 }
 export const BOOK_SCHOOLS=[['all','すべての学校段階'],['elementary','小学校'],['middle','中学校'],['high','高校']];
 const schoolKey=x=>String(x||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
-const primaryKeys=new Set(Object.keys(ELEMENTARY_WORDS));
+const primaryKeys=new Set([...Object.keys(ELEMENTARY_WORDS),'a.m.','p.m.']);
 const gradeIndex=new Map();
 for(const row of CATEGORY_WORDS){const key=topicKey(row.word,row.pos);if(!gradeIndex.has(key))gradeIndex.set(key,new Set());gradeIndex.get(key).add(row.level===1?'middle':'high');}
 export function bookSchoolMatches(s,school='all'){
@@ -63,7 +68,7 @@ export function bookIsContraction(w){
 export function bookFilter(words,level='all',query='',pos='all',sort='number',topic='all',school='all'){
  const q=String(query||'').trim().normalize('NFKC').toLowerCase();
  const rows=words.flatMap(w=>{
-  const senses=w.senses.filter(s=>(level==='all'||s.cefrHeadword===level)&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)&&bookTopicMatches(s,topic)&&bookSchoolMatches(s,school)&&(!q||String(w.number)===q||w.headword.toLowerCase().includes(q)||String(s.meaningJa).includes(q)));
+  const senses=w.senses.filter(s=>(level==='all'||s.cefrHeadword===level)&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)&&bookTopicMatches(s,topic)&&bookSchoolMatches(s,school)&&(!q||String(w.number)===q||w.headword.toLowerCase().includes(q)||(w.headword==='a.m.'&&['am','a.m'].includes(q))||(w.headword==='p.m.'&&['pm','p.m'].includes(q))||String(s.meaningJa).includes(q)));
   return senses.length?[{...w,senses,displaySenses:w.displaySenses||w.senses,level:senses[0].cefrHeadword||w.level}]:[];
  });
  if(sort==='alpha')rows.sort((a,b)=>a.headword.localeCompare(b.headword,'en')||a.number-b.number);

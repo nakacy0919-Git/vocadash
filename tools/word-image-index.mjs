@@ -4,7 +4,7 @@ import {join} from 'node:path';
 export const normalizeWord=value=>String(value||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const authoredExamples=new Set(['important-sleep-learning','important-team-meeting']);
 // Explicit equivalents only; do not let approximate matches override an actual image.
-const equivalents={'color_colour':['color','colour'],'eat ate':['eat','ate'],'enjoy enjoyed':['enjoy','enjoyed'],'go went':['go','went'],'have had':['have','had'],'make made':['make','made'],'watch watched':['watch','watched'],'see saw':['see','saw']};
+const equivalents={'color_colour':['color','colour'],'eat ate':['eat','ate'],'enjoy enjoyed':['enjoy','enjoyed'],'go went':['go','went'],'have had':['have','had'],'make made':['make','made'],'watch watched':['watch','watched'],'see saw':['see']};
 export function wordImageIndex(root=fileURLToPath(new URL('../public/images/word-profiles/',import.meta.url))){
  const exact=new Map(),concept=new Map(),aliases=new Map();
  function scan(folder=''){

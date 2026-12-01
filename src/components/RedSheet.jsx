@@ -5,7 +5,7 @@ import {posLabel,examplesFor} from '../lib/courseLibrary.js';
 import './RedSheet.css';
 import {compactBookGroups} from '../lib/vocaSheet.js';
 import PocketSettings from './PocketSettings.jsx';
-import {conceptVisual} from '../lib/profileVisuals.js';
+import {conceptVisual,bookConceptVisual} from '../lib/profileVisuals.js';
 import BookCollocation,{BookLexical} from './BookLexical.jsx';
 import BookReading,{bookReadKey,readBookHistory,BookReadingBadge} from './BookReading.jsx';
 
@@ -88,7 +88,7 @@ export default function RedSheet({items,start,page,total,onSpeak,sound,showExamp
  const renderPaper=filtered=><div className={'rs-paper-grid'+(book?' rs-book-grid':'')+(book&&bookCards?' rs-card-grid':'')+(filtered?' rs-filtered':'')} aria-hidden={filtered?true:undefined}>{book&&!pocket&&!bookCards&&<div className="rs-book-column-head"><div><b>WORDS</b><span>単語・品詞・意味</span></div><div><b>EXAMPLES</b><span>文脈で覚える</span></div></div>}{items.map((w,i)=>{
   const examples=examplesFor(w),ex=examples[book?Math.min(bookExampleIndex,Math.max(0,examples.length-1)):0],parts=targetParts(ex?.en,w.word),matched=parts.some(p=>p.target);
   const field=(name,valueOverride)=>{const red=isRedField(mode,overrides,w.id,name),cls='rs-field rs-'+name+(red?' rs-red-ink':'')+(custom?' rs-editable':'');const value=valueOverride??(w[name]||'—');return !filtered&&custom?<button type="button" className={cls} aria-pressed={red} aria-label={(name==='word'?'英単語':'日本語訳')+'の消える文字を切り替える '+value} onClick={()=>toggle(w.id,name)}>{value}</button>:<span className={cls} lang={name==='word'?'en':'ja'}>{value}</span>;};
-  const visual=conceptVisual(w.word);
+  const visual=book?bookConceptVisual(w):conceptVisual(w.word);
   const groups=w.meaningGroups||[];
   const {primary,extra}=compactBookGroups(groups,w.senseIndex);
   const posTag=g=>{const active=g.indices.includes(w.senseIndex),label=posLabel(g.partOfSpeech);return filtered?<span className="rs-book-pos" data-pos={g.posKind} data-active={active}>{label}</span>:<button type="button" className="rs-book-pos" data-pos={g.posKind} data-active={active} aria-pressed={active} title={label+'の意味・例文を表示'} onClick={()=>onBookSense?.(w.bookId,g.indices[0])}>{label}</button>;};

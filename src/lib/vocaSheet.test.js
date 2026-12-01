@@ -6,6 +6,7 @@ test('book includes every active headword and every sense, with stable serials a
  const root=new URL('../../data/vocabulary-drafts/',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
  const rows=m.batchFiles.flatMap(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')).records);
  const words=bookWords(rows);assert.equal(words.length,m.totals.distinctHeadwords);assert.equal(words.reduce((n,w)=>n+w.senses.length,0),m.totals.senses);
+ assert.equal(words.filter(w=>w.headword==='a.m.').length,1);assert.equal(words.find(w=>w.headword==='a.m.').id,'VD-00005');assert.equal(words.find(w=>w.headword==='am').id,'VD-00031');assert.equal(words.find(w=>w.headword==='p.m.').id,'VD-00666');assert.equal(words.find(w=>w.headword==='shorts').id,'VD-02047');
  assert.equal(words.reduce((n,w)=>n+w.senses.reduce((a,s)=>a+(s.examples?.length||0),0),0),m.totals.examples);
  assert.equal(words[0].number,1);assert.equal(words.at(-1).number,words.length);
  for(const size of [4,6]){const pages=bookPage(words,0,size).pages;assert.deepEqual(Array.from({length:pages},(_,i)=>bookPage(words,i,size).items).flat().map(w=>w.id),words.map(w=>w.id));assert.equal(bookPosition(words,words.length,size),pages-1);}
@@ -55,16 +56,41 @@ test('school-stage counts are backed by the active vocabulary corpus',()=>{
 });
 
 import {bookWithElementary,bookScope,bookScopeCounts} from './vocaSheet.js';
+import {conceptVisual,bookConceptVisual} from './profileVisuals.js';
 test('elementary supplement retains every source headword without changing existing IDs or numbering',()=>{
  const root=new URL('../../data/vocabulary-drafts/',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
  const records=m.batchFiles.flatMap(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')).records),base=bookWords(records),all=bookWithElementary(records);
  assert.deepEqual(all.slice(0,base.length),base);
  const elementary=bookFilter(all,'all','','all','number','all','elementary');
- assert.deepEqual([...new Set(elementary.map(w=>w.headword.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')))].sort(),Object.keys(ELEMENTARY_WORDS).sort());
+ assert.deepEqual([...new Set(elementary.map(w=>w.headword.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')))].sort(),[...Object.keys(ELEMENTARY_WORDS),'a.m.','p.m.'].sort());
  assert.equal(new Set(all.map(w=>w.id)).size,all.length);
- for(const w of all.slice(base.length)){assert.equal(w.senses[0].examples.length,0);assert.equal(w.level,'');}
+ for(const w of all.slice(base.length).filter(w=>w.senses[0].sourceKind==='picspeak-elementary')){assert.equal(w.senses[0].examples.length,0);assert.equal(w.level,'');}
  const counts=bookScopeCounts(all,'school',['elementary','middle','high']);console.log('VocaSheet complete counts: '+JSON.stringify({all:all.length,added:all.length-base.length,...counts}));
  assert.ok(counts.elementary>=551);assert.ok(counts.middle>counts.elementary);assert.ok(counts.high>counts.elementary);
+});
+
+test('a.m. and the be verb am have separate IDs, meanings, examples and filters',()=>{
+ const rows=[{wordId:'am-verb',senseId:'am-verb-1',headword:'am',partOfSpeech:'verb',meaningJa:'私は〜です',cefrHeadword:'A1',examples:[{en:'I am happy.'}]},{wordId:'time-am',senseId:'time-am-1',headword:'a.m./A.M./am/AM',partOfSpeech:'adverb',meaningJa:'午前',cefrHeadword:'A1',examples:[{en:'The train leaves at 7 a.m.'}]},{wordId:'time-pm',senseId:'time-pm-1',headword:'p.m./P.M./pm/PM',partOfSpeech:'adverb',meaningJa:'午後',cefrHeadword:'A1'},{wordId:'shorts',senseId:'shorts-1',headword:'short/shorts',partOfSpeech:'noun',meaningJa:'ショートパンツ',cefrHeadword:'A2'},{wordId:'short',senseId:'short-1',headword:'short',partOfSpeech:'adjective',meaningJa:'短い',cefrHeadword:'A1'}];
+ const words=bookWithSupplementalSenses(bookWithElementary(rows));
+ const verb=words.find(w=>w.headword==='am'),time=words.find(w=>w.headword==='a.m.');
+ assert.notEqual(verb.id,time.id);assert.equal(verb.number,1);
+ assert.equal(bookEntry(verb).english,'I am happy.');assert.match(bookEntry(time).english,/7 a\.m\./);
+ assert.equal(bookFilter(words,'A1','午前','adverb')[0].id,time.id);
+ assert.ok(bookFilter(words,'all','AM').some(w=>w.id===time.id));
+ assert.equal(bookFilter(words,'all','a.m.','verb').length,0);
+ assert.ok(bookFilter(words,'all','午前','all','number','all','elementary').some(w=>w.id===time.id));
+ assert.equal(conceptVisual(time.headword).src,'/images/word-profiles/m/morning.webp');
+ assert.notEqual(conceptVisual(verb.headword)?.src,conceptVisual(time.headword).src);
+ assert.deepEqual(targetParts(bookEntry(time).english,time.headword).filter(p=>p.target).map(p=>p.text),['a.m.']);
+ assert.equal(words.filter(w=>w.headword==='a.m.').length,1);assert.equal(time.id,'time-am');
+ assert.equal(words.find(w=>w.id==='time-pm').headword,'p.m.');assert.equal(bookFilter(words,'all','PM').some(w=>w.id==='time-pm'),true);
+ assert.equal(words.find(w=>w.id==='shorts').headword,'shorts');assert.equal(bookConceptVisual(bookEntry(words.find(w=>w.id==='shorts'))),null);
+ assert.equal(conceptVisual('a.m./A.M./am/AM').src,conceptVisual('a.m.').src);
+ assert.equal(bookConceptVisual({word:'saw',meaning:'のこぎり'}),null);
+ assert.equal(bookConceptVisual({word:'present',meaning:'現在の'}),null);
+ assert.match(bookConceptVisual({word:'present',meaning:'贈り物'}).src,/present\.webp$/);
+ assert.match(bookConceptVisual({word:'watch',meaning:'注意して見る'}).src,/watch%20TV\.webp$/);
+ assert.match(bookConceptVisual({word:'book',meaning:'本'}).src,/textbook\.webp$/);
 });
 test('new route selections never inherit previous unrelated filters',()=>{
  assert.deepEqual(bookScope('school','elementary'),{school:'elementary',level:'all',topic:'all',pos:'all'});
