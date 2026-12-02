@@ -299,3 +299,36 @@
 .vs-meaning-dialog-inner section button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px;font-size:14px}
 .vs-meaning-dialog-inner section button[aria-pressed=true]{border-color:#8a9e70;background:#eff2e4}
 @media(max-width:700px){.vs-root .rs-book-meanings-compact .rs-book-meaning{grid-template-columns:4.5em minmax(0,1fr);min-height:23px}.vs-root .rs-book-meanings-compact .rs-book-pos,.vs-root .rs-book-all-meanings{font-size:11px}}
+
+/* Embedded Copeak reader: retain book typography and all controls, prioritize vertical space.
+   Natural overflow remains available for unusually long entries and detailed settings. */
+.vs-root.vs-embedded-fit{padding:4px 6px;min-height:100dvh;box-sizing:border-box}
+.vs-embedded-fit .vs-topbar{margin:0 auto 3px;gap:5px;min-height:0}
+.vs-embedded-fit .vs-brand strong{font-size:20px;line-height:1}
+.vs-embedded-fit .vs-brand small,.vs-embedded-fit .vs-brand-icon{display:none}
+.vs-root.vs-embedded-fit .vs-home,.vs-root.vs-embedded-fit .vs-sound{padding:5px 9px;font-size:11px;min-height:29px}
+.vs-root.vs-embedded-fit .vs-desk:has(.vs-reader-bar){padding:5px 7px;gap:3px;min-height:0;margin:0 auto;border-radius:10px}
+.vs-root.vs-embedded-fit .vs-reader-bar{gap:5px;padding:0;flex-wrap:wrap}
+.vs-root.vs-embedded-fit .vs-reader-title{flex:1 1 110px}
+.vs-root.vs-embedded-fit .vs-reader-title h1{font-size:16px;margin:0}
+.vs-root.vs-embedded-fit .vs-reader-title small{font-size:10px}
+.vs-root.vs-embedded-fit .vs-reader-actions{gap:4px}
+.vs-root.vs-embedded-fit .vs-reader-icon,.vs-root.vs-embedded-fit .vs-reader-bar .vs-pick-back,.vs-root.vs-embedded-fit .vs-reader-actions .vs-layout-switch button{min-height:32px;padding:4px 7px;font-size:11px}
+.vs-root.vs-embedded-fit .vs-reader-icon svg{width:17px;height:17px}
+.vs-root.vs-embedded-fit .vs-search-active{font-size:11px;gap:5px;flex-wrap:wrap}
+.vs-root.vs-embedded-fit .vs-search-active button{padding:2px 6px}
+.vs-root.vs-embedded-fit .vs-desk:has(.vs-reader-bar) .vs-book-frame{padding:3px 5px 2px;box-shadow:0 2px 0 #a98652,0 4px 6px #69482325}
+.vs-embedded-fit .vs-book-labels,.vs-embedded-fit .vs-page-numbers{padding:3px 10px}
+.vs-embedded-fit .rs-book-row{min-height:0}
+.vs-embedded-fit .rs-book-left,.vs-embedded-fit .rs-book-right{padding:8px;gap:5px}
+.vs-embedded-fit .rs-book-workspace .rs-word,.vs-embedded-fit .rs-book-workspace button.rs-word{font-size:clamp(20px,2.9vw,30px)!important}
+.vs-embedded-fit .rs-book-workspace .rs-example-line p{font-size:clamp(15px,2.1vw,22px)}
+.vs-embedded-fit .rs-book-workspace .rs-meaning,.vs-embedded-fit .rs-book-workspace button.rs-meaning{font-size:clamp(12px,1.6vw,15px)!important}
+.vs-embedded-fit .rs-book-workspace .rs-audio{width:30px;height:30px;min-height:30px}
+.vs-embedded-fit .rs-book-workspace .rs-book-concept{max-height:90px}
+.vs-embedded-fit .vs-pager{margin-top:3px;padding:0;position:static;box-shadow:none;gap:5px}
+.vs-root.vs-embedded-fit .vs-pager .vs-turn,.vs-root.vs-embedded-fit .vs-pager input,.vs-root.vs-embedded-fit .vs-pager form button{min-height:32px;padding:4px 8px;font-size:12px}
+.vs-embedded-fit .vs-reading-progress{gap:5px;font-size:10px}
+.vs-embedded-fit .vs-reading-progress small{display:none}
+.vs-embedded-fit .vs-editorial{font-size:9px;line-height:1.2}
+@media(max-width:700px){.vs-root.vs-embedded-fit .vs-reader-actions{flex:1 1 auto}.vs-embedded-fit .rs-book-right{padding:6px 8px}.vs-embedded-fit .rs-book-workspace .rs-book-concept{max-height:76px}.vs-embedded-fit .vs-pager form input{width:42px}}
