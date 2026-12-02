@@ -22,11 +22,18 @@ export default function VocaSheet({sound,onSound,onSpeak,onStopAudio,onClose,ini
  const [pos,setPos]=useState(initial.current.pos||'all'),[sort,setSort]=useState(initial.current.sort||'number'),[detail,setDetail]=useState(null),[translation,setTranslation]=useState(initial.current.translation===true);
  const filtered=useMemo(()=>{
  const rows=bookFilter(all,level,query,pos,sort,topic,school);
- if(!query.trim())return rows;
+ if(!linked||!query.trim())return rows;
  const q=query.trim().normalize('NFKC').toLowerCase();
  const exact=w=>w.headword.toLowerCase()===q||w.headword.toLowerCase().split('/').includes(q);
  return [...rows.filter(exact),...rows.filter(w=>!exact(w))];
- },[all,level,query,pos,sort,topic,school]);
+ },[all,level,query,pos,sort,topic,school,linked]);
+ const linkedSuggestions=useMemo(()=>{
+ if(!linked||!query||filtered.some(w=>w.headword.toLowerCase()===query.toLowerCase()))return [];
+ const q=query.toLowerCase(),irregular={went:['go'],gone:['go'],made:['make'],took:['take'],taken:['take'],gave:['give'],given:['give'],better:['good','well'],children:['child'],people:['person'],was:['be'],were:['be'],been:['be'],is:['be'],are:['be'],has:['have'],had:['have'],does:['do'],did:['do']};
+ const guesses=new Set(irregular[q]||[]);if(q.endsWith('ies'))guesses.add(q.slice(0,-3)+'y');
+ for(const suffix of ['s','es','ed','ing'])if(q.endsWith(suffix)&&q.length>suffix.length+1){const stem=q.slice(0,-suffix.length);guesses.add(stem);guesses.add(stem+'e');if(/(.)\1$/.test(stem))guesses.add(stem.slice(0,-1));}
+ return [...new Set(all.filter(w=>guesses.has(w.headword.toLowerCase())).map(w=>w.headword))].slice(0,8);
+ },[linked,query,filtered,all]);
  const effectiveSize=mobile?mobileSize:size;
  useEffect(()=>{if(!linked)return;const origins=new Set(['https://copeak.pic-speak-story.com','https://copeak.vercel.app']);
  const handler=e=>{if(e.source!==window.parent||!origins.has(e.origin)||e.data?.type!=='copeak:vocasheet:search'||typeof e.data.query!=='string'||e.data.query.length>100)return;onStopAudio?.();setLevel('all');setPos('all');setTopic('all');setSchool('all');setQuery(e.data.query);setPage(0);setPicker(false);setDetail(null);setSense({});setExample(0);setLayout('book');setSettingsOpen(false);setSheetSettingsOpen(false);};
@@ -55,6 +62,7 @@ export default function VocaSheet({sound,onSound,onSpeak,onStopAudio,onClose,ini
  {loading?<div className="vs-status" role="status">単語帳を読み込み中…</div>:error?<div className="vs-status" role="alert">{error}<button onClick={()=>setRetry(n=>n+1)}>再試行</button></div>:<>
  {settingsOpen&&<PocketSettings title="表示・検索設定" onClose={()=>setSettingsOpen(false)}>{tools}</PocketSettings>}
  {query&&<div className="vs-search-active"><span>検索：{query}</span><button type="button" onClick={()=>{setQuery('');setSense({});setPage(0);setNote('');}}>× 解除</button></div>}
+ {linkedSuggestions.length>0&&<div className="vs-search-active"><span>原形候補：</span>{linkedSuggestions.map(w=><button key={w} type="button" onClick={()=>{onStopAudio?.();setQuery(w);setPage(0);setSense({});}}>{w}</button>)}</div>}
  <div className="vs-book-frame">
  {items.length?<RedSheet key={layout} book bookCards={layout==='cards'} pocket={mobile} bookSettingsOpen={sheetSettingsOpen} onBookSettingsClose={()=>setSheetSettingsOpen(false)} items={items} start={p.start} page={p.page} total={filtered.length} showExamples bookExampleIndex={exIndex} onBookSense={changeSense} onBookSwipe={turn} bookTranslation={translation} onBookTranslation={setTranslation} onBookDetail={setDetail} onSpeak={onSpeak} sound={sound} onStopAudio={onStopAudio} bookNextItems={nextItems}/>:<p className="vs-status">該当する単語がありません。</p>}
  {layout==='book'&&!mobile&&direction!==0&&<div key={p.page+':'+level+':'+size} className={'vs-turn-leaf '+(direction<0?'reverse':'')} aria-hidden="true"/>}<div className="vs-page-numbers"><span>PAGE {layout==='cards'?p.page+1:p.page*2+1}</span><span>{items.length?'No. '+items[0].bookNumber+' – '+items.at(-1).bookNumber:'—'}</span><span>{layout==='cards'?p.pages+' PAGES':'PAGE '+(p.page*2+2)}</span></div></div>
