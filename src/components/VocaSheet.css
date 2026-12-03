@@ -398,3 +398,15 @@ button.rs-example-thumb:focus-visible{outline:2px solid #577847;outline-offset:2
 .rs-example-preview-heading{display:flex;justify-content:space-between;align-items:center;}
 .rs-example-preview-heading button{min-width:36px;min-height:36px;border:1px solid #d5bd94;border-radius:8px;background:#fffaf0;font-size:20px;}
 @media(max-width:700px){.vs-pocket .rs-book-right.rs-has-example-visual::before{grid-column:1/-1}.vs-pocket .rs-has-example-visual>.rs-example-thumb{grid-row:2 / span 3;width:clamp(66px,22vw,100px);}}
+
+/* Bilingual text stays readable; the optical duplicate hides only selected ink. */
+.rs-workspace .rs-book-right .rs-example-ja{font-size:clamp(12px,1.25vw,17px);font-weight:550;line-height:1.48;color:#574632;overflow-wrap:anywhere}
+.vs-root .rs-book-workspace .rs-example-ja{font-size:clamp(12px,1.25vw,17px);font-weight:550;line-height:1.48}
+.rs-workspace .rs-book-right .rs-example-ja.rs-red-ink{color:var(--rs-red)}
+.rs-workspace .rs-optical-layer .rs-book-right .rs-example-ja.rs-red-ink{color:var(--rs-filter)!important;text-shadow:none}
+.rs-workspace .rs-book-right .rs-translation-missing{font-size:11px;color:#947b5e}
+.vs-synonym-note{display:block;font:500 10px/1.35 system-ui,sans-serif;color:inherit;white-space:normal}
+.vs-example-settings{display:grid;gap:7px;flex:1 1 100%;border-top:1px solid #dfcba6;padding:8px 0 0}
+.vs-example-settings label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.vs-example-settings select{max-width:100%;min-width:0}
+.vs-example-settings>small{color:#786246;font-size:11px;line-height:1.5}

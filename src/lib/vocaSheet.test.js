@@ -191,3 +191,19 @@ test('full thematic index covers every active sense and headword, including elem
  check('although','〜だけれども','introduces a contrasting clause','g','conjunction');
  console.log('VocaSheet theme audit: '+JSON.stringify({canonical:m.totals.distinctHeadwords,all:all.length,senses:senses.length,covered:covered.size,counts,overlap:Object.values(counts).reduce((n,c)=>n+c,0)-covered.size}));
 });
+
+import {bookSynonyms} from './vocaSheet.js';
+test('synonym chips never split parenthetical usage notes into fake synonyms',()=>{
+ assert.deepEqual(bookSynonyms({word:'above',sense:{synonyms:'over (position, context-dependent); higher than'}}),[{word:'over',meaning:''},{word:'higher than',meaning:''}]);
+ assert.deepEqual(bookSynonyms({word:'about',sense:{synonyms:'concerning (more formal)'}}),[{word:'concerning',meaning:'',note:'よりフォーマル'}]);
+ assert.deepEqual(bookSynonyms({word:'above',sense:{synonyms:['over (position','context-dependent)']}}),[{word:'over',meaning:''}]);
+});
+test('audit actual bilingual example coverage across canonical and supplementary book senses',()=>{
+ const root=new URL('../../data/vocabulary-drafts/',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
+ const rows=m.batchFiles.flatMap(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')).records);
+ const all=bookWithSupplementalSenses(bookWithElementary(rows));
+ const senses=all.flatMap(w=>w.senses),examples=senses.flatMap(s=>s.examples||[]);
+ const missing=senses.filter(s=>!(s.examples||[]).some(e=>e.en?.trim()&&e.ja?.trim()));
+ console.log('[bilingual audit] '+JSON.stringify({senses:senses.length,examples:examples.length,missingEnglish:examples.filter(e=>!e.en?.trim()).length,missingJapanese:examples.filter(e=>!e.ja?.trim()).length,missingBilingualSenses:missing.length,missing:missing.map(s=>[s.headword,s.meaningJa,s.sourceKind])}));
+ assert.ok(examples.length>=m.totals.examples);
+});

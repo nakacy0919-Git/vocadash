@@ -161,10 +161,29 @@ export function bookOrigin(entry){
  return verifiedOrigins[String(entry?.word||'').toLowerCase()]||null;
 }
 
-// Use the active sense's editorial order; never mix synonyms from another meaning.
+// Split only outside parentheses: "over (position, context-dependent)" is one term.
+function splitSynonymText(text){
+ const out=[];let depth=0,part='';
+ for(const c of String(text||'').replaceAll('（','(').replaceAll('）',')')){
+  if(c==='(')depth++;if(c===')')depth=Math.max(0,depth-1);
+  if(depth===0&&/[;；,、]/.test(c)){if(part.trim())out.push(part.trim());part='';}else part+=c;
+ }
+ if(part.trim())out.push(part.trim());return out;
+}
+const synonymNote=note=>/^(?:more formal|formal)$/i.test(note.trim())?'よりフォーマル':/^(?:more informal|informal)$/i.test(note.trim())?'くだけた表現':'';
 export function bookSynonyms(entry,limit=3){
- const target=String(entry?.word||'').trim().toLowerCase();
- return mergeLexical(entry?.sense?.synonyms).filter(x=>x.word.toLowerCase()!==target).slice(0,limit);
+ const target=String(entry?.word||'').trim().toLowerCase(),raw=entry?.sense?.synonyms,rows=Array.isArray(raw)?raw:typeof raw==='string'?[raw]:[],out=new Map();
+ for(const item of rows){
+  const original=typeof item==='string'?item:String(item?.word||item?.en||item?.term||'');
+  for(const text of splitSynonymText(original)){
+   const word=text.replace(/\s*\([^)]*\)?/g,'').trim();
+   if(!word||word.toLowerCase()===target||/^(?:context[- ]dependent|position|more formal|formal|informal)$/i.test(word)||/^[^a-z]+$/i.test(word))continue;
+   const notes=[...text.matchAll(/\(([^)]*)\)/g)].map(m=>synonymNote(m[1])).filter(Boolean);
+   const meaning=typeof item==='object'?String(item.meaning||item.ja||'').trim():'';
+   const key=word.toLowerCase();if(!out.has(key))out.set(key,{word,meaning,...(notes.length?{note:notes.join('・')}:{})});
+  }
+ }
+ return [...out.values()].slice(0,limit);
 }
 export function bookCollocations(entry,translated=[]){return mergeLexical(entry?.sense?.collocations,translated);}
 
