@@ -9,6 +9,7 @@ import PeriodicPractice from './components/PeriodicPractice.jsx';
 import CourseLibrary from './components/CourseLibrary.jsx';
 import VocaSheet from './components/VocaSheet.jsx';
 import {applyMemoryAttempt,memorySnapshot,quizMemoryAttempt,universeMemoryAttempt} from './lib/memoryBridge.js';
+import {mastery as quizMastery} from './lib/memoryEngine.js';
 import ReadingPractice from './components/ReadingPractice';
 import VocaUniverse from './components/VocaUniverse';
 import VoiceControl from './components/VoiceControl';
@@ -246,7 +247,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
   const { words, loading, error, retry, key:loadedKey } = useVocabulary(selection);
   const memoryStoreRef=useRef(store),memoryWordsRef=useRef(words);
   memoryStoreRef.current=store;memoryWordsRef.current=words;
-  const storeExternalAttempt=useCallback(attempt=>{const next=applyMemoryAttempt(memoryStoreRef.current,attempt);if(!safeSave(next,storageKey))throw Error('Memory storage unavailable');memoryStoreRef.current=next;setStore(next);},[storageKey]);
+  const storeExternalAttempt=useCallback(attempt=>{const before=quizMastery(memoryStoreRef.current.records[attempt.id]?.memory,attempt.at);const next=applyMemoryAttempt(memoryStoreRef.current,attempt);if(!safeSave(next,storageKey))throw Error('Memory storage unavailable');memoryStoreRef.current=next;setStore(next);return {before,after:quizMastery(next.records[attempt.id]?.memory,attempt.at)};},[storageKey]);
   const universeMemoryAdapter=useMemo(()=>({version:1,getSnapshot:({now}={})=>memorySnapshot(memoryStoreRef.current.records,memoryWordsRef.current,now),recordAttempt:attempt=>storeExternalAttempt(universeMemoryAttempt(attempt))}),[storeExternalAttempt]);
   const pendingMode=useRef(null);
   const [mode, setMode] = useState('study');
