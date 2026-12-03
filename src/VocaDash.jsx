@@ -26,7 +26,7 @@ import {shouldAutoAdvance,CORRECT_ADVANCE_MS} from './lib/learningFlow.js';
 const MODULES = import.meta.glob('./data/*.json');
 function unitLoader(c,u){const draft=draftCourseLoader(c,u);if(draft)return draft;const data=categoryUnit(c,u);return data?()=>Promise.resolve({default:data}):MODULES[sourcePath(c,u)];}
 let courseIndexPromise;
-function courseIndex(){if(!courseIndexPromise){const units=CATALOG.flatMap(c=>c.units.map(u=>({c:c.id,u:u.id,load:unitLoader(c.id,u.id)}))).filter(x=>x.load);courseIndexPromise=Promise.allSettled(units.map(async x=>normalizeWords((await x.load()).default,x.c,x.u))).then(results=>{const index=new Map();for(const r of results)if(r.status==='fulfilled')for(const w of r.value){const key=w.word.toLowerCase().trim();if(!index.has(key))index.set(key,w);}if(results.some(r=>r.status==='rejected'))courseIndexPromise=null;return index;}).catch(e=>{courseIndexPromise=null;throw e;});}return courseIndexPromise;}
+function courseIndex(){if(!courseIndexPromise){const units=CATALOG.flatMap(c=>c.units.map(u=>({c:c.id,u:u.id,load:categoryCourse(c.id)?(categoryUnit(c.id,u.id)?()=>Promise.resolve({default:categoryUnit(c.id,u.id)}):null):unitLoader(c.id,u.id)}))).filter(x=>x.load);courseIndexPromise=Promise.allSettled(units.map(async x=>normalizeWords((await x.load()).default,x.c,x.u))).then(results=>{const index=new Map();for(const r of results)if(r.status==='fulfilled')for(const w of r.value){const key=w.word.toLowerCase().trim();if(!index.has(key))index.set(key,w);}if(results.some(r=>r.status==='rejected'))courseIndexPromise=null;return index;}).catch(e=>{courseIndexPromise=null;throw e;});}return courseIndexPromise;}
 
 let quizEffectsAudioContext;
 function playQuizFeedbackSound(correct, enabled) {
@@ -361,6 +361,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
     if(!unitLoader(courseId,unitId))return;
     // A selected periodic exam now opens the one-tap cloze practice instead of the vocabulary card grid.
     const requestedMode = courseId === 'regular' && name === 'library' ? 'periodic' : courseId==='eiken1_master'&&name==='quiz'?'fast':name;
+    if(requestedMode==='fast'){setMissionScope(null);setReturnToLibrary(true);}
     if(courseId!==selection.courseId||unitId!==selection.unitId)setLibraryPage(0);
     if(name==='memory'){setMissionScope(null);setReturnToLibrary(false);}
     if(courseId===selection.courseId&&unitId===selection.unitId&&!loading&&!error){startMode(requestedMode);return;}

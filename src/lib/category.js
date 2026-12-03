@@ -907,6 +907,10 @@ const topics=[['d','生活・日常'],['e','環境・自然'],['h','健康・医
 const parts=[['v','動詞'],['n','名詞'],['a','形容詞'],['r','副詞']];
 const items=new Map();
 function create(id,label,group,words){const units=[];for(let i=0;i<words.length;i+=10){const unitId=String(i/10+1),chunk=words.slice(i,i+10);units.push({id:unitId,label:'Unit '+unitId+' · '+chunk.length+'語'});items.set(id+':'+unitId,chunk.map(w=>{const others=CATEGORY_WORDS.filter(x=>x.pos===w.pos&&x.topic!==w.topic&&x.word!==w.word).sort((a,b)=>Math.abs(a.level-w.level)-Math.abs(b.level-w.level));const choices=[w.word,...others.slice(0,3).map(x=>x.word)];const at=w.en.toLowerCase().indexOf(w.word.toLowerCase());return {id:w.word,learningId:'category:'+w.word,targetWord:w.word,meaning:w.meaning,partOfSpeech:w.pos,english:w.en.slice(0,at)+'________'+w.en.slice(at+w.word.length),japanese:w.ja,choices,correct:0,explanation:'語義：'+w.meaning};}));}return {id,label,short:label,group,units};}
-export const CATEGORY_CATALOG=[...levels.map(([id,label],i)=>create('level_'+id,label,'学年・入試',CATEGORY_WORDS.filter(w=>w.level===i+1))),...topics.map(([id,label])=>create('topic_'+id,label,'ジャンル別',CATEGORY_WORDS.filter(w=>w.topic===id))),...parts.map(([id,label])=>create('pos_'+id,label,'品詞別',CATEGORY_WORDS.filter(w=>w.pos===id)))];
+const STARTER_CATALOG=[...levels.map(([id,label],i)=>create('level_'+id,label,'学年・入試',CATEGORY_WORDS.filter(w=>w.level===i+1))),...topics.map(([id,label])=>create('topic_'+id,label,'ジャンル別',CATEGORY_WORDS.filter(w=>w.topic===id))),...parts.map(([id,label])=>create('pos_'+id,label,'品詞別',CATEGORY_WORDS.filter(w=>w.pos===id)))];
+export const CATEGORY_PLAN=typeof __VOCADASH_CATEGORY_PLAN__==='undefined'?null:__VOCADASH_CATEGORY_PLAN__;
+export const CATEGORY_CATALOG=CATEGORY_PLAN?Object.values(CATEGORY_PLAN).map(({units,...c})=>({...c,units:units.map(({ids,...u})=>u)})):STARTER_CATALOG;
+const legacyWords=new Map();for(const list of items.values())for(const w of list)if(!legacyWords.has(w.targetWord))legacyWords.set(w.targetWord,w);
+export const legacyCategoryWord=word=>legacyWords.get(word);
 export function categoryUnit(courseId,unitId){return items.get(courseId+':'+unitId)||null;}
 export function categoryCourse(courseId){return /^(level|topic|pos)_/.test(courseId);}

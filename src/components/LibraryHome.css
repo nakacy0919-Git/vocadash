@@ -232,3 +232,13 @@ body:has(.vd-library-home) .vd-voice-shell:not(.in-universe) .vd-orb-full{
 
 /* Battle entry belongs to Learn Words only; replaces decorative header art. */
 .ls-library-home .lh-journey-header .lh-friends-banner{flex:none;width:clamp(190px,24vw,260px);max-width:100%;min-width:0;margin:5px 0 0;padding:8px 11px;gap:9px;border-radius:12px;background:linear-gradient(115deg,#2578a3,#6353ba 65%,#7958bc);border-color:#a4b5e4;box-shadow:0 4px 11px #3d387c42}.lh-journey-header .lh-friends-icon{width:34px;height:34px;border-radius:9px}.lh-journey-header .lh-friends-icon svg{width:24px;height:24px}.lh-journey-header .lh-friends-banner strong{font-size:clamp(16px,2vw,20px);white-space:nowrap}.lh-journey-header .lh-friends-banner small{font-size:10px;letter-spacing:.045em;white-space:nowrap}.lh-journey-header .lh-friends-banner i{font-size:20px}.ls-library-home .lh-journey-dialog .lh-learn-quick{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){.ls-library-home .lh-journey-header:has(.lh-friends-banner){flex-wrap:wrap;padding-right:40px}.ls-library-home .lh-journey-header .lh-friends-banner{width:min(100%,240px);margin:0}.ls-library-home .lh-journey-header>div:first-child{flex-basis:100%}.ls-library-home .lh-journey-dialog .lh-learn-quick{grid-template-columns:1fr}}
+
+/* Twelve compact units per page; two distinct paths to the same vocabulary scope. */
+.lh-route-dialog .lh-unit-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.lh-unit-tile{min-width:0;display:grid;gap:6px;background:#fffaf0;border:1px solid #dbc397;border-radius:12px;padding:7px;box-shadow:0 2px 5px #77511c13}
+.lh-unit-tile.is-current{border-color:#76925a;background:#eff2df}
+.lh-unit-open{display:grid;gap:2px;text-align:left;border:0;background:transparent;padding:4px;color:#4b3421;min-height:32px}
+.lh-unit-open strong{font-size:clamp(12px,1.4vw,16px);overflow-wrap:anywhere}.lh-unit-open small{font-size:10px;color:#69814f}
+.lh-unit-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:4px}.lh-unit-actions button{font-size:12px;font-weight:750;border:1px solid #d6c199;border-radius:7px;color:#674d33;background:#f6edd8;padding:7px 3px;min-height:34px;white-space:nowrap}.lh-unit-actions .lh-unit-learn{color:#fffaf0;background:#527442;border-color:#78945e}
+.lh-unit-page-jump{font-size:12px;white-space:nowrap}.lh-unit-page-jump input{width:48px;background:#fffaf0;border:1px solid #d6c199;border-radius:6px;padding:4px;color:#543e28}
+@media(max-width:750px){.lh-route-dialog .lh-unit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.lh-route-dialog .lh-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lh-unit-actions button{font-size:11px}}
