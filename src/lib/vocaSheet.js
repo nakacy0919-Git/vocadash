@@ -176,7 +176,7 @@ export function bookSynonyms(entry,limit=3){
  for(const item of rows){
   const original=typeof item==='string'?item:String(item?.word||item?.en||item?.term||'');
   for(const text of splitSynonymText(original)){
-   const word=text.replace(/\s*\([^)]*\)?/g,'').trim();
+   const word=text.replace(/\s*\([^)]*\)?/g,'').replace(/[()]+$/g,'').trim();
    if(!word||word.toLowerCase()===target||/^(?:context[- ]dependent|position|more formal|formal|informal)$/i.test(word)||/^[^a-z]+$/i.test(word))continue;
    const notes=[...text.matchAll(/\(([^)]*)\)/g)].map(m=>synonymNote(m[1])).filter(Boolean);
    const meaning=typeof item==='object'?String(item.meaning||item.ja||'').trim():'';
