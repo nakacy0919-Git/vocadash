@@ -4,7 +4,7 @@ import {bookSynonyms,bookCollocations} from '../lib/vocaSheet.js';
 import {loadTranslatedCollocations} from '../lib/draftCorpus.js';
 export function BookLexical({entry,filtered,onOpen,active}){
  const words=bookSynonyms(entry);
- return <div className="vs-lexical"><small>類義語 <span>SYNONYMS</span></small><div className="vs-synonyms">{words.length?words.map(x=><span key={x.word} title={x.meaning||x.word} lang="en">{x.word}</span>):<span className="vs-lexical-empty">未登録</span>}</div>{filtered?<span className="vs-colloc-button">コロケーション ↗</span>:<button type="button" className="vs-colloc-button" aria-expanded={active} onClick={()=>onOpen(entry)}>コロケーション ↗</button>}</div>;
+ return <div className="vs-lexical"><small>類義語 <span>SYNONYMS</span></small><div className="vs-synonyms">{words.length?words.map(x=><span key={x.word} title={x.meaning||x.word} lang="en">{x.word}</span>):<span className="vs-lexical-empty">未登録</span>}</div>{filtered?<span className="vs-colloc-button">コロケーション</span>:<button type="button" className="vs-colloc-button" aria-expanded={active} onClick={()=>onOpen(entry)}>コロケーション</button>}</div>;
 }
 export default function BookCollocation({entry,paper,onClose,onSpeak,sound}){
  const [translated,setTranslated]=useState([]),[state,setState]=useState('loading'),[bounds,setBounds]=useState(null);
