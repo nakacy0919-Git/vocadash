@@ -25,7 +25,7 @@ function WordDetail({word,words,onMove,onClose,onSpeak,sound,onStudy,onExplore,r
  </div><footer><div className="cl-detail-nav"><button disabled={index<=0} onClick={()=>onMove(words[index-1])}>← 前の語</button><button disabled={index>=words.length-1} onClick={()=>onMove(words[index+1])}>次の語 →</button></div><div className="cl-detail-actions"><button className="cl-primary" onClick={()=>onStudy(word)}>この語から単語学習</button><button onClick={()=>onSentence(word)}>例文を順番に学習</button>{onExplore&&<button onClick={()=>{onClose();onExplore(word);}}>◎ Universe</button>}</div></footer></dialog>;
 }
 export default function CourseLibrary({words,records,title,loading,error,onRetry,onHome,onMission,onStudy,onSentence,onMode,onSpeak,sound,onExplore,page,onPage,cardDensity=6,onCardDensity}){
- const [view,setView]=useState('cards'),[detail,setDetail]=useState(null),[query,setQuery]=useState(''),[sort,setSort]=useState('original'),[sheetExamples,setSheetExamples]=useState(false);
+ const [view,setView]=useState('sheet'),[detail,setDetail]=useState(null),[query,setQuery]=useState(''),[sort,setSort]=useState('original'),[sheetExamples,setSheetExamples]=useState(false);
  const progress=useMemo(()=>courseProgress(words,records),[words,records]);
  const filtered=useMemo(()=>{const q=query.trim().toLowerCase();const list=q?words.filter(w=>(w.word+' '+w.meaning).toLowerCase().includes(q)):words;if(sort==='original')return list;const data=new Map(list.map(w=>[w.id,wordProgress(records[w.id])]));return [...list].sort((a,b)=>{const x=data.get(a.id),y=data.get(b.id);return sort==='weak'?x.percent-y.percent:sort==='strong'?y.percent-x.percent:(y.correctMs??-1)-(x.correctMs??-1);});},[words,query,sort,records]);
  const cardsPerPage=cardPageSize(cardDensity);
