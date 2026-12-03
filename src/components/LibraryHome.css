@@ -242,3 +242,12 @@ body:has(.vd-library-home) .vd-voice-shell:not(.in-universe) .vd-orb-full{
 .lh-unit-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:4px}.lh-unit-actions button{font-size:12px;font-weight:750;border:1px solid #d6c199;border-radius:7px;color:#674d33;background:#f6edd8;padding:7px 3px;min-height:34px;white-space:nowrap}.lh-unit-actions .lh-unit-learn{color:#fffaf0;background:#527442;border-color:#78945e}
 .lh-unit-page-jump{font-size:12px;white-space:nowrap}.lh-unit-page-jump input{width:48px;background:#fffaf0;border:1px solid #d6c199;border-radius:6px;padding:4px;color:#543e28}
 @media(max-width:750px){.lh-route-dialog .lh-unit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.lh-route-dialog .lh-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lh-unit-actions button{font-size:11px}}
+
+/* Learn menu: resume, recommended route, filters, eight equally weighted routes. */
+.ls-library-home .lh-learn-body{grid-template-rows:auto auto auto auto;gap:clamp(7px,1.15dvh,13px)}
+.ls-library-home .lh-learn-body .lh-route-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.ls-library-home .lh-learn-body .lh-route-card{min-height:clamp(65px,9.5dvh,94px);height:100%;padding-block:clamp(6px,1dvh,10px)}
+.ls-library-home .lh-learn-body .lh-route-7{background:linear-gradient(145deg,#fffdf5,#f5e9d3);border-color:#dfc9a0}
+.ls-library-home .lh-learn-body .lh-route-7:hover{border-color:#a0ad72}
+@media(min-width:651px) and (max-height:760px){.ls-library-home .lh-learn-body{gap:6px}.ls-library-home .lh-learn-body .lh-route-card{min-height:62px;padding-block:5px}}
+@media(max-width:650px){.ls-library-home .lh-learn-body .lh-route-grid{grid-template-columns:1fr}.ls-library-home .lh-learn-body .lh-route-card{min-height:65px}}
