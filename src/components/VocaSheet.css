@@ -410,3 +410,15 @@ button.rs-example-thumb:focus-visible{outline:2px solid #577847;outline-offset:2
 .vs-example-settings label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .vs-example-settings select{max-width:100%;min-width:0}
 .vs-example-settings>small{color:#786246;font-size:11px;line-height:1.5}
+
+/* High-school example illustrations: one text column and a fixed right-hand thumbnail. */
+.rs-book-right.rs-highschool-example{--hs-example-icon:32px;--hs-example-gap:7px;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:clamp(6px,1vw,12px);text-align:left;}
+.rs-book-right.rs-highschool-example>.rs-example-line{display:grid;grid-template-columns:var(--hs-example-icon) minmax(0,1fr);column-gap:var(--hs-example-gap);align-items:start;text-align:left;}
+.rs-book-right.rs-highschool-example>.rs-example-line>.rs-audio{width:var(--hs-example-icon);min-width:var(--hs-example-icon);height:var(--hs-example-icon);min-height:var(--hs-example-icon);}
+.rs-book-right.rs-highschool-example>.rs-example-line p{min-width:0;margin:0;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal;}
+.rs-book-right.rs-highschool-example>.rs-example-ja{min-width:0;margin:0 0 0 calc(var(--hs-example-icon) + var(--hs-example-gap));text-align:left;white-space:normal;overflow-wrap:anywhere;}
+.rs-book-right.rs-highschool-example>.rs-book-reading-row{display:flex;align-items:center;flex-wrap:wrap;min-width:0;}
+.rs-book-right.rs-highschool-example>.rs-book-reading-row>.rs-book-exno{margin-left:calc(var(--hs-example-icon) + var(--hs-example-gap));}
+.rs-book-right.rs-highschool-example>.rs-example-thumb{width:clamp(52px,min(7.5vw,9svh),108px);height:auto;aspect-ratio:1;align-self:center;justify-self:end;}
+.rs-book-right.rs-highschool-example>.rs-example-thumb img{object-fit:contain;}
+@media(max-width:700px){.vs-pocket .rs-book-right.rs-highschool-example{--hs-example-icon:32px;--hs-example-gap:8px;column-gap:8px;}.vs-pocket .rs-book-right.rs-highschool-example>.rs-example-thumb{width:clamp(60px,18vw,88px);}.vs-pocket .rs-book-right.rs-highschool-example>.rs-example-line p{font-size:clamp(16px,4.5vw,22px);}}
