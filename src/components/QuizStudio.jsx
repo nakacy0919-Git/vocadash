@@ -43,7 +43,7 @@ export default function QuizStudio({onClose,onAttempt,onFeedback,sound=true,init
     if(!attempt.correct && queue.length<limit+6){setQueue(prev=>{const next=[...prev];const other=bank.questions.find(x=>x.senseId===q.senseId && x.format!==q.format)||q;next.splice(Math.min(next.length,cursor+4),0,other);return next;});}
   }
   function speak(){if(!q||result)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.audioText);u.lang='en-US';u.rate=.85;u.onerror=()=>setNotice('音声を再生できません。この問題をスキップできます。');window.speechSynthesis.speak(u);setPlays(n=>n+1);}
-  if(section==='battle'&&!loading&&!error)return <VocaBattle records={records} onClose={()=>{if(preset.mode==='battle')onClose();else setSection('solo');}} onFeedback={onFeedback}/>;
+  if(section==='battle'&&!loading&&!error)return <VocaBattle records={records} sound={sound} onClose={()=>{if(preset.mode==='battle')onClose();else setSection('solo');}} onFeedback={onFeedback}/>;
   return <section className={'qs-studio qs-premium'+(queue.length?' qs-playing':'')} aria-label="多角度語彙クイズ">
     <header><div><small>VOCADASH / VOCABULARY CHALLENGE</small><h1>語彙クイズ <span>✦</span></h1><p>知っている単語を、使える単語に。</p></div><button className="qs-home" onClick={onClose}>⌂ ホームへ</button></header>
     {loading?<p role="status">オリジナル教材を読み込み中…</p>:error?<p role="alert">{error}</p>:<>
