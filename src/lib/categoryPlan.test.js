@@ -19,3 +19,16 @@ test('legacy headwords are preserved without duplicate master copies in the same
  const plan=buildCategoryPlan([row(1,'B1','prepare'),row(2,'B1','recover')],[{word:'prepare',level:3,topic:'d',pos:'v'}]);
  assert.deepEqual(plan.level_high2.units[0].ids,['legacy:prepare','sense-2']);
 });
+
+test('CEFR and qualification courses use real headwords, keep authored stages separate and split into units',()=>{
+ const rows=[...Array.from({length:45},(_,i)=>row(i+1,'B1')),row(70,'A1','apple','noun'),row(71,'A1','tree','noun'),row(72,'B2','look after','verb')];
+ const plan=buildCategoryPlan(rows,[],[],{eiken_2:['term1']});
+ assert.equal(plan['draft-b1'].wordCount,45);
+ assert.equal(plan['draft-b1'].units.length,3);
+ assert.equal(plan.eiken_2.wordCount,45);
+ assert.equal(plan.eiken_2.units[0].id,'unit-1');
+ assert.equal(plan.eiken_2.units.flatMap(x=>x.ids).includes('sense-1'),false);
+ assert.equal(plan.eiken_2.units.flatMap(x=>x.ids).length,44);
+ assert.equal(plan.pos_phrase.wordCount,1);
+ assert.ok(plan.eiken_5.wordCount>0);
+});

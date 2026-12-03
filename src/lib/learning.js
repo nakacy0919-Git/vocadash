@@ -3,7 +3,7 @@ import {CEFR_COURSES} from './learningFlow.js';
 import {isMastered} from './memoryEngine.js';
 // Shared vocabulary catalog and local-first spaced-review utilities.
 // Existing course JSON files are deliberately kept unchanged.
-export const CATALOG = [
+const BASE_CATALOG = [
   { id: 'eiken1_master', label: '英検1級（画像・音声付き400語）', short: '1級 · 400語', group: '英検対策', units: [
     { id: 'verb', label: '動詞 · 100語' }, { id: 'adjective', label: '形容詞 · 100語' },
     { id: 'noun', label: '名詞 · 100語' }, { id: 'phrasal_verb', label: '句動詞 · 100語' },
@@ -20,8 +20,14 @@ export const CATALOG = [
     { id: 'regular4', label: '第4回 KICK OFF（Stage 4 / No.363–496）' },
   ] },
   { id: 'reading', label: '長文読解 語彙', short: '長文語彙', group: '学校教材', units: Array.from({ length: 15 }, (_, i) => ({ id: String(i + 1), label: 'Lesson ' + (i + 1) })) },
-  ...CEFR_COURSES,
-  ...CATEGORY_CATALOG,
+];
+const generated=new Map(CATEGORY_CATALOG.map(c=>[c.id,c]));
+const examOrder=['eiken_5','eiken_4','eiken_3','eiken_pre2','eiken_pre2plus','eiken_2','eiken_pre1','eiken_1','eiken1_master'];
+export const CATALOG=[
+ ...examOrder.flatMap(id=>{const old=BASE_CATALOG.find(c=>c.id===id),extra=generated.get(id);if(!extra)return old?[old]:[];return [{...old,...extra,units:[...extra.units,...(old?.units||[]).map(u=>({...u,label:u.label+' · 従来教材'}))]}];}),
+ ...BASE_CATALOG.filter(c=>!examOrder.includes(c.id)),
+ ...CEFR_COURSES.map(c=>generated.get(c.id)||c),
+ ...CATEGORY_CATALOG.filter(c=>c.group!=='英検対策'&&c.group!=='CEFR・レベル別')
 ];
 
 export const STORAGE_KEY = 'vocadash-learning-v2';
