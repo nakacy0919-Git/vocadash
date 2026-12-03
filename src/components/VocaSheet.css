@@ -335,3 +335,5 @@
 
 /* The complete thematic library uses compact, responsive cards. */
 .vs-smart-topic{grid-template-columns:repeat(4,minmax(0,1fr))}.vs-smart-topic button{min-height:88px;padding:9px 6px;gap:4px}.vs-smart-topic button i{font-size:29px;line-height:1.15}.vs-smart-topic button strong{font-size:clamp(12px,1.55vw,18px)}.vs-smart-topic button em{font-size:13px}@media(max-width:700px){.vs-smart-topic{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-smart-topic button{min-height:82px}.vs-smart-topic button strong{font-size:15px}}
+
+.vs-smart-topic{grid-template-columns:repeat(5,minmax(0,1fr))}.vs-smart-topic button{min-height:78px;gap:3px;padding:7px 4px}.vs-smart-topic button i{font-size:25px}.vs-smart-topic button strong{font-size:clamp(12px,1.35vw,17px)}@media(max-width:1000px) and (min-width:701px){.vs-smart-topic{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.vs-smart-topic{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-smart-topic button{min-height:82px}.vs-smart-topic button strong{font-size:15px}}

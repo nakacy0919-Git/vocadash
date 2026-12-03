@@ -172,6 +172,7 @@ test('full thematic index covers every active sense and headword, including elem
   assert.ok(scoped.length>20,id+' should cover more than starter vocabulary');
  }
  assert.equal(all.filter(w=>!covered.has(w.id)).length,0);
+ assert.ok(counts.g<all.length*.25,'general category must not absorb a quarter of the corpus');
  const senses=all.flatMap(w=>w.senses);assert.ok(senses.every(s=>ids.some(id=>bookTopicMatches(s,id))));
  const check=(headword,meaningJa,definitionEn,topic,partOfSpeech='noun')=>{
   const s={headword,meaningJa,definitionEn,partOfSpeech};assert.equal(bookTopicMatches(s,topic),true,headword+' '+meaningJa);

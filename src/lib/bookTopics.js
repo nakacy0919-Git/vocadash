@@ -6,7 +6,7 @@ export const TOPIC_DEFINITIONS=[
  ['l','教育・学習','✎'],['s','社会・文化','◎'],['t','科学・技術','⚙'],
  ['b','仕事・経済','▤'],['r','旅行・交通','➜'],['f','食事・料理','♨'],
  ['p','感情・人間関係','◇'],['a','芸術・スポーツ','♫'],['c','言語・コミュニケーション','✉'],
- ['x','行動・変化','↗'],['q','性質・状態','◈'],['n','時間・数量','◷'],['g','文法・一般語彙','Aa']
+ ['x','行動・変化','↗'],['q','性質・状態','◈'],['n','時間・数量','◷'],['k','思考・概念','◉'],['m','物・道具・建物','▣'],['z','場所・位置','⌖'],['y','程度・様態','≈'],['g','文法・一般語彙','Aa']
 ];
 // Space-delimited English single-word headwords; pipe-delimited Japanese and definition cues.
 // Short Japanese tokens match entire gloss fragments only (see exactJa).
@@ -78,6 +78,67 @@ const normalize=s=>String(s??'').normalize('NFKC').toLowerCase().trim().replace(
 const escapeRe=s=>s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g,'\\$&');
 const compiled=rules.map(([id,heads,ja,en])=>({id,heads:new Set(heads.split(/\s+/)),ja:new RegExp(ja,'u'),en:new RegExp('\\b(?:'+en.split('|').map(escapeRe).join('|')+')(?:s|es|ed|ing)?\\b','i'),exact:new Set((exactJa[id]||'').split('|'))}));
 const grammar=/^(?:contraction|preposition|conjunction|pronoun|auxiliary|modal|determiner|article|interjection|numeral|prep|conj|pron)\.?$/i;
+
+// Second-pass lexical cues for general words. These distinguish general concepts,
+// tools, location and manner instead of assigning an incidental specialist theme.
+const secondary=[
+ ['h','喉頭炎|皮膚炎|炎症|麻痺|発疹|発汗|汗|生理|内臓|関節|失明|失神|病原|外科|内科|精神的苦痛|医療従事|病状|療養|障害者','medical|inflammation|disease|body part|bodily|human body|injury|medical condition|illness|physician|nursing'],
+ ['e','類人猿|ワニ|滝|斜面|尾根|樹皮|鳥の|虫の|草木|動物の|生物|昆虫|狩猟|潮流|引き潮|満潮|嵐|降水|岩石|地層|地質|生物学|自然界|生き物|草食|肉食|野鳥|鳥の|魚の|植物の|落葉|樹木|動物性|鉱物|災害|災難','animal|a bird|a fish|a plant|a tree|species|natural phenomenon|living organism|rock formation|mountain|waterfall|a type of insect|a kind of animal|weather|earth surface'],
+ ['b','当座|貸越|債権|債務|貸付|支払い|借入|商取引|経営|事務局|金額|生計|小切手|納税|財務|会計|産業|商業|債券|金融|貨幣|賠償|手当|補償|不動産|労働者|売買|経済的|取引先|職務|事務|商人','bank|money|a business|commercial|financial|payment|business activity|workplace|employment|worker|person employed|an employer|ownership|property rights'],
+ ['r','船着き場|航海|航路|輸送|搭乗|停泊|乗組員|運転手|運航|車掌|客船|機関車|貨物船|旅人|旅行者|渡航|汽車|列車|自動車','a vehicle|a ship|a boat|a train|a journey|a passenger|transportation|travelling|traveling'],
+ ['a','遊園地|縄跳び|格闘技|武道|演奏|芸能|物語|寓話|演者|喜劇|悲劇|名画|楽譜|演目|即興|観戦|競技者|運動競技|勝者|敗者|遊戯|名作|著作|文芸|娯楽|小説家|作者|作曲|演出|演奏者|彫像|絵の|画風|様式美','a game|a sport|a musical|piece of music|a performer|a poem|a story|a novel|a work of art|artistic work|a painting|athletic|sports event'],
+ ['c','褒め言葉|うわさ話|言い方|話し方|語句|伝言|発音|用語|修辞|文体|称号|略歴|スピーチ|おしゃべり|言葉遣い|言い回し|語調|会話|音声|発声|文脈|説明|誓い|悪態|自慢する|公言|自称|書面|表記|略語|言い換え|書き方|告知|証言|通告|言明|批評|批判|申し出|発表','a word|a phrase|a sentence|written or spoken|a statement|a written message|a spoken message|a remark|a way of saying|a form of language|a speech|a conversation|a sound made|to say|to tell|to express|written communication'],
+ ['p','苦悩|苦しみ|悩み|恐れ|憤り|称賛|憧れ|憎悪|孤独|おばあ|おじい|血統|祖先|親族|親戚|いとこ|甥|姪|おじ|おば|孫|後悔|哀愁|不機嫌|得意げ|畏敬|怠け|無精|傲慢|尊大|心のこもった|魅了|いら立|感心|怯|怖が|動揺|従順|甘やか|気遣い|親愛|感動|思慕|相手|友好|仲間','a feeling|a strong feeling|feeling of|emotional state|a family member|a relative|a friend|a person who loves|feeling that|a person feels|feeling or showing'],
+ ['s','パレード|集会|国民|住民|先住|土着|植民地|違法|無実|有罪|投獄|降伏|軍事|脅迫|法的|道徳|倫理|規律|規範|団体|組織|身分証明|社会階層|階級|血縁|評判|名声|権威|権力|統治|支配|保守的|自由主義|司令|代表者|役人|官僚|公務員|職人|消防士|警備|宗教的|信徒|教会|教団|宗派|教義|臣民|統治者|貴族|亡命|密偵|共同体|国境|領土|官職|自治体','a person who|someone who|a group of people|a member of|social|religious|political|legal|criminal|a public official|a worker|a community|a government'],
+ ['t','ゲノム|遺伝子|遺伝学|磁気|磁性|酸性|アルカリ性|中和|化学的|電磁|電波|伝送|送信|信号|周波数|分光|計器|機械的|電子的|光学的|情報処理|データ処理|増幅|工業|技術的|機能する|材質|物性|化合物|合金|原料|物理的|力学|体積|表面張力|熱伝導','a chemical|a substance|a material|a scientific|a physical force|a machine|an electronic|a technical|a unit of measurement|electrical|computer system|a mechanical'],
+ ['f','シュークリーム|茄子|なす|ピーマン|パン類|菓子類|食用|食べられる|飲める|煮込み|食卓|味覚|腐らせ|みずみずし|食料|食糧|食材|酒類|酵母|飲み物|食肉|調理法|果汁','a food|edible|a drink|a beverage|a type of bread|a type of fruit|a vegetable|food preparation|a kind of food|cooking'],
+ ['z','位置|場所|正面|前方|後方|内側|外側|周囲|中央|真ん中|隅|端|縁|方角|地域|大陸|上方|下方|向こう側|こちら側|屋内|屋外|内部|外部|境界|近辺|遠方|沿岸|隣接|所在|地理的|地名|立地|距離|地点|領域|空間|一帯|方向|平面|範囲|面積','a place|a location|a position|an area|a region|a point|a part of a place|the side of|the edge of|a direction|spatial|a geographical|a country|the space between'],
+ ['m','道具|建物|破片|部品|金具|装飾品|宝石|容器|接着剤|小屋|構造物|柱|壁|屋根|布地|網|結び目|織り方|包装|箱|袋|器具|器材|用具|器物|資材|材木|家具|刃物|紐|ひも|ロープ|針金|針|台座|杭|くぎ|金属製|衣料|装身具|イヤリング|ピアス|輪|鎖|金属片|部材|覆い|殻|筒|棒|板|柱|枠|蓋|ふた|取っ手|ハンドル|建築物|建築|施設|建造|道具類','a tool|a device|an object|a container|a building|a piece of|an instrument|a structure|a material object|a small object|a part of a machine|an item|an article of|a cover|an opening|a hole|a surface|a layer|a physical object'],
+ ['k','概念|考え方|見解|観点|視点|認識|判断|意識|意図|推測|予測|妥協|関係|関連|理由|原因|結果|根拠|原理|本質|観念|意味|定義|目的|手段|動機|可能性|能力|機会|起源|由来|差異|違い|支障|問題|難点|負担|集中力|結論|確信|信念|疑念|疑い|推理|想像|空想|記憶|理解|把握|評価|知覚|意識|着想|思想|思考|理論|法則|原則|基準|指針|条件|前提|仮定|観察|洞察|知見|判断力|選択肢|選択|解釈|優先|事実|情報|構想|計画|見通し|予想|知恵|知性|精神|理性|論理|理念|価値観|認知|心理|意識的|直感|抽象|具体|形而上|論点|矛盾|対立|共通点|一致|相違|区別|分類|順位|性格|特色|背景|要因|影響|効果|成り立ち|結びつき|相互|相関|関連性|因果|関係性|依存|傾向|兆候|象徴|比喩|類似性|対照|全体像|側面|要素|特徴|種類|形式|形態|様式|構成|定義上|理論的','an idea|a concept|a belief|an opinion|a thought|a reason|a purpose|a principle|a relationship|a connection|an explanation|a possibility|a conclusion|a way of thinking|an ability|a difference|a similarity|a result|a cause|a fact|an aspect|a method|a problem|a solution|a chance|an opportunity|a point of view|an understanding|a judgment|a judgement|a decision|an abstract|a type of|knowledge or understanding'],
+ ['n','日間|年間|年齢|一晩|回数|倍|数量|目盛り|単位|大部分|一部|ゼロ|世代|年老|高齢|中世|当初|夜明け|夕暮れ|早朝|瞬時|即座|一瞬|はかない|長期|短期|将来|未来|過去|当時|今後|以前|以後|期間|期限|時期|時代|反復|周期|順番|順序|割合|分量|総量|密度|長さ|重さ|幅|高さ|深さ|直径|半径|容量|距離|速度|尺度|測定値|程度の量|キロ|グラム|リットル|マイル|インチ|メートル','a period|a time|a quantity|an amount|a measure|a number|a unit|a fraction|a portion|a length|a distance|a degree|a percentage|a part of a whole|a sequence|a point in time|happening at|occurring at'],
+ ['q','状態|性質|外観|見た目|堅固|強度|大きさ|形状|深刻|真剣|壮大|豪華|装飾|華美|耳障り|不調和|衝撃的|能力がある|面倒くさ|高齢|若々し|居心地|心地よ|感じのよ|高度|上級|補助的|主要|全体の|丸ごと|ふさわし|ふさわしく|価値が|資格が|有資格|ぎっしり|空いている|穏やか|荒れた|ほこりっぽい|予測できない|揺るぎない|紛れもない|通さない|実証された|隠遁|閉鎖的|自由な|敏感|鈍感|手軽|物静か|柔和|荒々し|しつこ|頑丈|不満足|不備|不十分|過剰|余分|冗長|変わりやす|風変わり|優雅|美的|無力|強力|厄介|好まし|望まし|豊か|貧しい|豊富|乏し|精巧|粗雑|著しい|顕著|明瞭|鮮明|淡い|微細|細か|目立つ|平凡|平穏|快適|不快|公平|不公平|無関心|無気力|多様|単一|相対的|絶対的','a state|a condition|a quality|a property|a characteristic|the quality of|the state of|being able|having the ability|lack of|without any|having no|not having|having a|feeling or being'],
+ ['x','活動|動作|行為|出来事|過程|手順|工程|変動|作用|働き|進行|発生|変化|救助|複製|重複|崩れる|倒壊|曲がる|湾曲|引きず|点滅|吸い込|和らげ|休む|台無し|経験する|飾る|まとめる|編集する|取り壊|占める|秀でる|ひざまず|おろそか|入り込|貫通|行き渡|抑え込|飛ばす|跳ねる|吹きかけ|改良|構成する|含む|救い出|回収|包囲|世話|育て|見守|操る|経験|関与|従事|処理|加工|建てる|造る|作成|設置|配置|取り付け|取り外|解体|壊す|破壊|散らか|移す|運ぶ|拡散|収束|接触|運動|操作|連動|作用|反応|応用|統合|導入|廃止|中止|開始|終了|削除|促進|推進|抑制|緩和|強化|弱体|妨害|制約|制止|妨げ|阻止|禁止|遂行|実施|実行|処置|対応|取り組|立ち向か|対処|回避|防御|攻撃|反撃|抵抗|逃走|追求|捜索|検査|調査|発掘|掘る|埋める|掘り起こ|差し出|挿入|抜く|外す|つなぐ|離す|放す|戻す|折り曲げ|破る|割る|砕く|絞る|圧縮|伸縮|拡張|収縮|捻る|ねじる|振動|揺れ|滑走|転倒|転がる|転がす|倒す|落ちる|落とす|拾う|投げる|打つ|たたく|叩く|ぶつか|押し|引っ張|踏む|蹴る|歩み|走り|踊る|跳ぶ|飛ぶ|浮く|沈む|登る|下る|跳ねる|近づ|遠ざ|集ま|散る|散ら|流出|流入|湧く|涌く|にじむ|染みる|漏れる|漏らす|蒸発|凝固|融解|燃焼|爆発|崩壊|消滅|出現|再生|再現|増殖|生産|創出|誕生|生存|存続|中断|再開|継続|反復|反転|逆転|交替|交代|交換|撤回|撤退|撤去|離脱|進出|進展|展開|発展|成長|成熟|退化|変質|変形|変動','the act of|the action of|the process of|an activity|an event|an occurrence|a movement|a change|a method of doing|to put|to move|to take|to give|to make|to become|to cause|to get|to bring|to keep|to hold|to use|to do|to remove|to stop|to start'],
+ ['d','お辞儀|目を覚ま|起こす|生活用品|日常生活|室内|暮らし|家事|衣服|服飾|化粧|洗面|衣装|衣類|身支度|身なり|寝具|住まい|家屋|住人|家族の|靴の|衣服の|身につけ|洗濯|清掃|着替|眠り|就寝|起床|列に並|休憩|休息','daily life|a household|a home|clothes|clothing|a garment|a piece of clothing|an item of clothing|a person lives|a domestic|a habit'],
+ ['l','文献|学力|学習者|学業|熟練|学者|学術的|学問的|熟達|修得|習得|教育的|教養|知識|学ぶ|教える|修行|訓練|実習|試験|資格試験|入学|成績|生徒|教材|辞書|用例','a student|a school|learning|teaching|study of|an examination|a lesson|a book|a method of learning|an academic']
+].map(([id,ja,en])=>({id,ja:new RegExp(ja,'u'),en:new RegExp('\\b(?:'+en.split('|').map(escapeRe).join('|')+')(?:s|es)?\\b','i')}));
+const exactSecondary=Object.fromEntries(Object.entries({
+ x:'activity add bury disturb hit assign collapse curve drag flash inhale lessen rest spoil undergo adorn compile demolish excel kneel neglect penetrate prevail repress skip spray upgrade comprise neutralize neutralise salvage cosset',
+ k:'concept conception concentration conclude predict prediction viewpoint resolve discipline misconception conviction psyche motive origin abstraction redundancy encumbrance chance incident experience',
+ z:'front back rear side edge corner bottom top inside outside indoors outdoors apart downward downwards upward upwards backward backwards slope ridge oceania',
+ m:'net layer knot chip glue hut jewelry jewellery earring equipment artifact artefact accessory bracket component fragment object piece instrument article structure',
+ a:'amusement park hide-and-seek jump rope martial art runner superstar tale ad lib',
+ e:'organism ape crocodile hunting cascade calamity',
+ n:'again age childhood dawn nought February March April May June July August September October November December January',
+ h:'perspiration laryngitis newborn',
+ s:'spy rally parade witness fame repute compromise illegal innocent colonial aboriginal ethical imprison surrender fire fighter',
+ t:'genome gene transmission magnetic acidic',
+ b:'overdraft',
+ p:'anguish torment suffering ancestor aunt uncle granny grandfather grandmother',
+ c:'compliment gossip bio swear newscaster',
+ f:'cream puff eggplant green pepper'
+}).flatMap(([id,words])=>words.split(' ').filter(w=>!['park','rope','martial','art','ad','lib','fire','fighter','cream','puff','green','pepper'].includes(w)).map(w=>[w.toLowerCase(),id])));
+// Explicit multiword exceptions are kept separate from whitespace-delimited headwords.
+const phraseSecondary={'amusement park':'a','jump rope':'a','martial art':'a','ad lib':'a','fire fighter':'s','cream puff':'f','green pepper':'f','point of view':'k','ID card':'s'};
+const connective=/^(?:therefore|consequently|hence|nevertheless|nonetheless|however|thus|whereas|although|moreover|furthermore|otherwise|instead|rather|accordingly|regardless|albeit|lest|notwithstanding)$/i;
+function secondaryTopic(s,head,meaning,def){
+ const pos=String(s.partOfSpeech||'').toLowerCase().trim().replace(/\.$/,'');
+ if(connective.test(head))return 'g';
+ if(head==='add'&&meaning.includes('足し算'))return 'n';
+ let highest=0,best='g';
+ for(const r of secondary){
+  let score=(r.ja.test(meaning)?12:0)+(r.en.test(def)?7:0);
+  if(score>highest){highest=score;best=r.id;}
+ }
+ if(highest>=7)return best;
+ const exact=phraseSecondary[head]||exactSecondary[head];
+ if(exact)return exact;
+ // Broad semantic learning themes, not fabricated subject-specific labels.
+ if(['verb','v','phrasal verb'].includes(pos))return 'x';
+ if(['adjective','adj','a'].includes(pos))return 'q';
+ if(['adverb','adv','r'].includes(pos))return 'y';
+ return 'g';
+}
+
 const cache=new WeakMap();
 export function inferredTopic(s){
  if(!s||typeof s!=='object')return 'g';
@@ -97,5 +158,6 @@ export function inferredTopic(s){
    if(score>=6&&score>max){max=score;best=r.id;}
   }
  }
+ if(best==='g'&&!grammar.test(String(s.partOfSpeech||'').trim()))best=secondaryTopic(s,head,meaning,def);
  cache.set(s,best);return best;
 }
