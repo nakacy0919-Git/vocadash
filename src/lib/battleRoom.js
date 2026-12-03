@@ -34,5 +34,6 @@ export function reveal(room){if(room.phase!=='question')return false;room.phase=
 export function rankedPlayers(players){return [...players].sort((a,b)=>b.score-a.score||b.correct-a.correct||a.ms-b.ms||a.name.localeCompare(b.name));}
 export function publicRoom(room,recipient,now=Date.now()){
  const q=room.questions[room.round],revealed=room.phase==='reveal'||room.phase==='finished';
- return {code:room.code,phase:room.phase,round:room.round,total:room.questions.length,remainingMs:Math.max(0,room.deadline-now),settings:room.settings||{},players:rankedPlayers(room.players).map(p=>({...p,answered:Object.hasOwn(room.answers,p.id)})),selfId:recipient,ownAnswer:revealed?room.answers[recipient]||null:null,question:q?{prompt:q.prompt,options:q.options,format:q.format,...(revealed?{correct:q.correct,meaning:q.meaning,word:q.word}: {})}:null};
+ const visiblePlayers=room.players.map(p=>{const a=room.answers[p.id];return {...p,score:p.score-(room.phase==='question'?(a?.points||0):0),correct:p.correct-(room.phase==='question'?Number(!!a?.correct):0),ms:p.ms-(room.phase==='question'&&a?.correct?a.ms:0),answered:!!a};});
+ return {code:room.code,phase:room.phase,round:room.round,total:room.questions.length,remainingMs:Math.max(0,room.deadline-now),settings:room.settings||{},players:rankedPlayers(visiblePlayers),selfId:recipient,ownAnswer:revealed?room.answers[recipient]||null:null,question:q?{prompt:q.prompt,options:q.options,format:q.format,...(revealed?{correct:q.correct,meaning:q.meaning,word:q.word}: {})}:null};
 }

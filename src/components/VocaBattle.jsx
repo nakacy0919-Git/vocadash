@@ -4,18 +4,19 @@ import {bookTopicMatches,bookPos,BOOK_TOPICS} from '../lib/vocaSheet.js';
 import {createRoom,joinRoom,leaveRoom,startRound,submitRound,shouldReveal,reveal,publicRoom,MAX_PLAYERS,ROUND_MS} from '../lib/battleRoom.js';
 import {loadPeer,roomCode,peerRoomId} from '../lib/battlePeer.js';
 import './VocaBattle.css';
+import {meaningQuestions} from '../lib/meaningQuestions.js';
 const levels=['all','A1','A2','B1','B2','C1','C2'];
 const posList=[['all','全品詞'],['noun','名詞'],['verb','動詞'],['adjective','形容詞'],['adverb','副詞'],['phrase','熟語・句'],['other','その他']];
-const fmt={spelling:'スペリング',definition:'英英定義',cloze:'例文穴埋め'};
+const fmt={'ja-en':'日本語 → 英語','en-ja':'英語 → 日本語',spelling:'スペリング',definition:'英英定義',cloze:'例文穴埋め'};
 const errText=e=>e?.type==='peer-unavailable'?'ルームが見つかりません。コードとホストの接続を確認してください。':e?.type==='unavailable-id'?'コードが重複しました。もう一度作成してください。':'通信に失敗しました。ネットワークを確認して再試行してください。';
 export default function VocaBattle({records,onClose,onFeedback}){
  const [name,setName]=useState(''),[code,setCode]=useState(''),[level,setLevel]=useState('B1'),[topic,setTopic]=useState('all'),[pos,setPos]=useState('all'),[count,setCount]=useState(10),[kind,setKind]=useState('mixed'),[view,setView]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[host,setHost]=useState(false),[pending,setPending]=useState(null),[remaining,setRemaining]=useState(0),[copied,setCopied]=useState(false);
- const peer=useRef(null),connection=useRef(null),peers=useRef(new Map()),room=useRef(null),deadline=useRef(0),active=useRef(true),generation=useRef(0),feedbackRound=useRef(-1),timer=useRef(null),hostRef=useRef(false);
+ const peer=useRef(null),connection=useRef(null),peers=useRef(new Map()),room=useRef(null),deadline=useRef(0),active=useRef(true),generation=useRef(0),feedbackRound=useRef(-1),lastRound=useRef(-2),timer=useRef(null),hostRef=useRef(false);
  const pool=useMemo(()=>records.filter(s=>(level==='all'||s.cefrHeadword===level)&&(topic==='all'||bookTopicMatches(s,topic))&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)),[records,level,topic,pos]);
  function receive(state){
   if(!state||!['lobby','question','reveal','finished'].includes(state.phase))return;
   deadline.current=performance.now()+Math.max(0,Number(state.remainingMs)||0);setRemaining(Math.max(0,Number(state.remainingMs)||0));
-  setView(old=>{if(!old||old.round!==state.round)setPending(null);return state;});setBusy(false);
+  if(lastRound.current!==state.round){lastRound.current=state.round;setPending(null);}setView(state);setBusy(false);
   if(state.phase==='reveal'&&feedbackRound.current!==state.round){feedbackRound.current=state.round;onFeedback?.(!!state.ownAnswer?.correct);}
  }
  function broadcast(){
@@ -31,7 +32,7 @@ export default function VocaBattle({records,onClose,onFeedback}){
   connection.current=null;peer.current=null;room.current=null;hostRef.current=false;
  }
  useEffect(()=>{active.current=true;const id=setInterval(()=>{if(hostRef.current)check();setRemaining(Math.max(0,deadline.current-performance.now()));},160);return()=>{active.current=false;clearInterval(id);clean();};},[]);
- function reset(){clean();setView(null);setHost(false);setBusy(false);setPending(null);setError('');feedbackRound.current=-1;}
+ function reset(){clean();setView(null);setHost(false);setBusy(false);setPending(null);setError('');feedbackRound.current=-1;lastRound.current=-2;}
  function fail(message){clean();setBusy(false);setError(message);setHost(false);setView(null);}
  async function open(asHost){
   if(busy)return;const playerName=name.trim().slice(0,20),joinCode=code.toUpperCase().replace(/[^A-Z2-9]/g,'');
@@ -77,10 +78,10 @@ export default function VocaBattle({records,onClose,onFeedback}){
   const r=room.current;if(!r||r.phase!=='lobby'||busy)return;
   setError('');
   const sample=shuffle(pool).slice(0,Math.min(pool.length,Math.max(100,count*8)));
-  const bank=buildQuestions(sample,[],{audioAvailable:false,choiceRecords:records}).questions.filter(q=>q.options?.length===4&&Object.hasOwn(fmt,q.format)&&(kind==='mixed'||q.format===kind));
+  const bank=[...meaningQuestions(sample,records),...buildQuestions(sample,[],{audioAvailable:false,choiceRecords:records}).questions].filter(q=>q.options?.length===4&&Object.hasOwn(fmt,q.format)&&(kind==='mixed'||q.format===kind));
   const used=new Set();const chosen=[];
   for(const q of shuffle(bank)){if(used.has(q.wordId))continue;const correct=q.options.findIndex(o=>q.answers.some(a=>normalize(o)===normalize(a)));if(correct<0)continue;used.add(q.wordId);chosen.push({prompt:q.prompt,options:q.options,correct,format:q.format,word:q.answers[0],meaning:q.translation||''});if(chosen.length>=count)break;}
-  if(chosen.length<4){setError('4択問題が十分ありません。学習範囲や形式を変更してください。');return;}
+  if(chosen.length<count){setError('指定した問題数に足りません（'+chosen.length+'問）。範囲を広げるか、問題数を減らしてください。');return;}
   r.questions=chosen;if(startRound(r))broadcast();
  }
  function answer(choice){
