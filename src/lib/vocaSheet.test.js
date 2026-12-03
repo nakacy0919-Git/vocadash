@@ -32,7 +32,8 @@ test('pocket pagination preserves all words and restores the same reading positi
 test('registered themes combine with CEFR and POS without renumbering or inventing matches',()=>{
  const words=bookWords([{wordId:'1',senseId:'a',headword:'forest',meaningJa:'森林',partOfSpeech:'noun',cefrHeadword:'A1'},{wordId:'1',senseId:'b',headword:'forest',meaningJa:'植林する',partOfSpeech:'verb',cefrHeadword:'B2'},{wordId:'2',senseId:'c',headword:'algorithm',meaningJa:'アルゴリズム',partOfSpeech:'noun',cefrHeadword:'B2'},{wordId:'3',senseId:'d',headword:'xyz',meaningJa:'未分類',partOfSpeech:'noun',cefrHeadword:'A1'}]);
  assert.deepEqual(bookFilter(words,'A1','','noun','number','e').map(w=>w.number),[1]);
- assert.equal(bookFilter(words,'B2','','verb','number','e').length,0);
+ assert.deepEqual(bookFilter(words,'B2','','verb','number','e').map(w=>w.number),[1]);
+ assert.deepEqual(bookFilter(words,'A1','','noun','number','g').map(w=>w.number),[3]);
  assert.deepEqual(bookFilter(words,'B2','','all','number','t').map(w=>w.number),[2]);
  assert.equal(bookFilter(words).length,3);
 });
@@ -155,4 +156,37 @@ test('compact preview keeps two POS rows and allows switching even after filteri
  const idx=a.extra.find(g=>g.posKind==='adjective').indices[0];const chosen=bookEntry(filtered,idx);
  assert.equal(chosen.partOfSpeech,'adjective');assert.equal(chosen.english,'Example 2');assert.equal(chosen.bookNumber,first.bookNumber);
  assert.equal(compactBookGroups(chosen.meaningGroups,idx).primary[0].posKind,'adjective');
+});
+
+import {BOOK_TOPICS,bookTopicMatches} from './vocaSheet.js';
+test('full thematic index covers every active sense and headword, including elementary additions',()=>{
+ const root=new URL('../../data/vocabulary-drafts/',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
+ const records=m.batchFiles.flatMap(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')).records);
+ const all=bookWithSupplementalSenses(bookWithElementary(records));
+ const ids=BOOK_TOPICS.filter(([id])=>id!=='all').map(([id])=>id);
+ const counts=bookScopeCounts(all,'topic',ids),covered=new Set();
+ for(const id of ids){
+  const scoped=bookFilter(all,'all','','all','number',id);
+  assert.equal(scoped.length,counts[id]);assert.equal(new Set(scoped.map(w=>w.id)).size,scoped.length);
+  for(const w of scoped)covered.add(w.id);
+  assert.ok(scoped.length>20,id+' should cover more than starter vocabulary');
+ }
+ assert.equal(all.filter(w=>!covered.has(w.id)).length,0);
+ const senses=all.flatMap(w=>w.senses);assert.ok(senses.every(s=>ids.some(id=>bookTopicMatches(s,id))));
+ const check=(headword,meaningJa,definitionEn,topic,partOfSpeech='noun')=>{
+  const s={headword,meaningJa,definitionEn,partOfSpeech};assert.equal(bookTopicMatches(s,topic),true,headword+' '+meaningJa);
+ };
+ check('book','本','a set of pages bound together for reading','l');
+ check('book','予約する','to arrange in advance to have a place or service','r','verb');
+ check('run','経営する','to manage and control a business','b','verb');
+ check('asthma','喘息','a disease affecting breathing','h');
+ check('volcano','火山','a mountain with an opening in the earth','e');
+ check('algorithm','アルゴリズム','a sequence of instructions','t');
+ check('democracy','民主主義','a political system','s');
+ check('soup','スープ','a liquid food','f');
+ check('jealous','嫉妬した','feeling envy','p','adjective');
+ check('violin','バイオリン','a musical instrument','a');
+ check('umbrella','傘','an object used for protection from rain','d');
+ check('although','〜だけれども','introduces a contrasting clause','g','conjunction');
+ console.log('VocaSheet theme audit: '+JSON.stringify({canonical:m.totals.distinctHeadwords,all:all.length,senses:senses.length,covered:covered.size,counts,overlap:Object.values(counts).reduce((n,c)=>n+c,0)-covered.size}));
 });

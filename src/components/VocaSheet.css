@@ -332,3 +332,6 @@
 .vs-embedded-fit .vs-reading-progress small{display:none}
 .vs-embedded-fit .vs-editorial{font-size:9px;line-height:1.2}
 @media(max-width:700px){.vs-root.vs-embedded-fit .vs-reader-actions{flex:1 1 auto}.vs-embedded-fit .rs-book-right{padding:6px 8px}.vs-embedded-fit .rs-book-workspace .rs-book-concept{max-height:76px}.vs-embedded-fit .vs-pager form input{width:42px}}
+
+/* The complete thematic library uses compact, responsive cards. */
+.vs-smart-topic{grid-template-columns:repeat(4,minmax(0,1fr))}.vs-smart-topic button{min-height:88px;padding:9px 6px;gap:4px}.vs-smart-topic button i{font-size:29px;line-height:1.15}.vs-smart-topic button strong{font-size:clamp(12px,1.55vw,18px)}.vs-smart-topic button em{font-size:13px}@media(max-width:700px){.vs-smart-topic{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-smart-topic button{min-height:82px}.vs-smart-topic button strong{font-size:15px}}

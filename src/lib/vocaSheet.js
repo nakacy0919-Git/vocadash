@@ -1,4 +1,5 @@
 import {CATEGORY_WORDS} from './category.js';
+import {TOPIC_DEFINITIONS,inferredTopic} from './bookTopics.js';
 import {ELEMENTARY_WORDS} from '../data/vocasheet-elementary.js';
 import {ADDITIONAL_BOOK_SENSES} from '../data/vocasheet-extra-senses.js';
 
@@ -23,12 +24,16 @@ export function bookWords(records=[]){
   id,number:index+1,headword:senses[0].headword,level:senses[0].cefrHeadword||'',senses:[...senses].sort((a,b)=>sortId(a.senseId,b.senseId))
  }));
 }
-export const BOOK_TOPICS=[['all','すべてのテーマ'],['d','生活・日常'],['e','環境・自然'],['h','健康・医療'],['l','教育・学習'],['s','社会・文化'],['t','科学・技術']];
+export const BOOK_TOPICS=[['all','すべてのテーマ'],...TOPIC_DEFINITIONS.map(([id,label])=>[id,label])];
 export const BOOK_POS_OPTIONS=[['all','すべての品詞'],['verb','動詞'],['noun','名詞'],['adjective','形容詞'],['adverb','副詞'],['phrase','熟語・句'],['other','その他']];
 const topicKey=(word,pos)=>String(word||'').normalize('NFKC').trim().toLowerCase()+'|'+bookPos(pos).kind;
 const topicIndex=new Map();
 for(const row of CATEGORY_WORDS){const key=topicKey(row.word,row.pos);if(!topicIndex.has(key))topicIndex.set(key,new Set());topicIndex.get(key).add(row.topic);}
-export function bookTopicMatches(s,topic='all'){return topic==='all'||!!topicIndex.get(topicKey(s.headword,s.partOfSpeech))?.has(topic);}
+export function bookTopicMatches(s,topic='all'){
+ if(topic==='all')return true;
+ const authored=topicIndex.get(topicKey(s.headword,s.partOfSpeech));
+ return authored?.size?authored.has(topic):inferredTopic(s)===topic;
+}
 // Append source-backed elementary entries without renumbering any existing book entry.
 export function bookWithElementary(records=[]){
  const words=bookWords(records),existing=new Set(words.map(w=>schoolKey(w.headword)));
