@@ -121,6 +121,7 @@ const exactSecondary=Object.fromEntries(Object.entries({
 const phraseSecondary={'amusement park':'a','jump rope':'a','martial art':'a','ad lib':'a','fire fighter':'s','cream puff':'f','green pepper':'f','point of view':'k','ID card':'s'};
 const connective=/^(?:therefore|consequently|hence|nevertheless|nonetheless|however|thus|whereas|although|moreover|furthermore|otherwise|instead|rather|accordingly|regardless|albeit|lest|notwithstanding)$/i;
 function secondaryTopic(s,head,meaning,def){
+ if(/^(?:未分類|不明|意味不明|未登録)$/.test(meaning.trim()))return 'g';
  const pos=String(s.partOfSpeech||'').toLowerCase().trim().replace(/\.$/,'');
  if(connective.test(head))return 'g';
  if(head==='add'&&meaning.includes('足し算'))return 'n';
