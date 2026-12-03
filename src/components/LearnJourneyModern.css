@@ -1,0 +1,52 @@
+/* A bright contemporary learning menu, scoped to the Learn Words dialog. */
+.ls-library-home .lh-modern-journey{width:min(1240px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:clamp(12px,2dvh,24px);background:linear-gradient(155deg,#fff 0%,#fbfaf5 100%);border:1px solid #fff;box-shadow:0 22px 75px #1f352755,0 1px 2px #ffffffc0 inset;border-radius:24px;color:#1c3023}
+.ls-library-home .lh-modern-journey::backdrop{background:#263b2b55;backdrop-filter:blur(3px)}
+.lh-modern-journey .lh-journey-header{margin-bottom:clamp(8px,1.4dvh,14px);align-items:center}
+.ls-library-home .lh-modern-journey .lh-journey-header h2{font-family:system-ui,"Noto Sans JP","Yu Gothic",sans-serif;font-size:clamp(25px,4.3dvh,43px);font-weight:850;letter-spacing:.025em;color:#20462b}
+.lh-modern-journey .lh-journey-header p{color:#5b6a5e;font-weight:550}
+.lh-modern-journey .lh-mini-brand{color:#315b38;font-family:system-ui,sans-serif}
+.lh-modern-journey .lh-heading-row{gap:12px}
+.lh-journey-mascot{display:block;aspect-ratio:9/7;flex:none;background-image:url('/images/battle/avatars.webp');background-repeat:no-repeat;background-size:700% 400%}
+.lh-modern-journey .lh-title-mascot{width:clamp(53px,9dvh,88px);border-radius:14px;box-shadow:0 2px 8px #203d2520}
+.ls-library-home .lh-modern-journey .lh-friends-banner{background:linear-gradient(110deg,#2866d5,#5b44ce 60%,#854bd4);border:1px solid #a3a5f5;border-radius:15px;box-shadow:0 5px 13px #4d48a33b,inset 0 1px 0 #ffffff50}
+.lh-modern-journey .lh-friends-banner .lh-friends-icon{background:#ffffff24}
+.lh-modern-journey .lh-learn-body{grid-template-rows:auto auto auto auto;gap:clamp(7px,1.05dvh,12px)}
+.lh-modern-journey .lh-resume-banner{background:linear-gradient(112deg,#57913c,#377b42 57%,#286442);border:1px solid #79a76c;box-shadow:0 3px 10px #326f3a30,inset 0 1px 0 #ffffff30;min-height:clamp(64px,10dvh,94px);border-radius:16px}
+.lh-modern-journey .lh-resume-progress progress{accent-color:#caecae}
+.lh-modern-journey .lh-recommended{background:linear-gradient(110deg,#fff9e9,#fffefb);border-color:#e9dfc6;box-shadow:0 2px 6px #5263480b}
+.lh-modern-journey .lh-recommended b,.lh-modern-journey .lh-recommended strong{color:#354b31}
+.lh-modern-journey .lh-recommended>div{border-color:#e4e6d9}
+.lh-modern-journey .lh-recommended button{background:linear-gradient(110deg,#70b83c,#40882c);border-color:#70a94c}
+.lh-modern-journey .lh-route-tools nav{background:#f1f3ee;border-color:#e4e8df}
+.lh-modern-journey .lh-route-tools nav button{color:#526253}
+.lh-modern-journey .lh-route-tools nav button[aria-pressed=true]{background:#3c773f;color:#fff}
+.lh-modern-journey .lh-route-search{background:white;border-color:#dbe4d8}
+.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(112px,33%) minmax(0,1fr) 16px;min-height:clamp(82px,12dvh,116px);height:100%;align-items:center;gap:clamp(8px,1.2vw,16px);padding:0 12px 0 0;border:1px solid #dbe5d9;background:linear-gradient(130deg,#fff,#fcfdfa);border-radius:16px;box-shadow:0 2px 7px #334b2912;color:#203227;transition:transform .18s,box-shadow .18s,border-color .18s}
+.ls-library-home .lh-modern-journey .lh-route-card:hover:not(:disabled){transform:translateY(-2px);border-color:#9ebf8d;box-shadow:0 6px 14px #496c3720}
+.lh-modern-journey .lh-route-card:focus-visible{outline:3px solid #6ba84f;outline-offset:2px}
+.lh-modern-journey .lh-route-text{padding:7px 0;gap:4px}
+.lh-modern-journey .lh-route-text strong{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:clamp(15px,2.45dvh,23px);font-weight:800;line-height:1.2;color:#233c2b}
+.lh-modern-journey .lh-route-text small{color:#59675a;font-size:clamp(10px,1.45dvh,13px)}
+.lh-modern-journey .lh-route-tags{max-height:none;gap:3px}
+.lh-modern-journey .lh-route-tags b{background:#e7f3d9;border:0;border-radius:20px;color:#3d6330;padding:3px 7px;font-size:clamp(9px,1.25dvh,11px)}
+.lh-modern-journey .lh-route-card i{color:#708b6a;font-size:24px}
+.lh-journey-scene{position:relative;display:block;align-self:stretch;min-height:100%;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,var(--scene-light),var(--scene-end));color:var(--scene-dark);--scene-light:#e1f4ff;--scene-end:#cbe8ed;--scene-dark:#559b86}
+.lh-scene-1{--scene-light:#fff0ed;--scene-end:#fbdde8;--scene-dark:#c88ca0}
+.lh-scene-2{--scene-light:#fff8d8;--scene-end:#fce8ab;--scene-dark:#c8a04d}
+.lh-scene-3{--scene-light:#e7f9de;--scene-end:#ccefd5;--scene-dark:#70a776}
+.lh-scene-4{--scene-light:#ede9ff;--scene-end:#ddd8fc;--scene-dark:#9682c6}
+.lh-scene-5{--scene-light:#e1f5ff;--scene-end:#d2e8fa;--scene-dark:#6a9bbc}
+.lh-scene-6{--scene-light:#e0f6f4;--scene-end:#d4e6ff;--scene-dark:#5d9ac2}
+.lh-scene-7{--scene-light:#ffedf5;--scene-end:#e6e1ff;--scene-dark:#b291c2}
+.lh-scene-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.lh-journey-scene .lh-journey-mascot{position:absolute;width:clamp(75px,11vw,130px);max-width:69%;left:5%;bottom:3%;border-radius:15px;box-shadow:0 3px 9px #334b2920}
+.lh-scene-prop{position:absolute;right:3%;top:15%;width:42%;max-width:80px;transform:rotate(7deg);filter:drop-shadow(0 3px 4px #3e573020)}
+.lh-scene-prop .lh-route-art{width:100%;height:auto;max-height:66px}
+.lh-scene-caption{position:absolute;right:4%;bottom:5%;padding:2px 5px;border-radius:9px;background:#ffffffd9;color:#356c50;font-size:10px;font-weight:800}
+.lh-scene-motion{position:absolute;right:5%;bottom:13%;display:grid;gap:4px;transform:rotate(-20deg)}.lh-scene-motion i{width:23px;height:3px;background:#fff;border-radius:9px}.lh-scene-motion i:nth-child(2){width:32px}.lh-scene-motion i:nth-child(3){width:17px}
+.lh-scene-spell{position:absolute;right:5%;bottom:5%;display:flex;gap:2px}.lh-scene-spell b{background:#fff;border:1px solid #c7b6ec;box-shadow:0 2px 3px #7557a221;color:#6951a0;border-radius:4px;padding:2px 4px;font-size:11px;transform:rotate(-6deg)}.lh-scene-spell b:nth-child(2){transform:rotate(4deg)}
+@media(min-width:651px) and (max-height:780px){.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{min-height:76px}.lh-modern-journey .lh-learn-body{gap:6px}.lh-modern-journey .lh-resume-banner{min-height:60px}.lh-journey-scene .lh-journey-mascot{width:clamp(70px,9vw,100px)}}
+@media(max-width:850px){.lh-modern-journey .lh-route-tags b:nth-child(n+4){display:none}.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{grid-template-columns:minmax(86px,30%) minmax(0,1fr) 12px;gap:8px}.lh-scene-prop{right:0%}}
+@media(max-width:650px){.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-grid{grid-template-columns:1fr}.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{min-height:88px;grid-template-columns:32% minmax(0,1fr) 12px}.lh-journey-scene .lh-journey-mascot{width:92px}.lh-modern-journey .lh-journey-header h2{font-size:27px}.lh-modern-journey .lh-title-mascot{width:48px}.lh-modern-journey .lh-route-tags b:nth-child(n+4){display:inline-block}}
+@media(prefers-reduced-motion:reduce){.lh-modern-journey .lh-route-card{transition:none!important}}
