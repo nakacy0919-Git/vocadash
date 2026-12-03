@@ -496,7 +496,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
     if(kind==='next'||kind==='back'){setAutoplay(false);if(kind==='next'&&current&&feedback===null)next();else if(kind==='back')previous();return;}
     if(['study','sentence','quiz','review'].includes(kind))startMode(kind);
   };
-  if (!dashboardOpen && mode==='vocasheet') return <VocaSheet sound={store.settings.sound} onSound={value=>setSetting('sound',value)} onSpeak={speak} onStopAudio={stopAudio} onClose={()=>{resetCard();setDashboardOpen(true);setMode('study');}}/>;
+  if (!dashboardOpen && mode==='vocasheet') return <VocaSheet records={store.records} sound={store.settings.sound} onSound={value=>setSetting('sound',value)} onSpeak={speak} onStopAudio={stopAudio} onClose={()=>{resetCard();setDashboardOpen(true);setMode('study');}}/>;
   if (!dashboardOpen && ['periodic','fast','fast-resume'].includes(mode)) return <PeriodicPractice
     key={selection.courseId + ':' + selection.unitId}
     words={loadedKey === selection.courseId + ':' + selection.unitId ? words : []}
