@@ -9,8 +9,8 @@ export const GRADE_ROUTES=[
  ['advanced','大学受験・発展',['C1','C2']]
 ];
 const POS_ROUTES=[['v','動詞',['v','verb']],['n','名詞',['n','noun']],['a','形容詞',['a','adj','adjective']],['r','副詞',['r','adv','adverb']],['phrase','熟語・句',['phrase','idiom','phrasal verb']],['other','その他の品詞',[]]];
-const norm=x=>String(x||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\\s+/g,' ');
-const pos=x=>norm(x).replace(/\\.$/,'');
+const norm=x=>String(x||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+const pos=x=>norm(x).replace(/\.$/,'');
 const rank=x=>['A1','A2','B1','B2','C1','C2'].indexOf(x);
 export function buildCategoryPlan(records,legacy=[],holdIds=[]){
  const held=new Set(holdIds),seenIds=new Set();
