@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {removePortraitBackdrop} from './journeyPortrait.js';
+test('portrait removes only edge-connected pale background and keeps enclosed white fur',()=>{const w=5,h=5,d=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=(y*w+x)*4;const c=x===0||y===0||x===4||y===4?[255,248,229,255]:x===2&&y===2?[255,255,255,255]:[70,52,39,255];d.set(c,p)}removePortraitBackdrop(d,w,h);assert.equal(d[3],0);assert.equal(d[(2*w+2)*4+3],255);assert.equal(d[(1*w+1)*4+3],255);});

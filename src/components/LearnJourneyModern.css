@@ -50,3 +50,22 @@
 @media(max-width:850px){.lh-modern-journey .lh-route-tags b:nth-child(n+4){display:none}.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{grid-template-columns:minmax(86px,30%) minmax(0,1fr) 12px;gap:8px}.lh-scene-prop{right:0%}}
 @media(max-width:650px){.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-grid{grid-template-columns:1fr}.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{min-height:88px;grid-template-columns:32% minmax(0,1fr) 12px}.lh-journey-scene .lh-journey-mascot{width:92px}.lh-modern-journey .lh-journey-header h2{font-size:27px}.lh-modern-journey .lh-title-mascot{width:48px}.lh-modern-journey .lh-route-tags b:nth-child(n+4){display:inline-block}}
 @media(prefers-reduced-motion:reduce){.lh-modern-journey .lh-route-card{transition:none!important}}
+
+/* The scene belongs to the card itself, not a second framed thumbnail. */
+.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{grid-template-columns:minmax(122px,36%) minmax(0,1fr) 16px;gap:clamp(4px,.8vw,12px);background:linear-gradient(105deg,var(--card-tint,#edf7f1) 0%,#fff 64%,#fff);border-color:#dce6dd}
+.lh-modern-journey .lh-route-0{--card-tint:#e5f5fa}.lh-modern-journey .lh-route-1{--card-tint:#fff0f2}.lh-modern-journey .lh-route-2{--card-tint:#fff7df}.lh-modern-journey .lh-route-3{--card-tint:#eaf7e7}.lh-modern-journey .lh-route-4{--card-tint:#f0ecfc}.lh-modern-journey .lh-route-5{--card-tint:#eaf5ff}.lh-modern-journey .lh-route-6{--card-tint:#e3f6f5}.lh-modern-journey .lh-route-7{--card-tint:#faedf7}
+.lh-modern-journey .lh-journey-scene{background:transparent;overflow:visible;isolation:isolate}
+.lh-modern-journey .lh-scene-backdrop{z-index:0;mask-image:linear-gradient(to right,#000 0%,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 72%,transparent 100%)}
+.lh-modern-journey .lh-journey-scene .lh-journey-mascot{z-index:1;left:4%;bottom:1%;width:clamp(90px,12vw,152px);max-width:70%;height:92%;aspect-ratio:auto;object-fit:contain;object-position:center bottom;border-radius:0;box-shadow:none;background:none;transform-origin:50% 90%;transition:transform .24s ease}
+.lh-modern-journey .lh-journey-scene .lh-mascot-fallback{height:auto;aspect-ratio:9/7;background-image:url('/images/battle/avatars.webp');background-size:700% 400%;mix-blend-mode:multiply;border-radius:0}
+.lh-modern-journey .lh-title-mascot{background-color:transparent;border-radius:0;box-shadow:none;object-fit:contain}
+.lh-modern-journey .lh-title-mascot.lh-mascot-cutout{background-image:none}
+.lh-modern-journey .lh-title-mascot.lh-mascot-fallback{mix-blend-mode:multiply}
+.lh-modern-journey .lh-route-card:hover:not(:disabled) .lh-journey-mascot{transform:translateY(-3px) rotate(-3deg) scale(1.04)}
+.lh-modern-journey .lh-route-card:active:not(:disabled) .lh-journey-mascot{transform:scale(.97)}
+.lh-modern-journey .lh-scene-6 .lh-journey-mascot{transform:rotate(-7deg);left:9%}
+.lh-modern-journey .lh-route-6:hover .lh-journey-mascot{transform:translate(4px,-3px) rotate(-10deg) scale(1.04)}
+.lh-modern-journey .lh-scene-spell{z-index:2;right:9%;bottom:6%}
+@media(max-width:850px){.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{grid-template-columns:minmax(100px,34%) minmax(0,1fr) 12px}.lh-modern-journey .lh-journey-scene .lh-journey-mascot{max-width:72%;width:120px}}
+@media(max-width:650px){.ls-library-home .lh-modern-journey .lh-learn-body .lh-route-card{grid-template-columns:35% minmax(0,1fr) 12px}}
+@media(prefers-reduced-motion:reduce){.lh-modern-journey .lh-journey-mascot{transition:none!important}.lh-modern-journey .lh-route-card:hover .lh-journey-mascot{transform:none}}

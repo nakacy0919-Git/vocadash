@@ -3,6 +3,7 @@ import './LearningSpace.css';
 import './LibraryHome.css';
 import './LearnJourneyModern.css';
 import {battleCharacter,characterPosition} from '../lib/battleCharacters.js';
+import {removePortraitBackdrop} from '../lib/journeyPortrait.js';
 import SheetIntro,{sheetIntroSeen,markSheetIntro} from './SheetIntro.jsx';
 import {coursesForLearningRoute} from '../lib/learningFlow.js';
 const goals=[
@@ -50,16 +51,39 @@ function RouteArt({kind=0}){
  return <svg className="lh-route-art" aria-hidden="true" viewBox="0 0 100 78" fill="none"><defs><linearGradient id={id+'g'} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b2c78b"/><stop offset="1" stopColor="#42633e"/></linearGradient><linearGradient id={id+'a'} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffe6a0"/><stop offset="1" stopColor="#b77331"/></linearGradient></defs><ellipse cx="50" cy="68" rx="38" ry="5" fill="#785227" opacity=".14"/><circle cx="49" cy="35" r="31" fill="#f4dca4" opacity=".26"/>{kind===0?<><circle cx="29" cy="22" r="9" fill="#f6d17e"/><path d="M8 65 36 24 55 65Z" fill="#a0b680"/><path d="m30 65 31-49 34 49Z" fill={g}/><path d="m48 36 13-20 14 22-13-7-7 7Z" fill="#f7edcf"/><path d="M61 17V5l17 5-17 6" stroke="#9b622e" strokeWidth="2" fill="#c47e37"/></>:kind===1?<><path d="M11 29 50 13 89 29 50 47Z" fill="#425b47" stroke="#314838" strokeWidth="2"/><path d="M28 38v15q22 16 44 0V38L50 47Z" fill={g}/><path d="M87 31v21" stroke="#bd8538" strokeWidth="3"/><circle cx="87" cy="54" r="4" fill={gold}/><rect x="25" y="59" width="47" height="11" rx="5" fill="#f3e1ad" stroke="#a57c48"/><path d="M48 59v11" stroke="#c27142" strokeWidth="5"/></>:kind===2?<><path d="m31 7 15 27H34L20 7Zm38 0L54 34h12L80 7Z" fill="#b86b48"/><circle cx="50" cy="47" r="24" fill={gold} stroke="#a56b32" strokeWidth="2"/><circle cx="50" cy="47" r="18" stroke="#fff0b6" strokeWidth="2"/><path d="m50 32 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#fff2b7"/></>:kind===3?<><rect x="18" y="54" width="64" height="13" rx="3" fill="#9f6547"/><rect x="25" y="43" width="54" height="12" rx="3" fill="#e9cc94"/><rect x="16" y="32" width="63" height="12" rx="3" fill={g}/><path d="M50 33Q49 12 32 9Q31 26 50 33Q56 10 80 8Q77 28 50 33Z" fill={g}/><path d="M50 33 63 16" stroke="#42633e" strokeWidth="2"/></>:kind===4?<><path d="M50 24Q32 13 12 20l5 42q19-7 33 2 14-9 33-2l5-42Q68 13 50 24Z" fill="#fff3d3" stroke="#b58a48" strokeWidth="2"/><path d="M50 24v40" stroke="#bc9a5a"/><text x="21" y="46" fontSize="19" fontFamily="Georgia" fontWeight="700" fill="#506d43">Aa</text><path d="M60 58Q63 29 88 12Q90 39 60 58Z" fill={gold}/><path d="m60 58 20-34" stroke="#9b622e" strokeWidth="2"/></>:kind===5?<><rect x="18" y="39" width="64" height="28" rx="2" fill="#e4c387"/><path d="M13 39 50 13 87 39Z" fill="#b77b46"/><rect x="43" y="42" width="14" height="25" fill="#6b8860"/><circle cx="50" cy="30" r="7" fill="#fff4d5" stroke="#906b3e"/><path d="M50 26v4l3 2" stroke="#906b3e" strokeWidth="1.5"/><path d="M25 47h10v10H25Zm40 0h10v10H65Z" fill="#fdf2ce" stroke="#ad8e62"/><path d="M50 13V4l14 4-14 5" fill="#d39a45"/></>:kind===6?<><rect x="17" y="49" width="15" height="17" rx="2" fill="#a6bb81"/><rect x="41" y="34" width="15" height="32" rx="2" fill="#7e9c60"/><rect x="65" y="20" width="15" height="46" rx="2" fill={g}/><path d="M14 37Q45 35 83 7m-15 2 15-2-3 15" stroke="#bc8035" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></>:kind===7?<><circle cx="50" cy="40" r="26" fill="#e6edd5" stroke="#658455" strokeWidth="2"/><circle cx="50" cy="40" r="17" stroke="#658455" strokeWidth="4"/><circle cx="50" cy="40" r="7" fill="#658455"/><path d="m50 40 26-26m-3 12 3-12-12 3" stroke="#be8b43" strokeWidth="4" strokeLinecap="round"/></>:kind===8?<><path d="M28 31a23 23 0 0 1 41-9l5 8m-11-1 11 1 1-12M72 48a23 23 0 0 1-41 9l-5-8m11 1-11-1-1 12" stroke="#68854f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></>:<><path d="m50 10 31 17v32L50 76 19 59V27Z" fill="#f4e3b8" stroke="#96723e" strokeWidth="2"/><path d="m19 27 31 17 31-17M50 44v32" stroke="#96723e" strokeWidth="2"/>{[[50,26],[32,42],[37,54],[65,44],[69,57]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="#725334"/>)}</>}</svg>;
 }
 
-// Use the actual Voca Battle art, with category-specific illustrated props.
+// Original battle portraits are cut out and placed inside a single illustrated scene.
 const journeyCharacters=['fox','rabbit','owl','bear','cat','penguin','dog','robot'];
-function JourneyMascot({id,className=''}){const c=battleCharacter(id);return c?<span aria-hidden="true" className={'lh-journey-mascot '+className} style={{backgroundPosition:characterPosition(c.index)}}/>:null;}
+let mascotSprites;
+function getMascotSprites(){
+ if(!mascotSprites)mascotSprites=new Promise((resolve,reject)=>{
+  const img=new Image();img.onload=()=>{
+   try{
+    const sprites=[];for(let n=0;n<28;n++){
+     const x=Math.round(n%7*img.naturalWidth/7),y=Math.round(Math.floor(n/7)*img.naturalHeight/4),w=Math.round((n%7+1)*img.naturalWidth/7)-x,h=Math.round((Math.floor(n/7)+1)*img.naturalHeight/4)-y;
+     const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,x,y,w,h,0,0,w,h);
+     const pixels=ctx.getImageData(0,0,w,h);removePortraitBackdrop(pixels.data,w,h);ctx.putImageData(pixels,0,0);sprites.push(c.toDataURL('image/png'));
+    }resolve(sprites);
+   }catch(e){reject(e);}
+  };img.onerror=reject;img.src='/images/battle/avatars.webp';
+ }).catch(e=>{mascotSprites=null;throw e;});return mascotSprites;
+}
+function JourneyMascot({id,className=''}){const c=battleCharacter(id),[src,setSrc]=useState(null);useEffect(()=>{let active=true;setSrc(null);if(c)getMascotSprites().then(all=>{if(active)setSrc(all[c.index]);}).catch(()=>{});return()=>{active=false;};},[id]);return c?(src?<img alt="" draggable="false" className={'lh-journey-mascot lh-mascot-cutout '+className} src={src}/>:<span aria-hidden="true" className={'lh-journey-mascot lh-mascot-fallback '+className} style={{backgroundPosition:characterPosition(c.index)}}/>):null;}
 function JourneyScene({kind}){
  return <span className={'lh-journey-scene lh-scene-'+kind} aria-hidden="true">
- <svg className="lh-scene-backdrop" viewBox="0 0 220 104" preserveAspectRatio="xMidYMid slice" fill="none"><circle cx="31" cy="24" r="14" fill="#fff" opacity=".65"/><path d="M0 74Q35 41 80 72T160 64T220 68V104H0Z" fill="currentColor" opacity=".13"/><path d="M0 90Q65 65 110 90T220 82V104H0Z" fill="currentColor" opacity=".17"/><path d="M28 43v12m-6-6h12M181 18v14m-7-7h14" stroke="white" strokeWidth="2.5" strokeLinecap="round" opacity=".9"/><circle cx="195" cy="66" r="3" fill="white"/></svg>
- <span className="lh-scene-prop"><RouteArt kind={kind===7?9:kind}/></span>
+ <svg className="lh-scene-backdrop" viewBox="0 0 240 124" preserveAspectRatio="xMidYMid slice" fill="none">
+ <circle cx="40" cy="24" r="17" fill="white" opacity=".6"/>
+ <path d="M0 83Q48 56 97 78T190 68T240 82V124H0Z" fill="currentColor" opacity=".10"/>
+ <path d="M0 101Q47 83 91 100T240 94V124H0Z" fill="currentColor" opacity=".16"/>
+ {kind===0?<><path d="M0 75 46 18 95 75 130 35 178 75" fill="#9bcdbb" opacity=".9"/><path d="m33 34 13-16 17 20-17-6Z" fill="#fff"/><path d="M187 99V13" stroke="#647d64" strokeWidth="4"/>{['A1','B1','C2'].map((s,i)=><g key={s} transform={'translate(155 '+(13+i*23)+')'}><path d="M0 0H46L56 9 46 18H0Z" fill="#fff" stroke="#8eb8a8"/><text x="24" y="12" textAnchor="middle" fill="#416f63" fontSize="10" fontWeight="700">{s}</text></g>)}</>:null}
+ {kind===1?<><path d="M133 47 179 13 225 47Z" fill="#da8e9e"/><rect x="139" y="47" width="80" height="55" rx="4" fill="#fff7e9" stroke="#dba3a8"/><rect x="173" y="70" width="14" height="32" rx="2" fill="#d99ca5"/>{[151,198].map(x=><rect key={x} x={x} y="58" width="12" height="15" rx="2" fill="#a9cce4"/>)}<circle cx="179" cy="38" r="7" fill="#fff"/><path d="M179 34v4l3 2" stroke="#bd8490"/></>:null}
+ {kind===2?<><rect x="153" y="18" width="62" height="77" rx="5" fill="#fffefa" stroke="#cbb46a" strokeWidth="2"/><path d="M164 33h39m-39 8h39m-39 8h28" stroke="#c4b477" strokeWidth="3" strokeLinecap="round"/><path d="m185 70-8 25 10-5 7 6 3-26" fill="#d29b40"/><circle cx="190" cy="67" r="14" fill="#f2c45c" stroke="#d5a13f"/><path d="m190 58 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#fff5b8"/></>:null}
+ {kind===3?<><circle cx="178" cy="47" r="36" fill="#a9ddf6" stroke="#7cbcc8" strokeWidth="2"/><path d="m157 20 15 1 7 12-8 9 4 12-9 16-13-14-7-18Zm40 9 15 10-7 15-9 3-6 19-10-15 4-15Z" fill="#82c595"/><path d="M140 47h76m-38-36c-20 22-20 50 0 72m0-72c20 22 20 50 0 72" stroke="#fff" opacity=".6"/><path d="M201 84q-10 14-23 17m-19 0h38" stroke="#7caa9a" strokeWidth="4" strokeLinecap="round"/></>:null}
+ {kind===4?<>{['noun','verb','adj.','adv.'].map((s,i)=><g key={s} transform={'translate('+(153+(i%2)*4)+' '+(19+i*20)+') rotate('+(-5+i*3)+')'}><rect width="62" height="17" rx="4" fill={['#a9c8ef','#b7dcae','#f0c5d5','#d3c4ed'][i]} stroke="#fff"/><text x="31" y="12" fontSize="11" fontWeight="700" textAnchor="middle" fill="#4e526d">{s}</text></g>)}</>:null}
+ {kind===5?<><rect x="130" y="17" width="100" height="70" rx="5" fill="#4a8a75" stroke="#f6e9c7" strokeWidth="5"/><path d="M143 40h8v8h-8Zm0 17h8v8h-8Z" stroke="#fff" strokeWidth="1.5"/><text x="180" y="31" textAnchor="middle" fontSize="11" fill="white" fontWeight="600">Vocabulary</text><text x="156" y="47" fontSize="11" fill="#fff">Test</text><text x="156" y="64" fontSize="11" fill="#fff">Reading</text><path d="M145 89h70" stroke="#cda87d" strokeWidth="5" strokeLinecap="round"/></>:null}
+ {kind===6?<><path d="M124 112h31V90h24V68h23V46h26V124H124Z" fill="#a1cde2" stroke="#fff" strokeWidth="2"/><path d="M132 72q26-31 78-47m-15-4 16 4-7 13" stroke="#f4a63c" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/><path d="M7 49h28M0 62h25M8 77h16" stroke="#fff" strokeWidth="4" strokeLinecap="round"/></>:null}
+ {kind===7?<><rect x="155" y="13" width="61" height="77" rx="6" fill="#fff" stroke="#cab8e6" strokeWidth="2"/>{[30,48,66].map(y=><g key={y}><path d={'M165 '+y+'l4 4 7-8'} stroke="#64ac7c" strokeWidth="2.5" strokeLinecap="round"/><path d={'M182 '+(y+1)+'h23'} stroke="#c7b9e1" strokeWidth="3" strokeLinecap="round"/></g>)}<rect x="172" y="8" width="26" height="10" rx="4" fill="#ad9cce"/></>:null}
+ </svg>
  <JourneyMascot id={journeyCharacters[kind]}/>
- {kind===0&&<span className="lh-scene-caption">A1 → C2</span>}
- {kind===6&&<span className="lh-scene-motion"><i/><i/><i/></span>}
  {kind===7&&<span className="lh-scene-spell"><b>A</b><b>B</b><b>C</b></span>}
  </span>;
 }
