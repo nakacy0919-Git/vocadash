@@ -1,8 +1,10 @@
 import React,{useEffect,useRef} from 'react';
 import {MAX_PLAYERS,ROUND_MS,resultRows} from '../lib/battleRoom.js';
+import {CharacterPortrait} from './BattleCharacterPicker.jsx';
+import {battleCharacter} from '../lib/battleCharacters.js';
 const colors=['#7ec9a0','#80bce7','#eac079','#ce9fe4','#f0968e','#8ad8d5'];
 const avatars=['✦','❋','◆','●','▲','☀'];
-export function Avatar({p}){return <span className="vb-avatar" style={{'--player':colors[p.seat%6]||colors[0]}} aria-hidden="true">{avatars[p.seat%6]||'✦'}</span>;}
+export function Avatar({p}){if(battleCharacter(p.characterId))return <span className="vb-avatar vb-avatar-character" style={{"--player":colors[p.seat%6]||colors[0]}}><CharacterPortrait id={p.characterId}/></span>;return <span className="vb-avatar" style={{'--player':colors[p.seat%6]||colors[0]}} aria-hidden="true">{avatars[p.seat%6]||'✦'}</span>;}
 const pct=n=>Number(n.toFixed(1)).toLocaleString()+'%';
 export function BattleResults({view,onReset,projected=false}){
  const rows=resultRows(view.players,view.total),points=rows.filter(p=>p.pointRank===1),accuracy=rows.filter(p=>p.accuracyRank===1),me=rows.find(p=>p.id===view.selfId);
@@ -11,8 +13,8 @@ export function BattleResults({view,onReset,projected=false}){
   <div className="vb-confetti" aria-hidden="true">{Array.from({length:30},(_,i)=><i key={i} style={{'--x':(i*37%100)+'%','--delay':(i%8*.13)+'s','--c':colors[i%6],'--rot':(i*79)+'deg'}}/>)}</div>
   <div className="vb-result-head"><span>✦ MATCH COMPLETE ✦</span><h2>RESULTS</h2><p>{view.total}問 · {rows.length}人のチャレンジ</p></div>
   <div className="vb-champions">
-   <article><span>♛ POINTS CHAMPION</span><b>{winnerNames(points)||'—'}</b><strong>{points[0]?.score.toLocaleString()||'0'} <small>pt</small></strong><em>得点1位{points.length>1?'（同率）':''}</em></article>
-   <article><span>◎ ACCURACY CHAMPION</span><b>{winnerNames(accuracy)||'—'}</b><strong>{pct(accuracy[0]?.accuracy||0)}</strong><em>正答率1位{accuracy.length>1?'（同率）':''}</em></article>
+   <article><span>♛ POINTS CHAMPION</span><div className="vb-champion-avatars">{points.map(p=><Avatar key={p.id} p={p}/>)}</div><b>{winnerNames(points)||'—'}</b><strong>{points[0]?.score.toLocaleString()||'0'} <small>pt</small></strong><em>得点1位{points.length>1?'（同率）':''}</em></article>
+   <article><span>◎ ACCURACY CHAMPION</span><div className="vb-champion-avatars">{accuracy.map(p=><Avatar key={p.id} p={p}/>)}</div><b>{winnerNames(accuracy)||'—'}</b><strong>{pct(accuracy[0]?.accuracy||0)}</strong><em>正答率1位{accuracy.length>1?'（同率）':''}</em></article>
   </div>
   {me&&!projected&&<div className="vb-personal"><div><small>YOUR SCORE</small><b>{me.score.toLocaleString()} pt</b><span>{me.pointRank}位</span></div><div><small>ACCURACY</small><b>{pct(me.accuracy)}</b><span>{me.accuracyRank}位</span></div><div><small>正解 / 全問</small><b>{me.correct} / {view.total}</b><span>回答 {me.answeredCount}問</span></div><div><small>BEST COMBO</small><b>{me.bestStreak}</b><span>連続正解</span></div></div>}
   <div className="vb-results-table" role="table" aria-label="対戦結果">

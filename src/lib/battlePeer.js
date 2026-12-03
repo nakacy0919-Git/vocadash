@@ -25,7 +25,7 @@ export function roomCode(random=globalThis.crypto){
 }
 export function peerRoomId(pin){
  if(!validPin(pin))throw new Error('Invalid room PIN');
- return 'vocadash-battle-v2-'+pin;
+ return 'vocadash-battle-v3-'+pin;
 }
 // Preserve the library's default ICE configuration. TURN is optional and must
 // be separately provisioned; no public relay credentials are embedded.
