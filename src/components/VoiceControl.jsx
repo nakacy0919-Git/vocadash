@@ -29,8 +29,9 @@ function draftIndex(){
  return draftIndexPromise;
 }
 export default function VoiceControl({voiceDock,current,words,universeOpen,onOpenUniverse,onAppCommand,loadCourseWords,resolveVocabulary,searchAll,dashboardOpen,suspended=false,warpSound=true}){
- const [open,setOpen]=useState(false),[enabled,setEnabled]=useState(false),[status,setStatus]=useState('中央の光をタップして開始'),[transcript,setTranscript]=useState(''),[typed,setTyped]=useState(''),[entry,setEntry]=useState(null),[showExamples,setShowExamples]=useState(true),[showJa,setShowJa]=useState(true),[showImage,setShowImage]=useState(true),[showEntryInUniverse,setShowEntryInUniverse]=useState(false);
- const [phase,setPhase]=useState('off'),[micState,setMicState]=useState('off'),[interim,setInterim]=useState(''),[busy,setBusy]=useState(false),[resultOpen,setResultOpen]=useState(false),[helpOpen,setHelpOpen]=useState(false),[suggestions,updateSuggestions]=useState([]),[suggestionMode,setSuggestionMode]=useState('next'),[notice,setNotice]=useState('');
+ const [linkedDash]=useState(()=>new URLSearchParams(window.location.search).get('dash')?.trim().slice(0,100)||'');
+ const [open,setOpen]=useState(Boolean(linkedDash)),[enabled,setEnabled]=useState(false),[status,setStatus]=useState('中央の光をタップして開始'),[transcript,setTranscript]=useState(''),[typed,setTyped]=useState(linkedDash?'Show me '+linkedDash:''),[entry,setEntry]=useState(null),[showExamples,setShowExamples]=useState(true),[showJa,setShowJa]=useState(true),[showImage,setShowImage]=useState(true),[showEntryInUniverse,setShowEntryInUniverse]=useState(false);
+ const [phase,setPhase]=useState('off'),[micState,setMicState]=useState('off'),[interim,setInterim]=useState(''),[busy,setBusy]=useState(false),[resultOpen,setResultOpen]=useState(false),[helpOpen,setHelpOpen]=useState(Boolean(linkedDash)),[suggestions,updateSuggestions]=useState([]),[suggestionMode,setSuggestionMode]=useState('next'),[notice,setNotice]=useState('');
  const suggestionsRef=useRef([]);
  const warmedWord=useRef(''),warmTimer=useRef(null),warmRef=useRef(null);
  const localIndex=useMemo(()=>new Map(words.map(w=>[norm(w.word),w])),[words]);

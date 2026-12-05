@@ -485,6 +485,8 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
 
   const voiceCourseSearch=async key=>(await courseIndex()).get(key)||null;
   const resolveVocabulary=raw=>findVocabulary(raw,{words,loadCourseWords:voiceCourseSearch});
+  const [linkedStatus,setLinkedStatus]=useState('');
+  useEffect(()=>{const q=new URLSearchParams(window.location.search).get('universe')?.trim().slice(0,100);if(!q)return;let live=true;setLinkedStatus('「'+q+'」を語彙データから検索中…');findVocabulary(q,{loadCourseWords:voiceCourseSearch}).then(item=>{if(!live)return;if(item){setUniverseInitialFilter('all');setUniverseEntry(item);setLinkedStatus('')}else setLinkedStatus('「'+q+'」は登録語彙から見つかりませんでした。');}).catch(()=>{if(live)setLinkedStatus('語彙の読み込みに失敗しました。再読み込みしてください。')});return()=>{live=false};},[]);
   const exploreFromHome=async raw=>{const item=await resolveVocabulary(raw);if(!item)return false;openUniverse(item);return true;};
   const searchAll=raw=>searchVocabulary(raw,courseIndex);
   const launchDash=()=>window.dispatchEvent(new Event('vd-start-dash'));
@@ -521,7 +523,7 @@ export default function VocaDash({classroomAssignment, classroomUserId} = {}) {
     }}
   />;
   if(!dashboardOpen&&mode==='memory')return <MemoryTrainer focusIds={missionScope} sound={store.settings.sound} onSpeak={speak} onFeedback={correct=>playQuizFeedbackSound(correct,store.settings.sound)} key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} store={store} savedError={savedError} loading={loading||loadedKey!==selection.courseId+':'+selection.unitId} error={error} onRetry={retry} title={course.label+' / '+unit.label} onExit={()=>{resetCard();setDashboardOpen(!returnToLibrary);setMode(returnToLibrary?'library':'study');}} onRecord={(id,grade,kind,at,evidence)=>{const word=words.find(w=>w.id===id);setStore(prev=>applyMemoryAttempt(prev,{id,word:word?.word,meaning:word?.meaning,grade,kind,at,...evidence}));}}/>;
-  return <div className={'vd-app'+(dashboardOpen&&!quizStudioOpen?' vd-library-home':'')+((dashboardOpen||mode==='library')?' ls-dashboard':'')+(!dashboardOpen&&mode!=='library' ? (mode === 'reading' ? ' is-reading-view' : ' is-focus-view') : '')+(!dashboardOpen && ['study','sentence','review'].includes(mode) ? ' is-compact-card' : '')}>
+  return <div className={'vd-app'+(dashboardOpen&&!quizStudioOpen?' vd-library-home':'')+((dashboardOpen||mode==='library')?' ls-dashboard':'')+(!dashboardOpen&&mode!=='library' ? (mode === 'reading' ? ' is-reading-view' : ' is-focus-view') : '')+(!dashboardOpen && ['study','sentence','review'].includes(mode) ? ' is-compact-card' : '')}>{linkedStatus&&<div role="status" style={{position:'fixed',top:12,left:'50%',transform:'translateX(-50%)',zIndex:9999,background:'#fffdf6',border:'1px solid #a6bdae',borderRadius:12,padding:'12px 16px',maxWidth:'90vw',color:'#345d51',boxShadow:'0 4px 18px #284a3422'}}>{linkedStatus} <button type="button" onClick={()=>setLinkedStatus('')}>閉じる</button></div>}
     <aside className="vd-sidebar" hidden={dashboardOpen||mode==='library'}>
       <Brand/>
       <a className="vd-dashboard-nav" href="/?classroom=1">Classroom</a>
