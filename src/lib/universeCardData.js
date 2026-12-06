@@ -1,0 +1,38 @@
+// Compact sense-based vocabulary metadata. Never infer synonymy from a shared spelling.
+export const cardKey=value=>String(value||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+export function createUniverseCardIndex(rows){
+ const byWord=new Map(),inbound=new Map();
+ for(const [head,pos,meaning,raw,collocations] of rows){
+  const keys=[...new Set([head,...head.split('/')].map(cardKey).filter(Boolean))];
+  const terms=[];
+  const synonyms=Array.isArray(raw)?raw:typeof raw==='string'?raw.split(/[;；,、]/):[];
+  for(const token of synonyms){const word=typeof token==='string'?token.replace(/\s*\([^()]*\)\s*$/,'').trim():token?.word;if(word&&word.length<=100&&/[a-z]/i.test(word)&&!keys.includes(cardKey(word)))terms.push({word,type:'related',tier:'related',candidate:true});}
+  for(const [word,ja] of collocations||[]){if(word&&ja&&!keys.includes(cardKey(word)))terms.push({word,meaning:ja,type:'collocation',tier:'related',candidate:true,partOfSpeech:'phrase'});}
+  const sense={head,pos,meaning,terms};
+  for(const key of keys){if(!byWord.has(key))byWord.set(key,[]);byWord.get(key).push(sense);}
+  for(const term of terms){const key=cardKey(term.word);if(!inbound.has(key))inbound.set(key,[]);inbound.get(key).push({term,sense});}
+ }
+ const sensesFor=word=>byWord.get(cardKey(word))||[];
+ function metadata(item,local){
+  const senses=sensesFor(item.word),gloss=item.meaning||local?.meaning||'',matching=senses.filter(s=>s.meaning===gloss);
+  const selected=matching.length?matching:senses;
+  const pos=item.partOfSpeech||item.pos||local?.partOfSpeech||local?.pos;
+  return {meaning:gloss||(selected.length===1?selected[0]?.meaning:'')||'',positions:pos?[pos]:[...new Set(selected.map(s=>s.pos).filter(Boolean))],ambiguous:!pos&&selected.length>1&&!matching.length};
+ }
+ function expand(center,registered){
+  const key=cardKey(center.word),seen=new Set([key,...registered.map(n=>cardKey(n.word))]),result=[...registered];
+  function add(item){const k=cardKey(item.word);if(!k||seen.has(k))return;seen.add(k);const info=metadata(item);result.push({...item,meaning:item.meaning||info.meaning});}
+  for(const sense of sensesFor(center.word))for(const term of sense.terms)add({...term,candidateSense:sense.meaning});
+  for(const {term,sense} of inbound.get(key)||[])add({word:sense.head,meaning:sense.meaning,partOfSpeech:sense.pos,type:'related',tier:'extended',candidate:true,via:term.type==='collocation'?'表現の構成語':'逆引き'});
+  return result;
+ }
+ return {metadata,expand};
+}
+
+// Atlas layout has eight non-overlapping card positions. Rings are decorative;
+// the relation badge and list sections, not physical distance, report the category.
+export function atlasPageCount(links){return Math.max(1,Math.ceil(links.length/8));}
+export function atlasNodes(links,page=0){
+ const slots=[[15,18],[50,18],[85,18],[13,50],[87,50],[15,82],[50,82],[85,82]];
+ return links.slice(page*8,page*8+8).map((item,i)=>({...item,x:slots[i][0],y:slots[i][1]}));
+}
