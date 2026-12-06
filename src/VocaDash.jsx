@@ -487,7 +487,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   const voiceCourseSearch=async key=>(await courseIndex()).get(key)||null;
   const resolveVocabulary=raw=>findVocabulary(raw,{words,loadCourseWords:voiceCourseSearch});
   const [linkedStatus,setLinkedStatus]=useState('');
-  useEffect(()=>{const q=new URLSearchParams(window.location.search).get('universe')?.trim().slice(0,100);if(!q)return;let live=true;setLinkedStatus('「'+q+'」を語彙データから検索中…');findVocabulary(q,{loadCourseWords:voiceCourseSearch}).then(item=>{if(!live)return;if(item){setUniverseInitialFilter('all');setUniverseEntry(item);setLinkedStatus('')}else setLinkedStatus('「'+q+'」は登録語彙から見つかりませんでした。');}).catch(()=>{if(live)setLinkedStatus('語彙の読み込みに失敗しました。再読み込みしてください。')});return()=>{live=false};},[]);
+  useEffect(()=>{const q=new URLSearchParams(window.location.search).get('universe')?.trim().slice(0,100);if(!q)return;let live=true;setLinkedStatus('「'+q+'」を語彙データから検索中…');findVocabulary(q,{loadCourseWords:voiceCourseSearch}).then(item=>{if(!live)return;if(item){const url=new URL(window.location.href);if(url.searchParams.get('universe')?.trim().slice(0,100)===q){url.searchParams.delete('universe');window.history.replaceState(window.history.state,'',url);}setUniverseInitialFilter('all');setUniverseEntry(item);setLinkedStatus('')}else setLinkedStatus('「'+q+'」は登録語彙から見つかりませんでした。');}).catch(()=>{if(live)setLinkedStatus('語彙の読み込みに失敗しました。再読み込みしてください。')});return()=>{live=false};},[]);
   const exploreFromHome=async raw=>{const item=await resolveVocabulary(raw);if(!item)return false;openUniverse(item);return true;};
   const searchAll=raw=>searchVocabulary(raw,courseIndex);
   const voiceReady=useRef(false);

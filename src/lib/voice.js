@@ -144,10 +144,11 @@ export function routeVoice(alternatives,phase,{universeOpen=false,candidates=[]}
   const parsed=parseVoice(t);
   if(parsed.kind==='stop'||(universeOpen&&parsed.kind==='grammar')||(universeOpen&&(['back','dashHome','close','examples','meaning','previous','pageBack','next','read','map','list'].includes(parsed.kind)||opensVoiceUniverse(parsed.kind,parsed.value))))return {kind:'command',command:t};
   if(phase==='active'&&parsed.kind!=='unknown')return {kind:'command',command:t};
-  const choice=voiceCandidateChoice(t,candidates);
+  const explicitChoice=/^(?:choose|select|open|number|option|candidate)\s/i.test(t.trim())||/^(?:番号)?[1-6一二三四五六](?:番|番目)?$/.test(t.trim());
+  const choice=explicitChoice?voiceCandidateChoice(t,candidates):null;
   if(choice)return {kind:'command',command:voiceCandidateCommand(choice)};
  }
- return phase==='active'?{kind:'command',command:texts[0]}:null;
+ return null;
 }
 // Suggestions are derived only from known lexical entries, never generated guesses.
 // Prefer speech alternatives, then semantic links; exclude the current word.

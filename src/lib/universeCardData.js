@@ -37,6 +37,16 @@ export function createUniverseCardIndex(rows){
 export const ATLAS_COMPACT_WIDTH=759;
 export function atlasPageCount(links,compact=false){return Math.max(1,Math.ceil(links.length/(compact?6:8)));}
 export function atlasNodes(links,page=0,compact=false){
- const slots=compact?[[25,14],[75,14],[13,50],[87,50],[25,86],[75,86]]:[[18,14],[82,14],[15,38],[85,38],[15,62],[85,62],[18,86],[82,86]];
- return links.slice(page*slots.length,(page+1)*slots.length).map((item,i)=>({...item,x:slots[i][0],y:slots[i][1],slot:compact&&slots[i][1]===50?"side":"outer"}));
+ const slots=compact?[[25,14],[75,14],[14,50],[86,50],[25,86],[75,86]]:[[18,14],[82,14],[15,38],[85,38],[15,62],[85,62],[18,86],[82,86]];
+ const items=links.slice(page*slots.length,(page+1)*slots.length);
+ // Reserve the narrow side slots for short labels where possible.
+ const assigned=slots.slice(0,items.length);
+ if(compact&&items.length>=4){
+  const side=assigned.map((s,i)=>s[1]===50?i:-1).filter(i=>i>=0);
+  const outer=assigned.map((s,i)=>s[1]!==50?i:-1).filter(i=>i>=0);
+  const longest=item=>Math.max(...item.word.split(/\s+/).map(w=>w.length));
+  const score=item=>item.word.length+longest(item)*2;
+  for(const i of side){const j=outer.reduce((best,k)=>score(items[k])<score(items[best])?k:best,outer[0]);if(score(items[i])>score(items[j])){[assigned[i],assigned[j]]=[assigned[j],assigned[i]];outer.splice(outer.indexOf(j),1,i);}}
+ }
+ return items.map((item,i)=>({...item,x:assigned[i][0],y:assigned[i][1],slot:compact&&assigned[i][1]===50?"side":"outer"}));
 }

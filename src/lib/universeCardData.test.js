@@ -47,10 +47,12 @@ test('phone orbit fits all six cards and the center without overlapping, preserv
  const result=Array.from({length:atlasPageCount(links,true)},(_,i)=>atlasNodes(links,i,true)).flat();
  assert.deepEqual(result.map(x=>x.word),links.map(x=>x.word));
  for(let p=0;p<atlasPageCount(links,true);p++){
-  const boxes=[{x:50,y:50,w:46,h:40},...atlasNodes(links,p,true).map(n=>({...n,w:n.slot==='side'?24:46,h:n.slot==='side'?30:24}))];
+  const boxes=[{x:50,y:50,w:40,h:42},...atlasNodes(links,p,true).map(n=>({...n,w:n.slot==='side'?26:46,h:n.slot==='side'?32:25}))];
   for(const b of boxes){assert.ok(b.x-b.w/2>=0&&b.x+b.w/2<=100&&b.y-b.h/2>=0&&b.y+b.h/2<=100);}
   for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
    const a=boxes[i],b=boxes[j];assert.ok(Math.abs(a.x-b.x)>=(a.w+b.w)/2||Math.abs(a.y-b.y)>=(a.h+b.h)/2);
   }
  }
 });
+
+test('wide labels move out of narrow phone slots',()=>{const words=['short','small','important consideration','important contribution','key','big'];const nodes=atlasNodes(words.map(word=>({word})),0,true);assert.ok(nodes.filter(n=>n.slot==='side').every(n=>n.word.length<10));});
