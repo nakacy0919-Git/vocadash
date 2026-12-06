@@ -37,6 +37,6 @@ export function createUniverseCardIndex(rows){
 export const ATLAS_COMPACT_WIDTH=759;
 export function atlasPageCount(links,compact=false){return Math.max(1,Math.ceil(links.length/(compact?6:8)));}
 export function atlasNodes(links,page=0,compact=false){
- const slots=compact?[[25,16],[75,16],[15,50],[85,50],[25,84],[75,84]]:[[15,18],[50,18],[85,18],[13,50],[87,50],[15,82],[50,82],[85,82]];
+ const slots=compact?[[25,14],[75,14],[13,50],[87,50],[25,86],[75,86]]:[[18,14],[82,14],[15,38],[85,38],[15,62],[85,62],[18,86],[82,86]];
  return links.slice(page*slots.length,(page+1)*slots.length).map((item,i)=>({...item,x:slots[i][0],y:slots[i][1],slot:compact&&slots[i][1]===50?"side":"outer"}));
 }

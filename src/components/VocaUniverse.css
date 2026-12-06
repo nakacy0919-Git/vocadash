@@ -467,3 +467,58 @@
  .vu-library-atlas .vu-dialog .vu-mobile-toolbar button{font-size:10px;padding-inline:4px}
  .vu-library-atlas .vu-dialog .vu-map-footer .vu-practice-short{flex:1 0 auto}
 }
+
+/* Photo-first Library Universe: a full-width constellation with an open-book
+   hero on tablet/desktop and a portrait hero on phones. */
+.vu-library-atlas .vu-atlas-mark{display:inline-flex;vertical-align:middle;color:#8d713a}
+.vu-library-atlas .vu-space{background:linear-gradient(110deg,#fff5dca3,#fff9e8ad 48%,#e9efdfba),url('/images/library-study-hd.avif') center/cover no-repeat}
+.vu-library-atlas .vu-space-nebula{background:radial-gradient(ellipse at 28% 10%,#fff2beaa,transparent 38%),radial-gradient(ellipse at 78% 75%,#c5dbcb99,transparent 45%)}
+.vu-library-atlas .vu-dialog .vu-map{background:radial-gradient(ellipse at center,#ffffee83,transparent 72%)}
+.vu-library-atlas .vu-ring{stroke:#b7a46e;stroke-dasharray:1.4 1.1;opacity:.65}
+.vu-library-atlas .vu-dialog .vu-map .vu-node.vu-lexical-card,.vu-library-atlas .vu-dialog .vu-map .vu-center.vu-lexical-card{border-left-width:2px;border-radius:16px;background:linear-gradient(125deg,#fffdf7 3%,var(--pos-paper));box-shadow:0 7px 22px #64533125,inset 0 1px 0 #fff}
+.vu-library-atlas .vu-dialog .vu-map .vu-center.vu-lexical-card{border:2px solid var(--pos-accent);box-shadow:0 0 0 4px #fff9,0 0 0 6px #d2c49a66,0 12px 32px #64533135}
+.vu-library-atlas .vu-dialog .vu-map .vu-card-word{letter-spacing:-.025em;text-wrap:wrap}
+.vu-library-atlas .vu-dialog .vu-map .vu-card-copy>span:not(.vu-card-badges),.vu-library-atlas .vu-dialog .vu-map .vu-card-ja{color:#35443b}
+.vu-library-atlas .vu-dialog .vu-map .vu-word-thumb{background:var(--pos-paper)}
+.vu-library-atlas .vu-dialog .vu-map .vu-node-memory{opacity:.8}
+.vu-library-atlas .vu-dialog .vu-map .vu-node:focus-visible,.vu-library-atlas .vu-dialog .vu-center-word:focus-visible{outline:3px solid #64824f;outline-offset:2px}
+@media(min-width:760px){
+ .vu-library-atlas .vu-dialog .vu-wide-workspace{flex-direction:column;gap:4px}
+ .vu-library-atlas .vu-dialog .vu-sidebar{width:100%;flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;padding:4px 6px;border:0;background:transparent;box-shadow:none;overflow-x:auto;overflow-y:hidden}
+ .vu-library-atlas .vu-dialog .vu-sidebar .vu-side-caption,.vu-library-atlas .vu-dialog .vu-sidebar .vu-side-separator{display:none}
+ .vu-library-atlas .vu-dialog .vu-sidebar .vu-filters,.vu-library-atlas .vu-dialog .vu-sidebar .vu-view-switch,.vu-library-atlas .vu-dialog .vu-sidebar .vu-side-history{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:5px;flex:none}
+ .vu-library-atlas .vu-dialog .vu-sidebar button{min-height:32px;white-space:nowrap;font-size:11px;padding:5px 8px;border-radius:24px}
+ .vu-library-atlas .vu-dialog .vu-sidebar .vu-image-toggle{white-space:nowrap;flex:none}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage{width:100%}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll{overflow-y:auto}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map{min-height:480px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-node.vu-lexical-card{width:28%;max-width:none;max-height:22%;min-height:12%;padding:8px;gap:6px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-node.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,35%) minmax(0,1fr);height:22%;padding:5px;gap:8px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-center.vu-lexical-card{width:38%;max-width:none;max-height:42%;height:42%;padding:12px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-center.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,52%) minmax(0,1fr);padding:6px;gap:10px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-lexical-card>.vu-word-thumb{grid-column:1;grid-row:1;object-fit:contain;border-radius:11px;min-width:0}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-lexical-card:has(>.vu-word-thumb)>.vu-card-copy{grid-column:2;grid-row:1;padding:5px;justify-content:safe center}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-center .vu-center-word strong{font-size:clamp(18px,3.2cqw,39px)}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map .vu-node .vu-card-copy strong{font-size:clamp(13px,1.8cqw,24px)}
+}
+@media(max-width:759px){
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact{min-height:620px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node.vu-lexical-card{width:46%;max-height:24%;padding:7px;overflow:auto;border-radius:13px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node.vu-lexical-card[data-slot=side]{width:24%;max-height:30%;padding:5px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center.vu-lexical-card{width:46%;height:40%;max-height:40%;padding:6px;border-radius:15px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 58%;padding:5px;gap:3px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,1fr) minmax(0,36%);grid-template-rows:minmax(0,1fr);height:24%;padding:5px;gap:4px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node.vu-lexical-card[data-slot=side]:has(>.vu-word-thumb){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 40%;height:30%;max-height:30%;padding:4px;gap:3px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card>.vu-word-thumb{border-radius:9px;object-fit:contain}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card:has(>.vu-word-thumb)>.vu-card-copy{padding:3px;justify-content:safe center}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center .vu-center-word strong{font-size:clamp(20px,5.2cqw,32px)}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-center .vu-card-copy>small{display:none}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-node .vu-node-memory{display:none}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-node .vu-node-memory:not(:empty){display:block;font-size:8px}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-center .vu-card-copy>button:not(.vu-center-word){min-height:24px}
+}
+@media(prefers-reduced-motion:reduce){.vu-library-atlas .vu-space-stars,.vu-library-atlas .vu-space-nebula{animation:none!important}}
+@media(min-width:760px){
+ .vu-library-atlas .vu-dialog .vu-sidebar .vu-filters,.vu-library-atlas .vu-dialog .vu-sidebar .vu-view-switch,.vu-library-atlas .vu-dialog .vu-sidebar .vu-side-history{width:auto;max-width:none}
+ .vu-library-atlas .vu-dialog .vu-sidebar button{width:auto;flex:none}
+}
