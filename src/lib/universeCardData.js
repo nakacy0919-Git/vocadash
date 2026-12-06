@@ -34,8 +34,9 @@ export function createUniverseCardIndex(rows){
 
 // Atlas layout has eight non-overlapping card positions. Rings are decorative;
 // the relation badge and list sections, not physical distance, report the category.
-export function atlasPageCount(links){return Math.max(1,Math.ceil(links.length/8));}
-export function atlasNodes(links,page=0){
- const slots=[[15,18],[50,18],[85,18],[13,50],[87,50],[15,82],[50,82],[85,82]];
- return links.slice(page*8,page*8+8).map((item,i)=>({...item,x:slots[i][0],y:slots[i][1]}));
+export const ATLAS_COMPACT_WIDTH=759;
+export function atlasPageCount(links,compact=false){return Math.max(1,Math.ceil(links.length/(compact?6:8)));}
+export function atlasNodes(links,page=0,compact=false){
+ const slots=compact?[[25,16],[75,16],[15,50],[85,50],[25,84],[75,84]]:[[15,18],[50,18],[85,18],[13,50],[87,50],[15,82],[50,82],[85,82]];
+ return links.slice(page*slots.length,(page+1)*slots.length).map((item,i)=>({...item,x:slots[i][0],y:slots[i][1],slot:compact&&slots[i][1]===50?"side":"outer"}));
 }

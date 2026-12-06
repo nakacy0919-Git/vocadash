@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {getRelations,ORBIT_RADII,lookupUniverse,universeEntries,types,tierLabels,getWordForms} from '../lib/universe';
 import {assetImage} from '../lib/learning';
 import {bookConceptVisual} from '../lib/profileVisuals.js';
-import {createUniverseCardIndex,atlasPageCount,atlasNodes} from '../lib/universeCardData.js';
+import {createUniverseCardIndex,atlasPageCount,atlasNodes,ATLAS_COMPACT_WIDTH} from '../lib/universeCardData.js';
 import {posLabel} from '../lib/courseLibrary.js';
 import {centerFromRelation} from '../lib/universeNavigation.js';
 import './VocaUniverse.css';
@@ -24,7 +24,10 @@ function UniverseThumbnail({item,fallback,className=''}) {
 const mapPos=raw=>({動詞:'verb',名詞:'noun',形容詞:'adjective',副詞:'adverb',v:'verb',verb:'verb',n:'noun',noun:'noun',a:'adjective',adj:'adjective',adjective:'adjective',r:'adverb',adv:'adverb',adverb:'adverb','phrasal verb':'phrase',phrase:'phrase',idiom:'phrase',prep:'preposition',preposition:'preposition',conj:'conjunction',conjunction:'conjunction',pron:'pronoun',pronoun:'pronoun'}[String(raw||'').toLowerCase().replace(/\.$/,'')]||'other');
 let cardIndexPromise;
 const loadCardIndex=()=>cardIndexPromise??=(import('virtual:universe-card-data').then(m=>createUniverseCardIndex(m.default)).catch(e=>{cardIndexPromise=null;throw e;}));
-const preferredView=()=>typeof window!=='undefined'&&window.innerWidth<760?'list':'map';
+const preferredView=()=> 'map';
+const compactQuery='(max-width: '+ATLAS_COMPACT_WIDTH+'px)';
+const getCompact=()=>typeof window!=='undefined'&&window.matchMedia(compactQuery).matches;
+const subscribeCompact=fn=>{const query=window.matchMedia(compactQuery);if(query.addEventListener){query.addEventListener('change',fn);return()=>query.removeEventListener('change',fn);}query.addListener(fn);return()=>query.removeListener(fn);};
 function CardBadges({info,relation}){return <span className="vu-card-badges">{info.positions.length?info.positions.map(p=><small key={p} className="vu-pos-badge" data-pos={mapPos(p)}>{posLabel(p)}</small>):<small className="vu-pos-badge">品詞未登録</small>}{relation&&<small className="vu-relation-badge" data-relation={relation.type}>{types[relation.type]}</small>}</span>;}
 function WordTitle({word}){return <strong className={'vu-card-word'+(word.length>18?' is-long':'')} title={word}>{word}</strong>;}
 export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSpeak,onPractice,onFeedback,sound,effects=true,onToggleEffects,onWarp,onProfileWarp,onCancelProfileWarp,voiceDockRef,initialFilter='all',records={},memoryAdapter=null}) {
@@ -52,7 +55,8 @@ export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSp
  const [instantBack,setInstantBack]=useState(false);
  const [profileWarp,setProfileWarp]=useState(null);
  const [showImages,setShowImages]=useState(true);
- const [view,setView]=useState(initialFilter==='forms'||preferredView()==='list'?'list':'map');
+ const [view,setView]=useState(initialFilter==='forms'?'list':'map');
+ const compact=useSyncExternalStore(subscribeCompact,getCompact,()=>false);
  const [page,setPage]=useState(0);
  const dialog=useRef(null), close=useRef(null), overlay=useRef(null), titleId=useId();
  const [searchOpen,setSearchOpen]=useState(false),[searchBusy,setSearchBusy]=useState(false),[searchNotice,setSearchNotice]=useState('');
@@ -67,9 +71,9 @@ export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSp
  const mapSense=lookupUniverse(center.word)?.meaning;
  const formRows=useMemo(()=>getWordForms(center.word),[center.word]);
  const visible=useMemo(()=>links.filter(x=>filter==='all'||x.type===filter),[links,filter]);
- const pageCount=useMemo(()=>atlasPageCount(visible),[visible]);
+ const pageCount=useMemo(()=>atlasPageCount(visible,compact),[visible,compact]);
  const currentPage=Math.min(page,pageCount-1);
- const nodes=useMemo(()=>atlasNodes(visible,currentPage),[visible,currentPage]);
+ const nodes=useMemo(()=>atlasNodes(visible,currentPage,compact),[visible,currentPage,compact]);
  useEffect(()=>{if(page!==currentPage)setPage(currentPage);},[page,currentPage]);
  useEffect(()=>{
    const before=document.activeElement;
@@ -135,7 +139,7 @@ export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSp
    <div ref={voiceDockRef} className="vu-voice-dock"/>
    <div className="vu-search-anchor">{searchOpen&&<div className="vu-search-wrap" id={titleId+"-search-panel"}><label htmlFor={titleId+'-search'}>登録済みの語彙を探す</label><input id={titleId+'-search'} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="英単語・日本語で検索" autoComplete="off" onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();searchFull();}}}/><button type="button" disabled={searchBusy||!query.trim()} onClick={searchFull}>{searchBusy?'検索中…':'全教材から検索'}</button>{searchNotice&&<p role="status">{searchNotice}</p>}{query.trim()&&<div className="vu-search-results">{searchResults.length?searchResults.map(item=><button key={item.word} onClick={()=>explore(item)}><strong>{item.word}</strong><small>{item.meaning}</small></button>):<p>ネットワークの候補なし。全教材から検索できます。</p>}</div>}</div>}</div>
    {profile?<UniverseWordProfile key={profile.word} request={profile} words={words} resolveVocabulary={resolveVocabulary} onBack={()=>{if(!goBack())setProfile(null);}} onSpeak={onSpeak} sound={sound} page={profilePage} onPage={setProfilePage} onReady={setProfileData} onPageData={p=>{displayedProfilePage.current=p;}} onExplore={item=>{remember();change(item);setView(preferredView());}}/>:<div className="vu-workspace vu-wide-workspace">
-    <button className="vu-nav-toggle" aria-expanded={navOpen} onClick={()=>setNavOpen(v=>!v)}>☰ {filter==='all'?'すべて':types[filter]||'フィルター'}</button>
+    <div className="vu-mobile-toolbar"><button className="vu-nav-toggle" aria-expanded={navOpen} onClick={()=>setNavOpen(v=>!v)}>☰ {filter==='all'?'すべて':types[filter]||'フィルター'}</button>{trail.length>0&&<button onClick={()=>{goBack();setNavOpen(false);}} aria-label="前の語に戻る">← 戻る</button>}<div className="vu-mobile-views"><button aria-pressed={!draftOpen&&view==='map'} onClick={()=>{setDraftOpen(false);setLearningOpen(false);setView('map');setNavOpen(false);}}>◉ マップ</button><button aria-pressed={!draftOpen&&view==='list'} onClick={()=>{setDraftOpen(false);setLearningOpen(false);setView('list');setNavOpen(false);}}>一覧</button></div></div>
     <nav className={'vu-sidebar'+(navOpen?' is-open':'')} aria-label="関連語カテゴリー">
      <small className="vu-side-caption">RELATIONS</small>
      <div className="vu-filters"><button aria-pressed={filter==='all'} onClick={()=>applyFilter('all')}><span className="vu-filter-dot"/>すべて <small>{links.length}</small></button>{Object.entries(types).map(([id,label])=><button key={id} data-type={id} aria-pressed={filter===id} onClick={()=>applyFilter(id)}><span className="vu-filter-dot"/>{label} <small>{links.filter(x=>x.type===id).length}</small></button>)}</div>
@@ -146,13 +150,13 @@ export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSp
     </nav>
     <div className={"vu-stage"+(view==="list"||draftOpen?" is-list":"")}>
    {draftOpen?<Suspense fallback={<p className="vu-empty">語義を読み込み中…</p>}><UniverseSenseExplorer key={center.word} initialWord={center.word} onSpeak={onSpeak} sound={sound} onBack={()=>setDraftOpen(false)} onPractice={onPractice}/></Suspense>:<>
-   {view==='map' && <><div className="vu-map-scroll"><div className="vu-map" key={center.word}>
+   {view==='map' && <><div className="vu-map-scroll"><div className={"vu-map"+(compact?" vu-map-compact":"")} key={center.word}>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="vu-orbits">
       {ORBIT_RADII.map(r=><circle key={r} cx="50" cy="50" r={r} className="vu-ring"/>)}
       {nodes.map(n=><line key={n.word} x1="50" y1="50" x2={n.x} y2={n.y} className={'vu-line '+n.type}/>)}
     </svg>
     <div className="vu-center vu-lexical-card" data-pos={cardPos(center)} data-memory={memoryFor(center).status} style={{'--vu-memory-light':memoryFor(center).brightness}}><div className="vu-card-copy"><button className="vu-center-word" title="単語の詳しい情報" onClick={()=>showProfile(center.word,center)}><WordTitle word={center.word}/></button><CardBadges info={cardInfo(center)}/><span>{mapSense||cardInfo(center).meaning}</span><small>{memoryLabels[memoryFor(center).status]}</small><button disabled={!sound} aria-label={center.word+' の発音'} onClick={()=>onSpeak(center)}>♫ 発音</button></div>{showImages&&<UniverseThumbnail item={center} fallback={index.get(center.word.toLowerCase())}/>}</div>
-    {nodes.map((n,i)=><button key={n.word} data-type={n.type} data-memory={memoryFor(n).status} className="vu-node vu-lexical-card" data-pos={cardPos(n)} style={{'--vu-memory-light':memoryFor(n).brightness,left:n.x+'%',top:n.y+'%',animationDelay:instantBack?'0ms':(i*9)+'ms','--vu-from-x':(50-n.x)/100*100+'cqw','--vu-from-y':(50-n.y)/100*100+'cqh'}} onClick={()=>explore(n)} aria-label={n.word+" "+(n.meaning||types[n.type])+" を中心に表示"} title={n.word+" · "+(n.meaning||types[n.type])}><span className="vu-card-copy"><WordTitle word={n.word}/><CardBadges info={cardInfo(n)} relation={n}/><small className="vu-card-ja">{cardInfo(n).meaning||"和訳未登録"}</small><small className="vu-node-memory">{n.candidate?"未校閲候補 · ":""}{memoryLabels[memoryFor(n).status]}</small></span>{showImages&&<UniverseThumbnail item={n} fallback={index.get(n.word.toLowerCase())}/>}</button>)}
+    {nodes.map((n,i)=><button key={n.word} data-type={n.type} data-memory={memoryFor(n).status} className="vu-node vu-lexical-card" data-slot={n.slot} data-pos={cardPos(n)} style={{'--vu-memory-light':memoryFor(n).brightness,left:n.x+'%',top:n.y+'%',animationDelay:instantBack?'0ms':(i*9)+'ms','--vu-from-x':(50-n.x)/100*100+'cqw','--vu-from-y':(50-n.y)/100*100+'cqh'}} onClick={()=>explore(n)} aria-label={n.word+" "+(n.meaning||types[n.type])+" を中心に表示"} title={n.word+" · "+(n.meaning||types[n.type])}><span className="vu-card-copy"><WordTitle word={n.word}/><CardBadges info={cardInfo(n)} relation={n}/><small className="vu-card-ja">{cardInfo(n).meaning||"和訳未登録"}</small><small className="vu-node-memory">{n.candidate?"未校閲候補 · ":""}{memoryLabels[memoryFor(n).status]}</small></span>{showImages&&<UniverseThumbnail item={n} fallback={index.get(n.word.toLowerCase())}/>}</button>)}
    </div></div>
    <footer className="vu-map-footer"><button onClick={()=>setView("list")}>全{visible.length}件を見る →</button><span>{visible.length?visible.length+'件': '関連語 0件'}{needsCandidates&&!candidateData&&!candidateError?' · 読込中…':''}{candidateError?' · 追加教材の読込に失敗':''}</span><div className="vu-pagination"><button disabled={currentPage===0} onClick={()=>{setPage(p=>Math.max(0,p-1));}}>← 前へ</button><span>{Math.min(page+1,pageCount)} / {pageCount}</span><button disabled={currentPage>=pageCount-1} onClick={()=>{setPage(p=>Math.min(pageCount-1,p+1));}}>次へ →</button></div>{onPractice&&<button className="vu-practice-short" onClick={()=>onPractice(center.word)}>クイズ →</button>}</footer></>}
    {view==='list'&&<section className="vu-list-center vu-lexical-card" data-pos={cardPos(center)}>{showImages&&<UniverseThumbnail item={center} fallback={index.get(center.word.toLowerCase())}/>}<button onClick={()=>showProfile(center.word,center)}><WordTitle word={center.word}/> ↗</button><CardBadges info={cardInfo(center)}/><span>{cardInfo(center).meaning}</span><button disabled={!sound} onClick={()=>onSpeak(center)}>♫ 発音</button>{onPractice&&<button onClick={()=>onPractice(center.word)}>この単語をクイズで練習 →</button>}{formRows.length>0&&<details><summary>語形変化</summary>{formRows.map(row=><p key={row.label}><small>{row.label}：</small> {row.forms.join(" / ")}</p>)}</details>}</section>}
