@@ -21,7 +21,7 @@ function UniverseThumbnail({item,fallback,className=''}) {
  if(!src||failed===src)return null;
  return <img className={'vu-word-thumb '+className} src={src} alt={item.word+' の学習画像'} decoding="async" loading="lazy" onError={()=>setFailed(src)}/>;
 }
-const mapPos=raw=>({v:'verb',verb:'verb',n:'noun',noun:'noun',a:'adjective',adj:'adjective',adjective:'adjective',r:'adverb',adv:'adverb',adverb:'adverb','phrasal verb':'phrase',phrase:'phrase',idiom:'phrase',prep:'preposition',preposition:'preposition',conj:'conjunction',conjunction:'conjunction',pron:'pronoun',pronoun:'pronoun'}[String(raw||'').toLowerCase().replace(/\.$/,'')]||'other');
+const mapPos=raw=>({動詞:'verb',名詞:'noun',形容詞:'adjective',副詞:'adverb',v:'verb',verb:'verb',n:'noun',noun:'noun',a:'adjective',adj:'adjective',adjective:'adjective',r:'adverb',adv:'adverb',adverb:'adverb','phrasal verb':'phrase',phrase:'phrase',idiom:'phrase',prep:'preposition',preposition:'preposition',conj:'conjunction',conjunction:'conjunction',pron:'pronoun',pronoun:'pronoun'}[String(raw||'').toLowerCase().replace(/\.$/,'')]||'other');
 let cardIndexPromise;
 const loadCardIndex=()=>cardIndexPromise??=(import('virtual:universe-card-data').then(m=>createUniverseCardIndex(m.default)).catch(e=>{cardIndexPromise=null;throw e;}));
 const preferredView=()=>typeof window!=='undefined'&&window.innerWidth<760?'list':'map';
@@ -61,7 +61,7 @@ export default function VocaUniverse({entry,words,resolveVocabulary,onClose,onSp
  const needsCandidates=true;
  useEffect(()=>{if(!needsCandidates||candidateData||candidateError)return;let alive=true;loadCardIndex().then(data=>{if(alive)setCandidateData(data);}).catch(()=>{if(alive)setCandidateError(true);});return()=>{alive=false;};},[needsCandidates,candidateData,candidateError]);
  const links=useMemo(()=>candidateData?candidateData.expand(center,registeredLinks):registeredLinks,[registeredLinks,candidateData,center]);
- const cardInfo=item=>{const local=index.get(item.word.toLowerCase());return candidateData?.metadata(item,local)||{meaning:item.meaning||local?.meaning||'',positions:[item.partOfSpeech||item.pos||local?.partOfSpeech||local?.pos].filter(Boolean)};};
+ const cardInfo=item=>{const local=index.get(item.word.toLowerCase());return candidateData?.metadata(item,local)||{meaning:item.meaning||local?.meaning||'',positions:[item.partOfSpeech||item.pos||local?.partOfSpeech||local?.pos||(item.type==='collocation'||/\s/.test(item.word.trim())?'phrase':'')].filter(Boolean)};};
  const cardPos=item=>{const pos=cardInfo(item).positions.map(mapPos);return new Set(pos).size===1?pos[0]:'other';};
  const applyFilter=id=>{setDraftOpen(false);setLearningOpen(false);setFilter(id);setPage(0);setNavOpen(false);};
  const mapSense=lookupUniverse(center.word)?.meaning;

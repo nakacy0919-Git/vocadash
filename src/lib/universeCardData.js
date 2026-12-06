@@ -17,7 +17,10 @@ export function createUniverseCardIndex(rows){
   const senses=sensesFor(item.word),gloss=item.meaning||local?.meaning||'',matching=senses.filter(s=>s.meaning===gloss);
   const selected=matching.length?matching:senses;
   const pos=item.partOfSpeech||item.pos||local?.partOfSpeech||local?.pos;
-  return {meaning:gloss||(selected.length===1?selected[0]?.meaning:'')||'',positions:pos?[pos]:[...new Set(selected.map(s=>s.pos).filter(Boolean))],ambiguous:!pos&&selected.length>1&&!matching.length};
+  const normalized=p=>({動詞:'verb',名詞:'noun',形容詞:'adjective',副詞:'adverb',v:'verb',n:'noun',a:'adjective',r:'adverb'}[p]||p);
+  const positions=pos?[normalized(pos)]:[...new Set(selected.map(s=>normalized(s.pos)).filter(Boolean))];
+  if(!positions.length&&(item.type==='collocation'||/\s/.test(item.word.trim())))positions.push('phrase');
+  return {meaning:gloss||([...new Set(selected.map(s=>s.meaning))].length===1?selected[0]?.meaning:'')||'',positions,ambiguous:!pos&&selected.length>1&&!matching.length};
  }
  function expand(center,registered){
   const key=cardKey(center.word),seen=new Set([key,...registered.map(n=>cardKey(n.word))]),result=[...registered];

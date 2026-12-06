@@ -417,3 +417,4 @@
 }
 @media(max-width:359px){.vu-library-atlas .vu-dialog .vu-full-list section{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vu-library-atlas .vu-space-nebula,.vu-library-atlas .vu-space-stars{animation:none!important}}
+.vu-library-atlas .vu-dialog .vu-map .vu-lexical-card:not(:has(>.vu-word-thumb))>.vu-card-copy{width:100%;align-self:stretch;padding-inline:3px}

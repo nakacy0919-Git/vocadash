@@ -34,3 +34,9 @@ test('eight card pages preserve every relation with separated slots',()=>{
   }
  }
 });
+
+test('known multiword expressions get a phrase badge, rather than an unregistered POS',()=>{
+ assert.deepEqual(data.metadata({word:'read a book',type:'collocation'}).positions,['phrase']);
+ assert.deepEqual(data.metadata({word:'get better'}).positions,['phrase']);
+ assert.deepEqual(data.metadata({word:'unknown'}).positions,[]);
+});

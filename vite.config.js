@@ -22,6 +22,17 @@ const universeCardRows=records.map(r=>{
  for(const c of r.collocations||[]){if(c.en&&c.ja)pairs.set(c.en,c.ja);}
  return [r.headword,r.partOfSpeech,r.meaningJa,r.synonyms||'', [...pairs]];
 });
+// Reuse explicitly authored word-family POS metadata without inventing word classes.
+const familyPos={動詞:'verb',名詞:'noun',形容詞:'adjective',副詞:'adverb'};
+const metadataRows=new Map();
+for(const name of readdirSync(new URL('./src/data/',import.meta.url)).filter(n=>n.startsWith('universe-word-families-')&&n.endsWith('.json'))){
+ const families=JSON.parse(readFileSync(new URL('./src/data/'+name,import.meta.url),'utf8')).families||[];
+ for(const group of families)for(const w of group){
+  const pos=familyPos[w.partOfSpeech];if(w.word&&pos&&w.meaning)metadataRows.set([w.word,pos,w.meaning].join('\u0000'),[w.word,pos,w.meaning,'',[]]);
+ }
+}
+for(const w of CATEGORY_WORDS){const pos={v:'verb',n:'noun',a:'adjective',r:'adverb'}[w.pos];if(pos)metadataRows.set([w.word,pos,w.meaning].join('\u0000'),[w.word,pos,w.meaning,'',[]]);}
+universeCardRows.push(...metadataRows.values());
 const universeCardPlugin={name:'vocadash-universe-card-index',resolveId(id){if(id==='virtual:universe-card-data')return '\0'+id;},load(id){if(id==='\0virtual:universe-card-data')return 'export default '+JSON.stringify(universeCardRows);}};
 const examLegacy={};const examRoot=new URL('./src/data/',import.meta.url);
 for(const name of readdirSync(examRoot)){const m=name.match(/^(eiken_(?:4|3|pre2|2|pre1|1))_stage\d+\.json$/);if(!m)continue;const rows=JSON.parse(readFileSync(new URL(name,examRoot),'utf8'));for(const r of rows){const word=r.targetWord||r.choices?.[r.correct];if(word)(examLegacy[m[1]]??=[]).push(word);}}
