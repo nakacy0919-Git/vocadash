@@ -409,7 +409,7 @@
  .vu-library-atlas .vu-dialog .vu-full-list section h3{grid-column:1/-1}
  .vu-library-atlas .vu-dialog .vu-full-list button.vu-lexical-card{min-height:100px}
  .vu-library-atlas .vu-dialog .vu-full-list button.vu-lexical-card:has(>.vu-word-thumb){display:flex;flex-direction:column;gap:0;justify-content:space-between}
- .vu-library-atlas .vu-dialog .vu-full-list button.vu-lexical-card>.vu-word-thumb{height:auto;min-height:0;max-height:135px;width:100%;object-fit:cover}
+ .vu-library-atlas .vu-dialog .vu-full-list button.vu-lexical-card>.vu-word-thumb{height:auto;min-height:0;max-height:135px;width:100%;object-fit:contain}
  .vu-library-atlas .vu-dialog .vu-full-list .vu-card-word{font-size:17px}
  .vu-library-atlas .vu-dialog .vu-full-list .vu-card-word.is-long{font-size:15px}
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll{overflow:auto;touch-action:pan-x pan-y}
@@ -449,10 +449,14 @@
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-card-badges small{font-size:clamp(8px,2.4cqw,11px);padding:1px 3px;line-height:1.2}
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node .vu-card-ja,.vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center span:not(.vu-card-badges){font-size:clamp(10px,2.85cqw,14px);line-height:1.25;max-height:none}
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node .vu-node-memory{font-size:8px;line-height:1.15}
- .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-node:has(>.vu-word-thumb){display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch;justify-content:flex-start}
- .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center:has(>.vu-word-thumb){display:flex;flex-direction:column;gap:0;padding:0;align-items:stretch;justify-content:flex-start}
- .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card:has(>.vu-word-thumb)>.vu-card-copy{flex:none;padding:5px;overflow:visible}
- .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card>.vu-word-thumb{display:block;flex:none;width:100%;height:clamp(24px,7cqh,50px);min-height:24px;object-fit:cover}
+ /* Allocate a real image track, never let text push the photo outside the card.
+    Contain preserves the complete source image, including portrait artwork. */
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact :is(.vu-node,.vu-center).vu-lexical-card:has(>.vu-word-thumb){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(46px,12cqh,82px);gap:0;padding:0;align-items:stretch;justify-content:stretch;overflow:hidden;height:29%;max-height:29%}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center.vu-lexical-card:has(>.vu-word-thumb){height:34%;max-height:34%;grid-template-rows:minmax(0,1fr) clamp(54px,14cqh,92px)}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card:has(>.vu-word-thumb)>.vu-card-copy{min-height:0;padding:5px;overflow:auto;overscroll-behavior:contain;justify-content:flex-start;gap:2px}
+ .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card>.vu-word-thumb{display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;object-position:center;background:var(--pos-paper)}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-center:has(>.vu-word-thumb) .vu-card-copy>small{font-size:9px;line-height:1.15}
+ .vu-library-atlas .vu-dialog .vu-map-compact .vu-center:has(>.vu-word-thumb) .vu-card-copy>button:not(.vu-center-word){min-height:22px;padding:1px 5px}
  .vu-library-atlas .vu-dialog .vu-map-compact .vu-center .vu-card-copy>button:not(.vu-center-word){min-height:25px;padding:2px 5px}
  .vu-library-atlas .vu-dialog .vu-map-footer{font-size:10px;gap:3px;justify-content:space-between;padding:4px 0 0}
  .vu-library-atlas .vu-dialog .vu-map-footer>span{order:-1;flex:1 0 100%;text-align:center;font-weight:700;line-height:1.15}
