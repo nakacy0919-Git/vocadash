@@ -130,7 +130,7 @@ test('successive Universe searches accept Show me without a wake word even in st
 });
 test('only displayed candidates may be selected by voice or option number',()=>{
  const candidates=['beautiful','beautify','gorgeous','pretty'];
- for(const [utterance,word] of [['Beautiful','beautiful'],['Choose beautify','beautify'],['Number three','gorgeous'],['Option 4','pretty']])assert.deepEqual(routeVoice([utterance],'standby',{universeOpen:true,candidates}),{kind:'command',command:'Show me '+word});
+ for(const [utterance,word] of [['Choose beautiful','beautiful'],['Choose beautify','beautify'],['Number three','gorgeous'],['Option 4','pretty']])assert.deepEqual(routeVoice([utterance],'standby',{universeOpen:true,candidates}),{kind:'command',command:'Show me '+word});
  assert.equal(routeVoice(['beautify'],'standby',{universeOpen:true,candidates:[]}),null);assert.equal(routeVoice(['number five'],'standby',{universeOpen:true,candidates}),null);assert.equal(routeVoice(['beautiful'],'off',{universeOpen:true,candidates}),null);
  assert.equal(voiceCandidateChoice('back',['back']),null);assert.equal(voiceCandidateChoice('choose back',['back']),'back');assert.equal(routeVoice(['back'],'standby',{universeOpen:true,candidates:['back']}).command,'back');
 });
@@ -246,3 +246,5 @@ test('natural voice requests accept hesitation, self-correction and optional art
  assert.deepEqual(parseVoice('constructionを確認したい'),{kind:'search',value:'construction'});
  assert.equal(parseVoice('I want to go back').kind,'back');
 });
+
+test('ambient bare candidate words never start a new search',()=>{for(const phase of ['active','standby'])for(const word of ['important','include'])assert.equal(routeVoice([word],phase,{universeOpen:true,candidates:['important','include']}),null);});

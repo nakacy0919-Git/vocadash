@@ -2,7 +2,8 @@ import React, {lazy, Suspense} from 'react';
 import ReactDOM from 'react-dom/client';
 const VocaDash = lazy(() => import('./VocaDash.jsx'));
 const LinkedVocaSheet=lazy(()=>import('./LinkedVocaSheet.jsx'));
-import Classroom, {ClassroomLearning} from './classroom/Classroom.jsx';
+const Classroom=lazy(()=>import('./classroom/Classroom.jsx'));
+const ClassroomLearning=lazy(()=>import('./classroom/Classroom.jsx').then(m=>({default:m.ClassroomLearning})));
 const params = new URLSearchParams(location.search);
 const classroomRequested = params.has('classroom') || params.has('join') || params.has('assignment');
 const classroomEnabled = import.meta.env.DEV || import.meta.env.VITE_CLASSROOM_ENABLED === 'true';
@@ -10,5 +11,5 @@ function ClassroomPending(){return <main className="classroom auth"><p className
 const Screen = classroomRequested && !classroomEnabled ? ClassroomPending : params.has('classroom') || params.has('join') ? Classroom : params.has('assignment') ? ClassroomLearning : params.has('vocasheet') ? LinkedVocaSheet : VocaDash;
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode><Suspense fallback={<main className="classroom">読み込んでいます…</main>}><Screen /></Suspense></React.StrictMode>
+  <React.StrictMode><Suspense fallback={<main style={{minHeight:"100dvh",display:"grid",placeContent:"center",textAlign:"center",color:"#42644b",background:"#faf6eb"}}><strong style={{fontSize:30}}>VocaDash</strong><small role="status">ライブラリーを開いています…</small></main>}><Screen /></Suspense></React.StrictMode>
 );
