@@ -207,3 +207,12 @@ test('audit actual bilingual example coverage across canonical and supplementary
  console.log('[bilingual audit] '+JSON.stringify({senses:senses.length,examples:examples.length,missingEnglish:examples.filter(e=>!e.en?.trim()).length,missingJapanese:examples.filter(e=>!e.ja?.trim()).length,missingBilingualSenses:missing.length,missing:missing.map(s=>[s.headword,s.meaningJa,s.sourceKind])}));
  assert.ok(examples.length>=m.totals.examples);
 });
+
+import {bookConceptGallery} from './profileVisuals.js';
+test('book gallery retains alternate reviewed meanings without relabelling unreviewed files',()=>{
+ const entry={word:'book',meaning:'本',partOfSpeech:'noun',english:'Read a book.',allSenses:[{partOfSpeech:'noun',meaningJa:'本',examples:[{en:'Read a book.'}]},{partOfSpeech:'verb',meaningJa:'予約する',examples:[{en:'Book a room.'}]}]};
+ const images=bookConceptGallery(entry,{book:['/images/word-profiles/b/book.webp','/images/word-profiles/book.webp']});
+ assert.equal(images.length,3);assert.match(images[0].label,/名詞/);assert.match(images[1].label,/動詞/);assert.equal(images[1].example,'Book a room.');assert.equal(images[2].verified,false);
+ assert.equal(bookConceptGallery({word:'remain',meaning:'残る'}, {remain:['/images/word-profiles/r/remain.webp']}).length,0);
+ assert.equal(bookConceptGallery({...entry,meaning:'予約する',partOfSpeech:'verb'})[0].src,'/images/word-profiles/b/book.webp');
+});

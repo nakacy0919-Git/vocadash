@@ -35,11 +35,43 @@ const alternateBookVisuals={
  present:[[/贈り物/,'/images/word-profiles/p/present.webp','贈り物のイラスト']],
  watch:[[/腕時計/,'/images/word-profiles/w/watch.webp','腕時計'],[/見る/,'/images/word-profiles/w/watch%20TV.webp','テレビを見る家族']]
 };
+// Explicitly reviewed links may be extended with a senseId or partOfSpeech.
+// Never infer a meaning or part of speech solely from a duplicate filename.
+const reviewedSenseImages={};
+const reviewedFor=entry=>(reviewedSenseImages[key(entry?.word)]||[]).filter(v=>(v.senseId||v.partOfSpeech)&&(!v.senseId||v.senseId===entry?.sense?.senseId)&&(!v.partOfSpeech||key(v.partOfSpeech)===key(entry?.partOfSpeech)));
 export function bookConceptVisual(entry){
  const word=key(entry?.word),meaning=String(entry?.meaning||'');
  if(word==='remain')return null;
+ const reviewed=reviewedFor(entry);if(reviewed.length)return reviewed[0];
  if(alternateBookVisuals[word]){const match=alternateBookVisuals[word].find(([pattern])=>pattern.test(meaning));return match?{src:match[1],alt:match[2]}:null;}
  const pattern=senseImageMeaning[word];if(pattern&&!pattern.test(meaning))return null;
  return conceptVisual(entry?.word);
 }
 export function exampleVisual(word,sentence){return visuals[key(word)]?.examples?.[sentenceKey(sentence)]||null;}
+
+const uploadedGalleries=typeof __VOCADASH_WORD_GALLERIES__==='undefined'?{}:__VOCADASH_WORD_GALLERIES__;
+const posNames={noun:'名詞',n:'名詞',verb:'動詞',v:'動詞',adjective:'形容詞',adj:'形容詞',adverb:'副詞',adv:'副詞',preposition:'前置詞',prep:'前置詞',conjunction:'接続詞',pronoun:'代名詞'};
+const senseLabel=e=>[posNames[key(e?.partOfSpeech).replace(/\.$/,'')]||e?.partOfSpeech,e?.meaning].filter(Boolean).join('・');
+export function bookConceptGallery(entry,source=uploadedGalleries){
+ const word=key(entry?.word);if(!word||word==='remain')return [];
+ const images=new Map();
+ const add=(v,e,verified=true)=>{if(!v?.src||images.has(v.src))return;images.set(v.src,{...v,label:verified?(senseLabel(e)||'単語イメージ'):'別画像（語義未確認）',example:verified?(e?.english||e?.sense?.examples?.[0]?.en||''):'',verified});};
+ const primary=bookConceptVisual(entry);
+ add(primary,entry);
+ for(const v of reviewedFor(entry))add(v,entry);
+ // Other senses only get images when there is an explicit meaning/part-of-speech link.
+ if(alternateBookVisuals[word]||senseImageMeaning[word]||reviewedSenseImages[word]){
+  for(const s of entry.allSenses||[]){
+   const e={...entry,partOfSpeech:s.partOfSpeech,meaning:s.meaningJa,sense:s,english:s.examples?.[0]?.en||''};
+   add(bookConceptVisual(e),e);for(const v of reviewedFor(e))add(v,e);
+  }
+ }
+ // Existing duplicate uploads are retained for browsing, but not mislabelled as a reviewed sense.
+ if(primary){
+  const normalized=({'a.m./a.m./am/am':'a.m.','p.m./p.m./pm/pm':'p.m.','short/shorts':'shorts'})[word]||word;
+  for(const candidate of [normalized,...normalized.split(/\s*\/\s*/)]){
+   for(const src of source[candidate]||source[candidate.replace(/\s+/g,'_')]||[])add({src,alt:entry.word+' の別画像'},entry,false);
+  }
+ }
+ return [...images.values()];
+}

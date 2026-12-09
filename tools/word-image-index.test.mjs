@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {wordImageIndex} from './word-image-index.mjs';
+import {wordImageIndex,wordImageGalleryIndex} from './word-image-index.mjs';
 test('indexes new alphabet folders, old uploads, exact variants and encoded paths',()=>{
  const root=mkdtempSync(join(tmpdir(),'voca-images-'));
  try{
@@ -12,6 +12,8 @@ test('indexes new alphabet folders, old uploads, exact variants and encoded path
   }
   const map=wordImageIndex(root);
   assert.equal(map.apple,'/images/word-profiles/apple.webp');
+  assert.deepEqual(wordImageGalleryIndex(root).apple,['/images/word-profiles/apple.webp','/images/word-profiles/a/apple.webp']);
+  assert.equal(wordImageGalleryIndex(root)['important-sleep-learning'],undefined);
   assert.equal(map.blue,'/images/word-profiles/words/nested/blue.webp');
   assert.equal(map.color,'/images/word-profiles/c/color_colour.webp');
   assert.equal(map.colour,map.color);

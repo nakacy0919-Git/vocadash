@@ -439,3 +439,15 @@ button.rs-example-thumb:focus-visible{outline:2px solid #577847;outline-offset:2
 .rs-optical-layer .rs-book-mastery{--mastery-color:var(--rs-covered-ink);color:var(--rs-covered-ink)}.rs-optical-layer .rs-book-mastery small{color:var(--rs-covered-ink)}.rs-optical-layer .rs-mastery-track{stroke:var(--rs-covered-ink);opacity:.25}
 @media(max-width:900px){.rs-book-mastery{width:34px}.rs-book-mastery small{font-size:7px}}
 @media(max-width:700px){.vs-pocket .rs-book-mastery{width:34px}.vs-pocket .rs-book-word.rs-book-word-with-mastery{column-gap:4px}.vs-root .rs-card-workspace .rs-book-mastery{width:36px}}
+
+/* Multi-image word gallery, scoped to vocabulary book previews. */
+.rs-book-concept,.vs-detail-visual-button{position:relative}
+.vs-gallery-count{position:absolute;bottom:3px;right:3px;background:#473321e8;color:#fff;border-radius:12px;padding:2px 7px;font:700 11px/1.4 system-ui;pointer-events:none}
+.vs-gallery-other{font-size:11px!important;overflow-wrap:anywhere}
+.vs-gallery{width:100%;min-width:0;display:grid;gap:6px}
+.vs-gallery img{max-height:48svh;object-fit:contain;touch-action:pan-y}
+.vs-gallery-nav{display:flex;align-items:center;justify-content:center;gap:16px;font:700 13px system-ui}
+.vs-gallery-nav button{min-width:36px;min-height:36px;border:1px solid #d2bd96;border-radius:9px;background:#ece5d1;color:#473321;cursor:pointer}
+.vs-gallery-label{text-align:center;font:600 13px/1.4 system-ui;overflow-wrap:anywhere}
+.vs-gallery-label small{display:block;font-weight:400;margin-top:3px}
+.vs-image-preview:has(.vs-gallery){max-height:calc(100svh - 20px);overflow:auto}

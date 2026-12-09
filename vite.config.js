@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { wordImageIndex } from './tools/word-image-index.mjs'
+import { wordImageIndex,wordImageGalleryIndex } from './tools/word-image-index.mjs'
 import { readFileSync,readdirSync } from 'node:fs'
 import { CATEGORY_WORDS } from './src/lib/category.js'
 import { buildCategoryPlan } from './src/lib/categoryPlan.js'
@@ -14,7 +14,7 @@ console.log('[category curriculum] '+Object.values(categoryPlan).map(c=>c.id+':'
 
 export default defineConfig({
   plugins: [react()],
-  define: { __VOCADASH_WORD_IMAGES__: JSON.stringify(wordImageIndex()), __VOCADASH_CATEGORY_PLAN__: JSON.stringify(categoryPlan) },
+  define: { __VOCADASH_WORD_IMAGES__: JSON.stringify(wordImageIndex()), __VOCADASH_WORD_GALLERIES__: JSON.stringify(wordImageGalleryIndex()), __VOCADASH_CATEGORY_PLAN__: JSON.stringify(categoryPlan) },
   server: {proxy: {'/api/classroom': 'http://127.0.0.1:8787'}},
   // ▼ ここを '/' に戻す
   base: '/', 
