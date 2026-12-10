@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {missionStep,missionCounts,exactReading,missionWords} from './courseMission.js';
+test('meaning alone and reading alone cannot complete a word',()=>{assert.equal(missionStep(0,'reading',true),0);assert.equal(missionStep(0,'meaning',true),1);assert.equal(missionStep(1,'reading',false),1);assert.equal(missionStep(1,'reading',true),3);assert.equal(missionStep(3,'reading',true),3);});
+test('strict 100 requires all words in order, including long sentences',()=>{assert.equal(exactReading('I am ready.','I am ready').passed,true);assert.equal(exactReading('I am ready','I ready am').passed,false);assert.equal(exactReading('I am ready','I am very ready').passed,false);assert.equal(exactReading('', '').passed,false);});
+test('counts unique selected scope and partial progress',()=>assert.deepEqual(missionCounts(['a','b','c'],{a:3,b:1,x:3}),{total:3,meaning:2,complete:1}));
+test('missing example cannot be silently passed',()=>assert.equal(missionWords([{id:'a',word:'apple',meaning:'りんご',english:'apple',choices:['apple','pear','plum','banana']}]).length,0));

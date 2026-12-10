@@ -10,6 +10,8 @@ const CourseLibrary=lazy(()=>import('./components/CourseLibrary.jsx'));
 const VocaSheet=lazy(()=>import('./components/VocaSheet.jsx'));
 import {applyMemoryAttempt,memorySnapshot,quizMemoryAttempt,universeMemoryAttempt} from './lib/memoryBridge.js';
 import {mastery as quizMastery} from './lib/memoryEngine.js';
+const CourseMission=lazy(()=>import('./components/CourseMission.jsx'));
+const ClassroomMission=lazy(()=>import('./components/CourseMission.jsx').then(m=>({default:m.ClassroomMission})));
 const ReadingPractice=lazy(()=>import('./components/ReadingPractice'));
 const VocaUniverse=lazy(()=>import('./components/VocaUniverse'));
 const VoiceControl=lazy(()=>import('./components/VoiceControl'));
@@ -240,7 +242,7 @@ function useVocabulary(selection) {
   return { ...data, retry: () => setRetryCount(n => n + 1) };
 }
 
-export default function VocaDash(props){return <Suspense fallback={<div className="vd-empty" role="status">教材を準備しています…</div>}><VocaDashScreen {...props}/></Suspense>;}
+export default function VocaDash(props){return <Suspense fallback={<div className="vd-empty" role="status">教材を準備しています…</div>}>{new URLSearchParams(location.search).has('copeakVocabulary')?<ClassroomMission loader={unitLoader}/>:<VocaDashScreen {...props}/>}</Suspense>;}
 function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   const storageKey = classroomUserId ? STORAGE_KEY + ':classroom:' + classroomUserId : STORAGE_KEY;
   const [store, setStore] = useState(() => safeLoad(storageKey));
@@ -504,6 +506,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     if(kind==='next'||kind==='back'){setAutoplay(false);if(kind==='next'&&current&&feedback===null)next();else if(kind==='back')previous();return;}
     if(['study','sentence','quiz','review'].includes(kind))startMode(kind);
   };
+  if (!dashboardOpen && mode==='mission') return <CourseMission key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} records={store.records} title={course.label+' / '+unit.label} onExit={()=>{resetCard();setDashboardOpen(true);}} onComplete={(word,mark)=>setStore(prev=>{const old=prev.records[word.id]||{};const prior=old.courseMission?.sentence===word.sentence?old.courseMission.mark:0;if(prior>=mark)return prev;const next=mark===3?applyMemoryAttempt(updateRecord(prev,word.id,true),{id:word.id,word:word.word,meaning:word.meaning,correct:true,kind:'meaning'}):prev;return {...next,records:{...next.records,[word.id]:{...next.records[word.id],courseMission:{sentence:word.sentence,mark}}}};})}/>;
   if (!dashboardOpen && mode==='vocasheet') return <VocaSheet records={store.records} sound={store.settings.sound} onSound={value=>setSetting('sound',value)} onSpeak={speak} onStopAudio={stopAudio} onClose={()=>{resetCard();setDashboardOpen(true);setMode('study');}}/>;
   if (!dashboardOpen && ['periodic','fast','fast-resume'].includes(mode)) return <PeriodicPractice
     key={selection.courseId + ':' + selection.unitId}
