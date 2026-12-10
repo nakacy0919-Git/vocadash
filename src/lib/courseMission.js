@@ -20,7 +20,7 @@ export async function missionVersion(words){
 }
 export function exactReading(target,spoken){const r=scoreReading(target,spoken);return {percent:r.editDistance===0&&r.targetCount>0?100:Math.min(99,r.percent),passed:r.editDistance===0&&r.targetCount>0};}
 export const CHALLENGE_ROUNDS=4;
-export const CHALLENGE_GAPS=[0,8,16,24].map(h=>h*3600000);
+export const CHALLENGE_GAPS=[0,2,5,15].map(m=>m*60000);
 export function validMark(n){return n===0||[1,3,5,7,9,11,13,15].includes(n);}
 export function meaningRounds(n){return validMark(n)?Math.floor((n+3)/4):0;}
 export function readingRounds(n){return validMark(n)?Math.floor((n+1)/4):0;}
@@ -36,12 +36,23 @@ export function missionCounts(ids,marks={}){
  for(const id of ids){const mark=marks[id]||0;meaning+=meaningRounds(mark);complete+=readingRounds(mark);rounds=Math.min(rounds,readingRounds(mark));}
  return {total:ids.length*CHALLENGE_ROUNDS,meaning,complete,rounds};
 }
-export function challengeState(ids,marks={},completedAt=0,now=Date.now()){
- const counts=missionCounts(ids,marks),round=Math.min(CHALLENGE_ROUNDS,counts.rounds+1),done=ids.length>0&&counts.rounds===CHALLENGE_ROUNDS;
- const due=counts.rounds>0&&!done?(Number(completedAt)||now)+CHALLENGE_GAPS[counts.rounds]:0;
- return {...counts,round,done,due,waiting:!done&&due>now};
+// Short practice spacing is per word; long-term mastery is still calculated by FSRS.
+export function wordDue(mark=0,at=0){
+ const n=readingRounds(mark);
+ if(n>=CHALLENGE_ROUNDS)return Infinity;
+ if(meaningRounds(mark)>n||n===0)return 0;
+ return (Number(at)||0)+CHALLENGE_GAPS[n];
 }
-export function retryMissionOrder(order,id,marks={},round=1){
+export function challengeState(ids,marks={},reviewAt={},now=Date.now()){
+ const counts=missionCounts(ids,marks),done=ids.length>0&&counts.rounds===CHALLENGE_ROUNDS;
+ const due=ids.reduce((min,id)=>Math.min(min,wordDue(marks[id]||0,reviewAt[id])),Infinity);
+ const ready=ids.filter(id=>wordDue(marks[id]||0,reviewAt[id])<=now).length;
+ return {...counts,done,due,ready,waiting:!done&&ids.length>0&&ready===0};
+}
+export function nextMissionWord(order,marks={},reviewAt={},now=Date.now()){
+ return order.find(id=>wordDue(marks[id]||0,reviewAt[id])<=now);
+}
+export function retryMissionOrder(order,id,marks={},round=CHALLENGE_ROUNDS){
  const remaining=[...new Set(order)].filter(key=>readingRounds(marks[key]||0)<round);
  return remaining.includes(id)?[...remaining.filter(key=>key!==id),id]:remaining;
 }
