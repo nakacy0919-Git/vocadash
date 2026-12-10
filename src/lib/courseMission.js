@@ -19,17 +19,29 @@ export async function missionVersion(words){
  return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
 export function exactReading(target,spoken){const r=scoreReading(target,spoken);return {percent:r.editDistance===0&&r.targetCount>0?100:Math.min(99,r.percent),passed:r.editDistance===0&&r.targetCount>0};}
-export function missionStep(previous,kind,pass){
- const old=previous===3?3:previous===1?1:0;
- if(kind==='meaning')return pass&&old===0?1:old;
- if(kind==='reading')return pass&&old===1?3:old;
+export const CHALLENGE_ROUNDS=4;
+export const CHALLENGE_GAPS=[0,1,3,7].map(d=>d*86400000);
+export function validMark(n){return n===0||[1,3,5,7,9,11,13,15].includes(n);}
+export function meaningRounds(n){return validMark(n)?Math.floor((n+3)/4):0;}
+export function readingRounds(n){return validMark(n)?Math.floor((n+1)/4):0;}
+export function missionStep(previous,kind,pass,round=1){
+ const old=validMark(previous)?previous:0,low=round===1?0:round*4-5;
+ if(!pass||round<1||round>CHALLENGE_ROUNDS)return old;
+ if(kind==='meaning'&&old===low)return round*4-3;
+ if(kind==='reading'&&old===round*4-3)return round*4-1;
  return old;
 }
-export function missionCounts(ids,marks={}){let meaning=0,complete=0;for(const id of ids){if(marks[id]===1||marks[id]===3)meaning++;if(marks[id]===3)complete++;}return {total:ids.length,meaning,complete};}
-
-// Failed tasks go to the back of the unfinished queue. Never reset a passed stage.
-export function retryMissionOrder(order,id,marks={}){
- const remaining=[...new Set(order)].filter(key=>marks[key]!==3);
- if(!remaining.includes(id))return remaining;
- return [...remaining.filter(key=>key!==id),id];
+export function missionCounts(ids,marks={}){
+ let meaning=0,complete=0,rounds=ids.length?CHALLENGE_ROUNDS:0;
+ for(const id of ids){const mark=marks[id]||0;meaning+=meaningRounds(mark);complete+=readingRounds(mark);rounds=Math.min(rounds,readingRounds(mark));}
+ return {total:ids.length*CHALLENGE_ROUNDS,meaning,complete,rounds};
+}
+export function challengeState(ids,marks={},completedAt=0,now=Date.now()){
+ const counts=missionCounts(ids,marks),round=Math.min(CHALLENGE_ROUNDS,counts.rounds+1),done=ids.length>0&&counts.rounds===CHALLENGE_ROUNDS;
+ const due=counts.rounds>0&&!done?(Number(completedAt)||now)+CHALLENGE_GAPS[counts.rounds]:0;
+ return {...counts,round,done,due,waiting:!done&&due>now};
+}
+export function retryMissionOrder(order,id,marks={},round=1){
+ const remaining=[...new Set(order)].filter(key=>readingRounds(marks[key]||0)<round);
+ return remaining.includes(id)?[...remaining.filter(key=>key!==id),id]:remaining;
 }
