@@ -56,3 +56,7 @@ export function retryMissionOrder(order,id,marks={},round=CHALLENGE_ROUNDS){
  const remaining=[...new Set(order)].filter(key=>readingRounds(marks[key]||0)<round);
  return remaining.includes(id)?[...remaining.filter(key=>key!==id),id]:remaining;
 }
+
+export const MAX_ASSIGNMENT_UNITS=100;
+export function orderedUnitIds(course,ids){const requested=new Set(ids);if(!Array.isArray(ids)||!ids.length||ids.length>MAX_ASSIGNMENT_UNITS||requested.size!==ids.length||ids.some(id=>typeof id!=='string'||!id||id.length>160))throw Error('ユニット選択が不正です。');const ordered=course.units.map(u=>u.id).filter(id=>requested.has(id));if(ordered.length!==ids.length)throw Error('このコースに存在しないユニットがあります。');return ordered;}
+export async function loadMissionUnits(loader,normalize,course,ids){const words=[],seen=new Set(),details=[];let excluded=0,duplicates=0;const ordered=orderedUnitIds(course,ids);for(const id of ordered){const f=loader(course.id,id);if(!f)throw Error('教材を読み込めません：'+id);const raw=await f(),all=normalize(raw.default||raw,course.id,id),eligible=missionWords(all);if(!eligible.length)throw Error('語彙と例文がそろった語がないユニット：'+id);excluded+=all.length-eligible.length;let count=0;for(const w of eligible){if(seen.has(w.id)){duplicates++;continue;}seen.add(w.id);words.push(w);count++;if(words.length>MAX_ASSIGNMENT_WORDS)throw Error('1課題は合計500語までです。ユニット数を減らしてください。');}details.push({id,count,label:course.units.find(u=>u.id===id).label});}return {words,excluded,duplicates,details,unitIds:ordered,version:await missionVersion(words)};}
