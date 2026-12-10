@@ -31,22 +31,22 @@ export function missionStep(previous,kind,pass,round=1){
  if(kind==='reading'&&old===round*4-3)return round*4-1;
  return old;
 }
-export function missionCounts(ids,marks={}){
- let meaning=0,complete=0,rounds=ids.length?CHALLENGE_ROUNDS:0;
- for(const id of ids){const mark=marks[id]||0;meaning+=meaningRounds(mark);complete+=readingRounds(mark);rounds=Math.min(rounds,readingRounds(mark));}
- return {total:ids.length*CHALLENGE_ROUNDS,meaning,complete,rounds};
+export function missionCounts(ids,marks={},limit=CHALLENGE_ROUNDS){
+ let meaning=0,complete=0,rounds=ids.length?limit:0;
+ for(const id of ids){const mark=marks[id]||0;meaning+=Math.min(limit,meaningRounds(mark));complete+=Math.min(limit,readingRounds(mark));rounds=Math.min(rounds,readingRounds(mark));}
+ return {total:ids.length*limit,meaning,complete,rounds};
 }
 // Short practice spacing is per word; long-term mastery is still calculated by FSRS.
-export function wordDue(mark=0,at=0){
+export function wordDue(mark=0,at=0,limit=CHALLENGE_ROUNDS){
  const n=readingRounds(mark);
- if(n>=CHALLENGE_ROUNDS)return Infinity;
+ if(n>=limit)return Infinity;
  if(meaningRounds(mark)>n||n===0)return 0;
  return (Number(at)||0)+CHALLENGE_GAPS[n];
 }
-export function challengeState(ids,marks={},reviewAt={},now=Date.now()){
- const counts=missionCounts(ids,marks),done=ids.length>0&&counts.rounds===CHALLENGE_ROUNDS;
- const due=ids.reduce((min,id)=>Math.min(min,wordDue(marks[id]||0,reviewAt[id])),Infinity);
- const ready=ids.filter(id=>wordDue(marks[id]||0,reviewAt[id])<=now).length;
+export function challengeState(ids,marks={},reviewAt={},now=Date.now(),limit=CHALLENGE_ROUNDS){
+ const counts=missionCounts(ids,marks,limit),done=ids.length>0&&counts.rounds===limit;
+ const due=ids.reduce((min,id)=>Math.min(min,wordDue(marks[id]||0,reviewAt[id],limit)),Infinity);
+ const ready=ids.filter(id=>wordDue(marks[id]||0,reviewAt[id],limit)<=now).length;
  return {...counts,done,due,ready,waiting:!done&&ids.length>0&&ready===0};
 }
 export function nextMissionWord(order,marks={},reviewAt={},now=Date.now()){

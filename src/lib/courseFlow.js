@@ -2,10 +2,10 @@ import {meaningRounds,readingRounds,wordDue,CHALLENGE_ROUNDS} from './courseMiss
 export const BATCH_SIZE=5;
 export const LEARNING_MODES=['quick','smart','mastery'];
 export function pendingReading(order,marks){return order.filter(id=>meaningRounds(marks[id]||0)>readingRounds(marks[id]||0));}
-export function nextBatchWord(order,marks,reviewAt,now,batch=false){
+export function nextBatchWord(order,marks,reviewAt,now,batch=false,size=BATCH_SIZE,limit=CHALLENGE_ROUNDS){
  const pending=pendingReading(order,marks);
- const ready=order.filter(id=>meaningRounds(marks[id]||0)===readingRounds(marks[id]||0)&&wordDue(marks[id]||0,reviewAt[id])<=now);
- if(pending.length&&(batch||pending.length>=BATCH_SIZE||!ready.length))return pending[0];
+ const ready=order.filter(id=>meaningRounds(marks[id]||0)===readingRounds(marks[id]||0)&&wordDue(marks[id]||0,reviewAt[id],limit)<=now);
+ if(pending.length&&(batch||pending.length>=size||!ready.length))return pending[0];
  // Prefer the earliest unfinished round; order still determines retries within it.
  return ready.reduce((best,id)=>best===undefined||readingRounds(marks[id]||0)<readingRounds(marks[best]||0)?id:best,undefined);
 }

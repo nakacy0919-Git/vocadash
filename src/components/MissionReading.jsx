@@ -6,7 +6,7 @@ import {playModelSpeech,cancelModelSpeech} from '../lib/modelSpeech.js';
 import {createPowerOnMissionSpeech,readMicStyle,saveMicStyle} from '../lib/powerOnMissionSpeech.js';
 import './MissionReading.css';
 const initialStatus='マイクを押して音読を開始してください。';
-export default function MissionReading({item,challenge,retry,onBusy,onPass,onScore,onDefer,passPercent=100,required=true}){
+export default function MissionReading({item,challenge,retry,onBusy,onPass,onScore,onDefer,passPercent=100,required=true,rounds=4}){
  const [phase,setPhase]=useState('idle'),[result,setResult]=useState(null),[status,setStatus]=useState(initialStatus),[model,setModel]=useState(false),[transcript,setTranscript]=useState(''),[micStyle,setMicStyle]=useState(()=>readMicStyle(window));
  const control=useRef(null),alive=useRef(false),passTimer=useRef(null),passed=useRef(false),callbacks=useRef({onBusy,onPass,onScore});callbacks.current={onBusy,onPass,onScore};
  useEffect(()=>{
@@ -27,7 +27,7 @@ export default function MissionReading({item,challenge,retry,onBusy,onPass,onSco
  const score=result?.percent??0,active=phase==='listening'||phase==='ready',locked=phase==='starting'||phase==='stopping'||phase==='passed'||model;
  const target=result?.targetWordMatches||[];
  return <section className="mr-dashboard mr-simple" aria-label="音読チャレンジ">
- <div className="mr-top"><div><div className="vm-step-caption"><span>STEP 02</span><em>/</em> READ ALOUD</div><h2><svg viewBox="0 0 28 28" aria-hidden="true">{[8,16,24,16,8].map((h,i)=><rect key={i} x={2+i*5} y={(28-h)/2} width="3" height={h} rx="1.5" fill="currentColor"/>)}</svg>音読チャレンジ</h2></div><div className="mr-chip">⚡ Challenge {challenge}/4{retry?' · 再挑戦':''}</div></div>
+ <div className="mr-top"><div><div className="vm-step-caption"><span>STEP 02</span><em>/</em> READ ALOUD</div><h2><svg viewBox="0 0 28 28" aria-hidden="true">{[8,16,24,16,8].map((h,i)=><rect key={i} x={2+i*5} y={(28-h)/2} width="3" height={h} rx="1.5" fill="currentColor"/>)}</svg>音読チャレンジ</h2></div><div className="mr-chip">⚡ Challenge {challenge}/{rounds}{retry?' · 再挑戦':''}</div></div>
  <div className="mr-main">
   <div className="mr-left">
    <article className="mr-panel mr-passage"><div className="mr-label">EXAMPLE SENTENCE <span>語彙選択 ✓</span></div><div className="mr-sentence-row"><button type="button" className={'mr-speaker'+(model?' is-playing':'')} disabled={phase!=='idle'} onClick={speaker} aria-label={model?'モデル音声を停止':'モデル音声を聞く'} aria-pressed={model} title={model?'モデル音声を停止':'モデル音声を聞く'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/>{model?<path d="m15 9 6 6m0-6-6 6"/>:<><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></>}</svg></button><p lang="en" className="mr-english">{item.sentence}</p></div>{translation&&<p className="mr-translation">{translation}</p>}<div className="mr-target"><b>{item.word}</b><span>{item.meaning}</span></div></article>

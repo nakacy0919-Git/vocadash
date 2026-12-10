@@ -1,3 +1,4 @@
+import {chooseSkill} from './assignmentPlan.js';
 import {missionPrompt} from './missionPresentation.js';
 import {scoreReading} from './reading.js';
 export function readingThreshold(v){const n=Number(v);return Number.isInteger(n)&&n>=50&&n<=100?n:100;}
@@ -28,3 +29,5 @@ export function buildAdaptiveQuestion(item,words,round,record,retry,shuffle=x=>x
  if(mode==='smart'&&(round>=3||retry)){const weak=kinds.map((k,n)=>({n,s:stats[k]})).filter(x=>x.s?.attempts>=1&&x.s.correct/x.s.attempts<.8).sort((a,b)=>a.s.correct/a.s.attempts-b.s.correct/b.s.attempts);if(weak.length)i=weak[0].n;if(retry)i=(i+1)%options.length;}
  return options[i]();
 }
+
+export function buildAssignedQuestion(item,words,round,plan,retry,stats,shuffle){for(const skill of chooseSkill(plan,item.id,round,retry,stats)){let q=skill==='spelling'?spellingQuestion(item,shuffle):buildMissionQuestion(item,words,{meaning:2,cloze:1,translation:3,listening:4}[skill],'mixed',shuffle);if(q&&(skill==='meaning'?q.kind==='en-ja'||q.kind==='ja-en':q.kind===skill))return {...q,image:skill==='meaning'&&!!item.image,model:skill==='meaning'?item.word:null};}return {...buildMissionQuestion(item,words,1,'mixed',shuffle),instruction:'教材に対応する問題がないため、代替の語彙問題に回答してください。'};}
