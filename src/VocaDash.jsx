@@ -552,7 +552,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     </aside>
     <main className="vd-main">
       <header className="vd-topbar">
-        <div className="vd-mobile-brand"><Brand/></div>{dashboardOpen&&!quizStudioOpen&&<a className="vd-home-classroom" href={"/?copeakVocabulary=direct&course="+encodeURIComponent(selection.courseId)+"&unit="+encodeURIComponent(selection.unitId)}>Classroom課題</a>}{!dashboardOpen&&mode!=='library'&&<button className="vd-return-home" onClick={()=>{resetCard();setAutoplay(false);setDashboardOpen(true);}}>⌂ ホーム</button>}
+        <div className="vd-mobile-brand"><Brand/></div>{(dashboardOpen&&!quizStudioOpen||mode==='library')&&<a className="vd-home-classroom" href={"/?copeakVocabulary=direct&course="+encodeURIComponent(selection.courseId)+"&unit="+encodeURIComponent(selection.unitId)}>Classroom課題</a>}{!dashboardOpen&&mode!=='library'&&<button className="vd-return-home" onClick={()=>{resetCard();setAutoplay(false);setDashboardOpen(true);}}>⌂ ホーム</button>}
         <div className="vd-breadcrumb"><span>LEARNING SPACE</span><b>/</b><strong>{course.label}</strong></div>
 
       </header>
