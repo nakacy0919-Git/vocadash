@@ -97,6 +97,7 @@ export function safeLoad(storageKey = STORAGE_KEY) {
       records: parsed.records && typeof parsed.records === 'object' && !Array.isArray(parsed.records) ? parsed.records : {},
       totalAnswers: Number.isFinite(parsed.totalAnswers) ? parsed.totalAnswers : 0,
       lastSelection: { courseId: course.id, unitId: validUnit?.id || course.units[0].id },
+      lastMission: CATALOG.some(c=>c.id===parsed.lastMission?.courseId&&c.units.some(u=>u.id===parsed.lastMission?.unitId))?parsed.lastMission:null,
       settings: { ...empty.settings, ...(parsed.settings || {}) }
     };
   } catch {
