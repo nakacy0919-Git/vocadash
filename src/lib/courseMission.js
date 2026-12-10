@@ -26,3 +26,10 @@ export function missionStep(previous,kind,pass){
  return old;
 }
 export function missionCounts(ids,marks={}){let meaning=0,complete=0;for(const id of ids){if(marks[id]===1||marks[id]===3)meaning++;if(marks[id]===3)complete++;}return {total:ids.length,meaning,complete};}
+
+// Failed tasks go to the back of the unfinished queue. Never reset a passed stage.
+export function retryMissionOrder(order,id,marks={}){
+ const remaining=[...new Set(order)].filter(key=>marks[key]!==3);
+ if(!remaining.includes(id))return remaining;
+ return [...remaining.filter(key=>key!==id),id];
+}
