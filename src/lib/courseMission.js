@@ -7,7 +7,7 @@ export function missionWords(words){
   if(!w.id||seen.has(w.id)||!w.meaning||!w.word)continue;
   const sentence=[...(w.examples||[]).map(e=>e.en),w.english].find(s=>typeof s==='string'&&!s.includes('________')&&readingWords(s).tokens.length>=2&&readingWords(s).tokens.length<=80);
   if(!sentence)continue;
-  const original=Array.isArray(w.choices)?w.choices:[],opts=original.length===4&&new Set(original.map(x=>x.toLowerCase())).size===4&&original.includes(w.word)?original:wordOptions(w,index);
+  const original=Array.isArray(w.choices)?w.choices:[],opts=original.length===4&&new Set(original.map(x=>x.toLowerCase())).size===4&&original.includes(w.word)?original:wordOptions(w,index,{random:()=>.5});
   if(opts.length!==4||!opts.includes(w.word)||new Set(opts).size!==4)continue;
   seen.add(w.id);out.push({...w,sentence,options:opts});
  }

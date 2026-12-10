@@ -21,6 +21,7 @@ import LearningSpace from './components/LearningSpace';
 import {categoryUnit,categoryCourse} from './lib/category.js';
 const findVocabulary=(...args)=>import('./lib/vocabularyLookup.js').then(m=>m.findVocabulary(...args));
 const searchVocabulary=(...args)=>import('./lib/vocabularyLookup.js').then(m=>m.searchVocabulary(...args));
+import {missionWords,missionCounts} from './lib/courseMission.js';
 import { saveReadingProgress, READING_SCORE_VERSION } from './lib/reading';
 
 import {draftCourseLoader} from './lib/draftCourse.js';
@@ -298,6 +299,8 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     [words,store.records]
   );
   const readingPercent = stats.total ? Math.round(readingPassed / stats.total * 100) : 0;
+  const missionEligible=useMemo(()=>missionWords(words),[words]);
+  const missionStats=useMemo(()=>missionCounts(missionEligible.map(w=>w.id),Object.fromEntries(missionEligible.map(w=>[w.id,store.records[w.id]?.courseMission?.sentence===w.sentence?store.records[w.id].courseMission.mark:0]))),[missionEligible,store.records]);
   const filtered = useMemo(() => words.filter(w => (w.word + ' ' + w.meaning).toLowerCase().includes(wordQuery.toLowerCase())), [words, wordQuery]);
   const options = useMemo(() => current ? shuffled(current.choices.map((text, i) => ({ id: i, text, correct: i === current.correctIndex }))) : [], [current]);
   const imageOptions = useMemo(() => {
@@ -363,7 +366,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   const startGuided = (courseId,unitId,name) => {
     if(!unitLoader(courseId,unitId))return;
     // A selected periodic exam now opens the one-tap cloze practice instead of the vocabulary card grid.
-    const requestedMode = courseId === 'regular' && name === 'library' ? 'periodic' : courseId==='eiken1_master'&&name==='quiz'?'fast':name;
+    const requestedMode = classroomAssignment&&name==='mission'?'fast':courseId === 'regular' && name === 'library' ? 'periodic' : courseId==='eiken1_master'&&name==='quiz'?'fast':name;
     if(requestedMode==='fast'){setMissionScope(null);setReturnToLibrary(true);}
     if(courseId!==selection.courseId||unitId!==selection.unitId)setLibraryPage(0);
     if(name==='memory'){setMissionScope(null);setReturnToLibrary(false);}
@@ -506,7 +509,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     if(kind==='next'||kind==='back'){setAutoplay(false);if(kind==='next'&&current&&feedback===null)next();else if(kind==='back')previous();return;}
     if(['study','sentence','quiz','review'].includes(kind))startMode(kind);
   };
-  if (!dashboardOpen && mode==='mission') return <CourseMission key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} records={store.records} title={course.label+' / '+unit.label} onExit={()=>{resetCard();setDashboardOpen(true);}} onComplete={(word,mark)=>setStore(prev=>{const old=prev.records[word.id]||{};const prior=old.courseMission?.sentence===word.sentence?old.courseMission.mark:0;if(prior>=mark)return prev;const next=mark===3?applyMemoryAttempt(updateRecord(prev,word.id,true),{id:word.id,word:word.word,meaning:word.meaning,correct:true,kind:'meaning'}):prev;return {...next,records:{...next.records,[word.id]:{...next.records[word.id],courseMission:{sentence:word.sentence,mark}}}};})}/>;
+  if (!dashboardOpen && mode==='mission') return <CourseMission key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} records={store.records} savedError={savedError} title={course.label+' / '+unit.label} onExit={()=>{resetCard();setDashboardOpen(true);}} onComplete={(word,mark)=>setStore(prev=>{const old=prev.records[word.id]||{};const prior=old.courseMission?.sentence===word.sentence?old.courseMission.mark:0;if(prior>=mark)return prev;const next=mark===3?applyMemoryAttempt(saveReadingProgress(updateRecord(prev,word.id,true),word.id,1,100),{id:word.id,word:word.word,meaning:word.meaning,correct:true,kind:'meaning'}):prev;return {...next,records:{...next.records,[word.id]:{...next.records[word.id],courseMission:{sentence:word.sentence,mark}}}};})}/>;
   if (!dashboardOpen && mode==='vocasheet') return <VocaSheet records={store.records} sound={store.settings.sound} onSound={value=>setSetting('sound',value)} onSpeak={speak} onStopAudio={stopAudio} onClose={()=>{resetCard();setDashboardOpen(true);setMode('study');}}/>;
   if (!dashboardOpen && ['periodic','fast','fast-resume'].includes(mode)) return <PeriodicPractice
     key={selection.courseId + ':' + selection.unitId}
@@ -559,7 +562,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
             allDue={Object.values(store.records).filter(r=>isDue(r)).length} readingPassed={readingPassed}
             questionCount={store.settings.questionCount} loading={loading} error={error} onRetry={retry}
             onExplore={exploreFromHome} onLookup={resolveVocabulary} onSpeak={speak} onDash={launchDash} externalCategory={homeCategory} onCategoryConsumed={()=>setHomeCategory(null)} unitAvailable={(c,u)=>Boolean(unitLoader(c,u))}
-            progress={<><ProgressMedallion value={masteryPercent} title="語彙の定着率" detail="MASTERED" variant="mastery"/><ProgressMedallion value={readingPercent} title="音読の合格率" detail="READING" variant="reading"/></>}/>
+            progress={<><ProgressMedallion value={missionStats.total?Math.floor(missionStats.complete/missionStats.total*100):0} title="コース合格率" detail="意味＋音読100%" variant="mastery"/><ProgressMedallion value={masteryPercent} title="長期記憶の推定定着率" detail="MASTERED" variant="mastery"/><ProgressMedallion value={readingPercent} title="通常音読の合格率" detail="READING" variant="reading"/></>}/>
         ) : mode==='library' ? <CourseLibrary key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} records={store.records} title={course.label+' / '+unit.label} loading={loading||loadedKey!==selection.courseId+':'+selection.unitId} error={error} onRetry={retry} page={libraryPage} onPage={setLibraryPage} cardDensity={libraryDensity} onCardDensity={setLibraryDensity} sound={store.settings.sound} onSpeak={speak} onExplore={openUniverse} onHome={()=>{resetCard();setDashboardOpen(true);}} onStudy={word=>jumpTo(word,'study')} onSentence={word=>jumpTo(word,'sentence')} onMode={startMode} onMission={ids=>{startMode('fast');setMissionScope(ids);setReturnToLibrary(true);}}/> : (
           <>
         <div className="vd-mobile-course"><label htmlFor="vd-course">教材</label><select id="vd-course" value={course.id} onChange={e => selectCourse(e.target.value)}>{CATALOG.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</select></div>
