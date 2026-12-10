@@ -12,6 +12,7 @@ import {applyMemoryAttempt,memorySnapshot,quizMemoryAttempt,universeMemoryAttemp
 import {mastery as quizMastery} from './lib/memoryEngine.js';
 const CourseMission=lazy(()=>import('./components/CourseMission.jsx'));
 const ClassroomMission=lazy(()=>import('./components/CourseMission.jsx').then(m=>({default:m.ClassroomMission})));
+const DirectClassroom=lazy(()=>import('./components/CourseMission.jsx').then(m=>({default:m.DirectClassroom})));
 const ReadingPractice=lazy(()=>import('./components/ReadingPractice'));
 const VocaUniverse=lazy(()=>import('./components/VocaUniverse'));
 const VoiceControl=lazy(()=>import('./components/VoiceControl'));
@@ -244,7 +245,7 @@ function useVocabulary(selection) {
   return { ...data, retry: () => setRetryCount(n => n + 1) };
 }
 
-export default function VocaDash(props){return <Suspense fallback={<div className="vd-empty" role="status">教材を準備しています…</div>}>{new URLSearchParams(location.search).has('copeakVocabulary')?<ClassroomMission loader={unitLoader}/>:<VocaDashScreen {...props}/>}</Suspense>;}
+export default function VocaDash(props){return <Suspense fallback={<div className="vd-empty" role="status">教材を準備しています…</div>}>{new URLSearchParams(location.search).get('copeakVocabulary')==='direct'?<DirectClassroom loader={unitLoader}/>:new URLSearchParams(location.search).has('copeakVocabulary')?<ClassroomMission loader={unitLoader}/>:<VocaDashScreen {...props}/>}</Suspense>;}
 function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   const storageKey = classroomUserId ? STORAGE_KEY + ':classroom:' + classroomUserId : STORAGE_KEY;
   const [store, setStore] = useState(() => safeLoad(storageKey));
@@ -540,7 +541,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   return <div className={'vd-app'+(dashboardOpen&&!quizStudioOpen?' vd-library-home':'')+((dashboardOpen||mode==='library')?' ls-dashboard':'')+(!dashboardOpen&&mode!=='library' ? (mode === 'reading' ? ' is-reading-view' : ' is-focus-view') : '')+(!dashboardOpen && ['study','sentence','review'].includes(mode) ? ' is-compact-card' : '')}>{linkedStatus&&<div role="status" style={{position:'fixed',top:12,left:'50%',transform:'translateX(-50%)',zIndex:9999,background:'#fffdf6',border:'1px solid #a6bdae',borderRadius:12,padding:'12px 16px',maxWidth:'90vw',color:'#345d51',boxShadow:'0 4px 18px #284a3422'}}>{linkedStatus} <button type="button" onClick={()=>setLinkedStatus('')}>閉じる</button></div>}
     <aside className="vd-sidebar" hidden={dashboardOpen||mode==='library'}>
       <Brand/>
-      <a className="vd-dashboard-nav" href="/?classroom=1">Classroom</a>
+      <a className="vd-dashboard-nav" href={"/?copeakVocabulary=direct&course="+encodeURIComponent(selection.courseId)+"&unit="+encodeURIComponent(selection.unitId)}>Classroom課題</a>
       <button className={'vd-dashboard-nav' + (dashboardOpen ? ' is-active' : '')}
         onClick={() => { resetCard(); setAutoplay(false); setDashboardOpen(true);setQuizStudioOpen(false); }}>
         <span aria-hidden="true">◉</span> ダッシュボード
@@ -551,7 +552,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     </aside>
     <main className="vd-main">
       <header className="vd-topbar">
-        <div className="vd-mobile-brand"><Brand/></div>{dashboardOpen&&!quizStudioOpen&&<a className="vd-home-classroom" href="/?classroom=1">Classroom</a>}{!dashboardOpen&&mode!=='library'&&<button className="vd-return-home" onClick={()=>{resetCard();setAutoplay(false);setDashboardOpen(true);}}>⌂ ホーム</button>}
+        <div className="vd-mobile-brand"><Brand/></div>{dashboardOpen&&!quizStudioOpen&&<a className="vd-home-classroom" href={"/?copeakVocabulary=direct&course="+encodeURIComponent(selection.courseId)+"&unit="+encodeURIComponent(selection.unitId)}>Classroom課題</a>}{!dashboardOpen&&mode!=='library'&&<button className="vd-return-home" onClick={()=>{resetCard();setAutoplay(false);setDashboardOpen(true);}}>⌂ ホーム</button>}
         <div className="vd-breadcrumb"><span>LEARNING SPACE</span><b>/</b><strong>{course.label}</strong></div>
 
       </header>

@@ -1,0 +1,3 @@
+export const CLASSROOM_ORIGIN='https://cc.pic-speak-story.com';
+export function assignmentMatchesUnit(a,course,unit){return !!course&&!!unit&&a?.course_id===course&&(a.unit_id===unit||(Array.isArray(a.unit_ids)&&a.unit_ids.includes(unit)));}
+export function createDirectClassroomTransport(host,nonce){const url=new URL('/vocadash-connect.html',CLASSROOM_ORIGIN);url.searchParams.set('nonce',nonce);const popup=host.open(url.href,'_blank');if(!popup)return null;return {accept:e=>e.origin===CLASSROOM_ORIGIN&&e.source===popup&&e.data?.nonce===nonce,send:d=>{if(!popup.closed)popup.postMessage({...d,nonce},CLASSROOM_ORIGIN);},closed:()=>popup.closed,close:()=>{if(!popup.closed)popup.close();}};}
