@@ -3,13 +3,13 @@ import {createPortal} from 'react-dom';
 import {playCorrectChime} from '../lib/missionCelebration.js';
 import {cancelModelSpeech} from '../lib/modelSpeech.js';
 import {playModelSpeech} from '../lib/modelSpeech.js';
-export default function MissionQuiz({item,question,challenge,retry,feedback,onCorrect,onWrong,onNext}){
- const [chosen,setChosen]=useState(null),[celebrate,setCelebrate]=useState(false);const locked=useRef(false),sound=useRef(null);
+export default function MissionQuiz({item,question,challenge,retry,feedback,onCorrect,onWrong,onNext,onAttempt}){
+ const [chosen,setChosen]=useState(null),[celebrate,setCelebrate]=useState(false);const locked=useRef(false),sound=useRef(null),shownAt=useRef(performance.now());
  useEffect(()=>()=>sound.current?.(),[]);
  useEffect(()=>{if(!celebrate)return;const id=setTimeout(()=>setCelebrate(false),1250);return()=>clearTimeout(id);},[celebrate]);
  const {prompt,options,instruction,cue,kind,lang,audio}=question,correct=feedback?.kind==='correct';const [heard,setHeard]=useState(false),[playing,setPlaying]=useState(false),[audioError,setAudioError]=useState(false);useEffect(()=>()=>cancelModelSpeech(),[]);
- function listen(){setAudioError(false);setPlaying(true);playModelSpeech(audio,{rate:.85,onStatus:s=>{if(s==='playing')setHeard(true);if(s==='idle'){setHeard(true);setPlaying(false);}if(s==='error'){setAudioError(true);setPlaying(false);}}});}
- function answer(x){if(locked.current||feedback||(audio&&!heard&&!audioError))return;cancelModelSpeech();locked.current=true;setChosen(x);if(x===question.correct){setCelebrate(true);sound.current=playCorrectChime(window);onCorrect();}else onWrong();}
+ function listen(){setAudioError(false);setPlaying(true);playModelSpeech(audio,{rate:.85,onStatus:s=>{if(s==='playing')setHeard(true);if(s==='idle'){setHeard(true);setPlaying(false);shownAt.current=performance.now();}if(s==='error'){setAudioError(true);setPlaying(false);}}});}
+ function answer(x){if(locked.current||feedback||(audio&&!heard&&!audioError))return;cancelModelSpeech();locked.current=true;setChosen(x);onAttempt?.({type:'quiz',correct:x===question.correct,kind:audioError?'ja-en':kind,responseMs:Math.max(0,performance.now()-shownAt.current)});if(x===question.correct){setCelebrate(true);sound.current=playCorrectChime(window);onCorrect();}else onWrong();}
  return <section className="vm-quiz" aria-label="語彙選択">
  {celebrate&&correct&&createPortal(<div className="vd-correct-overlay" role="status" aria-label="正解！"><div className="vd-correct-burst"><div className="vd-correct-halo"/><div className="vd-correct-rays"/>{Array.from({length:16},(_,i)=><i key={i} className="vd-correct-spark" style={{'--angle':i*22.5+'deg','--distance':(i%2?132:108)+'px','--spark-color':['#99e831','#f9cf43','#2dc77b','#fff'][i%4]}}/>)}<div className="vd-correct-medallion"><svg viewBox="0 0 100 100"><path d="M25 51 43 69 77 33" fill="none" stroke="white" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/></svg></div><div className="vd-correct-caption">正解！</div><div className="vd-correct-sub">EXCELLENT!</div></div></div>,document.body)}
  <header className="vm-quiz-head"><div><div className="vm-step-caption"><span>STEP 01</span><em>/</em> VOCABULARY CHALLENGE</div><h2><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 6C10 2 4 3 2 5v18c4-3 8-3 12 0 4-3 8-3 12 0V5c-2-2-8-3-12 1Z M14 6v17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>{question.title}</h2></div><b>⚡ Challenge {challenge}/4{retry?' · 再挑戦':''}</b></header><div className="vm-quiz-body">
