@@ -45,7 +45,7 @@ function Dialog({title,onClose,children,journey=false,lang='ja',route=false,subt
 }
 
 // Original scalable illustrations; no bitmap UI or external dependencies.
-function RouteArt({kind=0}){
+export function RouteArt({kind=0}){
  const id=React.useId().replace(/:/g,'');
  const g='url(#'+id+'g)', gold='url(#'+id+'a)';
  return <svg className="lh-route-art" aria-hidden="true" viewBox="0 0 100 78" fill="none"><defs><linearGradient id={id+'g'} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b2c78b"/><stop offset="1" stopColor="#42633e"/></linearGradient><linearGradient id={id+'a'} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ffe6a0"/><stop offset="1" stopColor="#b77331"/></linearGradient></defs><ellipse cx="50" cy="68" rx="38" ry="5" fill="#785227" opacity=".14"/><circle cx="49" cy="35" r="31" fill="#f4dca4" opacity=".26"/>{kind===0?<><circle cx="29" cy="22" r="9" fill="#f6d17e"/><path d="M8 65 36 24 55 65Z" fill="#a0b680"/><path d="m30 65 31-49 34 49Z" fill={g}/><path d="m48 36 13-20 14 22-13-7-7 7Z" fill="#f7edcf"/><path d="M61 17V5l17 5-17 6" stroke="#9b622e" strokeWidth="2" fill="#c47e37"/></>:kind===1?<><path d="M11 29 50 13 89 29 50 47Z" fill="#425b47" stroke="#314838" strokeWidth="2"/><path d="M28 38v15q22 16 44 0V38L50 47Z" fill={g}/><path d="M87 31v21" stroke="#bd8538" strokeWidth="3"/><circle cx="87" cy="54" r="4" fill={gold}/><rect x="25" y="59" width="47" height="11" rx="5" fill="#f3e1ad" stroke="#a57c48"/><path d="M48 59v11" stroke="#c27142" strokeWidth="5"/></>:kind===2?<><path d="m31 7 15 27H34L20 7Zm38 0L54 34h12L80 7Z" fill="#b86b48"/><circle cx="50" cy="47" r="24" fill={gold} stroke="#a56b32" strokeWidth="2"/><circle cx="50" cy="47" r="18" stroke="#fff0b6" strokeWidth="2"/><path d="m50 32 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#fff2b7"/></>:kind===3?<><rect x="18" y="54" width="64" height="13" rx="3" fill="#9f6547"/><rect x="25" y="43" width="54" height="12" rx="3" fill="#e9cc94"/><rect x="16" y="32" width="63" height="12" rx="3" fill={g}/><path d="M50 33Q49 12 32 9Q31 26 50 33Q56 10 80 8Q77 28 50 33Z" fill={g}/><path d="M50 33 63 16" stroke="#42633e" strokeWidth="2"/></>:kind===4?<><path d="M50 24Q32 13 12 20l5 42q19-7 33 2 14-9 33-2l5-42Q68 13 50 24Z" fill="#fff3d3" stroke="#b58a48" strokeWidth="2"/><path d="M50 24v40" stroke="#bc9a5a"/><text x="21" y="46" fontSize="19" fontFamily="Georgia" fontWeight="700" fill="#506d43">Aa</text><path d="M60 58Q63 29 88 12Q90 39 60 58Z" fill={gold}/><path d="m60 58 20-34" stroke="#9b622e" strokeWidth="2"/></>:kind===5?<><rect x="18" y="39" width="64" height="28" rx="2" fill="#e4c387"/><path d="M13 39 50 13 87 39Z" fill="#b77b46"/><rect x="43" y="42" width="14" height="25" fill="#6b8860"/><circle cx="50" cy="30" r="7" fill="#fff4d5" stroke="#906b3e"/><path d="M50 26v4l3 2" stroke="#906b3e" strokeWidth="1.5"/><path d="M25 47h10v10H25Zm40 0h10v10H65Z" fill="#fdf2ce" stroke="#ad8e62"/><path d="M50 13V4l14 4-14 5" fill="#d39a45"/></>:kind===6?<><rect x="17" y="49" width="15" height="17" rx="2" fill="#a6bb81"/><rect x="41" y="34" width="15" height="32" rx="2" fill="#7e9c60"/><rect x="65" y="20" width="15" height="46" rx="2" fill={g}/><path d="M14 37Q45 35 83 7m-15 2 15-2-3 15" stroke="#bc8035" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></>:kind===7?<><circle cx="50" cy="40" r="26" fill="#e6edd5" stroke="#658455" strokeWidth="2"/><circle cx="50" cy="40" r="17" stroke="#658455" strokeWidth="4"/><circle cx="50" cy="40" r="7" fill="#658455"/><path d="m50 40 26-26m-3 12 3-12-12 3" stroke="#be8b43" strokeWidth="4" strokeLinecap="round"/></>:kind===8?<><path d="M28 31a23 23 0 0 1 41-9l5 8m-11-1 11 1 1-12M72 48a23 23 0 0 1-41 9l-5-8m11 1-11-1-1 12" stroke="#68854f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></>:<><path d="m50 10 31 17v32L50 76 19 59V27Z" fill="#f4e3b8" stroke="#96723e" strokeWidth="2"/><path d="m19 27 31 17 31-17M50 44v32" stroke="#96723e" strokeWidth="2"/>{[[50,26],[32,42],[37,54],[65,44],[69,57]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="#725334"/>)}</>}</svg>;
@@ -68,7 +68,7 @@ function getMascotSprites(){
  }).catch(e=>{mascotSprites=null;throw e;});return mascotSprites;
 }
 function JourneyMascot({id,className=''}){const c=battleCharacter(id),[src,setSrc]=useState(null);useEffect(()=>{let active=true;setSrc(null);if(c)getMascotSprites().then(all=>{if(active)setSrc(all[c.index]);}).catch(()=>{});return()=>{active=false;};},[id]);return c?(src?<img alt="" draggable="false" className={'lh-journey-mascot lh-mascot-cutout '+className} src={src}/>:<span aria-hidden="true" className={'lh-journey-mascot lh-mascot-fallback '+className} style={{backgroundPosition:characterPosition(c.index)}}/>):null;}
-function JourneyScene({kind}){
+export function JourneyScene({kind}){
  return <span className={'lh-journey-scene lh-scene-'+kind} aria-hidden="true">
  <svg className="lh-scene-backdrop" viewBox="0 0 240 124" preserveAspectRatio="xMidYMid slice" fill="none">
  <circle cx="40" cy="24" r="17" fill="white" opacity=".6"/>
@@ -87,7 +87,7 @@ function JourneyScene({kind}){
  {kind===7&&<span className="lh-scene-spell"><b>A</b><b>B</b><b>C</b></span>}
  </span>;
 }
-const missions=[
+export const missions=[
  ['CEFR・レベル別','A1–C2','Aa','オリジナル全語彙 · 入門から上級','cyan'],
  ['学年・入試','LEVEL','↗','中学 → 高校 → 大学受験','cyan'],
  ['英検対策','EXAM','◎','英検・級別対策','violet'],
