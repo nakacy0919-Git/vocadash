@@ -6,16 +6,16 @@ import {playModelSpeech,cancelModelSpeech} from '../lib/modelSpeech.js';
 import {createPowerOnMissionSpeech,readMicStyle,saveMicStyle} from '../lib/powerOnMissionSpeech.js';
 import './MissionReading.css';
 const initialStatus='マイクを押して音読を開始してください。';
-export default function MissionReading({item,challenge,retry,onBusy,onPass,passPercent=100,required=true}){
+export default function MissionReading({item,challenge,retry,onBusy,onPass,onScore,passPercent=100,required=true}){
  const [phase,setPhase]=useState('idle'),[result,setResult]=useState(null),[status,setStatus]=useState(initialStatus),[model,setModel]=useState(false),[transcript,setTranscript]=useState(''),[micStyle,setMicStyle]=useState(()=>readMicStyle(window));
- const control=useRef(null),alive=useRef(false),passTimer=useRef(null),passed=useRef(false),callbacks=useRef({onBusy,onPass});callbacks.current={onBusy,onPass};
+ const control=useRef(null),alive=useRef(false),passTimer=useRef(null),passed=useRef(false),callbacks=useRef({onBusy,onPass,onScore});callbacks.current={onBusy,onPass,onScore};
  useEffect(()=>{
   alive.current=true;passed.current=false;
   const controller=createPowerOnMissionSpeech({host:window,item:{id:item.id,sentence:item.sentence},style:micStyle,calculate:scoreReading,threshold:readingThreshold(passPercent),
    onPhase:p=>{if(!alive.current)return;setPhase(p);callbacks.current.onBusy(p!=='idle');},
    onText:text=>{if(alive.current)setTranscript(text);},
    onStatus:message=>{if(alive.current)setStatus(message);},
-   onFinal:text=>{if(!alive.current||passed.current)return;const raw=missionReadingResult(item.sentence,text,passPercent),ok=raw.passed;setResult(raw);if(required&&ok){passed.current=true;setPhase('passed');callbacks.current.onBusy(true);setStatus(raw.percent+'% CLEAR！ 次の問題へ進みます。');passTimer.current=setTimeout(()=>{if(alive.current){callbacks.current.onBusy(false);callbacks.current.onPass(raw);}},1600);}else setStatus(required?'マイクを押して、もう一度音読しましょう。':'音読結果を記録して次へ進むか、再度音読できます。');}
+   onFinal:text=>{if(!alive.current||passed.current)return;const raw=missionReadingResult(item.sentence,text,passPercent),ok=raw.passed;setResult(raw);callbacks.current.onScore?.(raw.percent);if(required&&ok){passed.current=true;setPhase('passed');callbacks.current.onBusy(true);setStatus(raw.percent+'% CLEAR！ 次の問題へ進みます。');passTimer.current=setTimeout(()=>{if(alive.current){callbacks.current.onBusy(false);callbacks.current.onPass(raw);}},1600);}else setStatus(required?'マイクを押して、もう一度音読しましょう。':'音読結果を記録して次へ進むか、再度音読できます。');}
   });control.current=controller;
   const hidden=()=>{if(document.hidden&&!passed.current&&controller.getPhase()!=='idle')controller.cancel();};document.addEventListener('visibilitychange',hidden);
   return()=>{document.removeEventListener('visibilitychange',hidden);alive.current=false;clearTimeout(passTimer.current);controller.dispose();control.current=null;cancelModelSpeech();callbacks.current.onBusy(false);};
