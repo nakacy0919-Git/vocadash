@@ -23,3 +23,5 @@
 @keyframes vd-celebration-rays{from{transform:scale(.5) rotate(-15deg);opacity:.25}to{transform:scale(1.12) rotate(15deg);opacity:.8}}
 @keyframes vd-celebration-spark{0%{transform:rotate(var(--angle)) translateX(45px) scale(.3);opacity:0}24%{opacity:1}100%{transform:rotate(var(--angle)) translateX(var(--distance)) rotate(95deg) scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.vd-correct-overlay{animation:none}.vd-correct-burst,.vd-correct-rays,.vd-correct-medallion path{animation:none}.vd-correct-medallion path{stroke-dashoffset:0}.vd-correct-spark,.vd-correct-rays{display:none}}
+
+.vm-course-shell .vm-ja-options button strong{font-size:clamp(15px,1.8vw,24px);font-weight:700;line-height:1.45;white-space:normal}.vm-listen{display:grid;justify-items:center;gap:6px;margin:12px auto;font-size:13px;color:#416753}.vm-shell .vm-listen button{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,#95e849,#078849);color:#fff;border:4px solid #e5fbd9;box-shadow:0 3px 12px #25984b44;margin:0}.vm-listen p{margin:4px 0;font-weight:700;color:#765519}
