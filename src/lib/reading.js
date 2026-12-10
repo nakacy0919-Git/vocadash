@@ -62,10 +62,12 @@ export function scoreReading(targetText, transcript) {
     }
   }
   const matchedTarget = new Set(), matchedSpoken = new Set();
+  const exactTargetTokens=new Set();
   let i=m, j=n, insertions=0, deletions=0, substitutions=0;
   while (i>0 || j>0) {
     if (i>0 && j>0 && A[i-1] === B[j-1] && dp[i][j] === dp[i-1][j-1]) {
       matchedTarget.add(target.indices[i-1]);
+      exactTargetTokens.add(i-1);
       matchedSpoken.add(spoken.indices[j-1]);
       i--; j--;
     } else if (i>0 && j>0 && dp[i][j] === dp[i-1][j-1]+1) {
@@ -85,6 +87,7 @@ export function scoreReading(targetText, transcript) {
     matchCount:matchedTokenCount,targetCount:m,
     transcript:String(transcript||''),
     wordMatches:spoken.original.map((value,k)=>({value,matched:matchedSpoken.has(k)})),
+    targetWordMatches:target.original.map((value,k)=>({value,matched:target.indices.every((idx,tokenIndex)=>idx!==k||exactTargetTokens.has(tokenIndex))})),
     missedWords:target.original.filter((value,k)=>!matchedTarget.has(k)),
     extraWords:spoken.original.filter((value,k)=>!matchedSpoken.has(k)),
     recognizedCount:n,editDistance:distance,insertions,deletions,substitutions
