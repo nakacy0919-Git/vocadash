@@ -14,3 +14,17 @@ export function buildMissionQuestion(item,words,round,mode='mixed',shuffle=x=>x)
  if(round===4)return {...fallback,kind:'listening',title:'リスニングチャレンジ',instruction:'音声を聞いて、聞こえた英単語を選びましょう',cue:'',prompt:'',audio:item.word};
  return fallback;
 }
+
+// Personal course adaptive formats: no sentence ordering, typing or extra submit action.
+function spellingQuestion(item,shuffle){const word=item.word;if(!/^[a-z]{4,24}$/i.test(word))return null;const at=Math.max(1,Math.min(word.length-2,Math.floor(word.length/2)));const correct=word[at],letters=shuffle([...new Set([correct,...'aeioubcdfghjklmnprstvwxyz'.split('').map(x=>correct===correct.toUpperCase()?x.toUpperCase():x)])].filter(x=>x!==correct)).slice(0,3);return {kind:'spelling',title:'スペリングチャレンジ',instruction:'抜けている文字を選びましょう',cue:item.meaning,prompt:word.slice(0,at)+' □ '+word.slice(at+1),correct,options:shuffle([correct,...letters]),lang:'en'};}
+export function buildAdaptiveQuestion(item,words,round,record,retry,shuffle=x=>x,mode='smart'){
+ const index=Array.from(String(item.id)).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
+ const meaning=()=>{const x=buildMissionQuestion(item,words,2,'mixed',shuffle);return {...x,image:x.kind==='en-ja'&&!!item.image};};
+ if(round===1)return meaning();
+ if(round===2&&!retry)return buildMissionQuestion(item,words,1,'mixed',shuffle);
+ const options=[()=>buildMissionQuestion(item,words,3,'mixed',shuffle),()=>buildMissionQuestion(item,words,4,'mixed',shuffle),()=>spellingQuestion(item,shuffle)||buildMissionQuestion(item,words,1,'mixed',shuffle),()=>buildMissionQuestion(item,words,1,'mixed',shuffle)];
+ const kinds=['translation','listening-choice','spelling','cloze'],stats=record?.memory?.skillStats||{};
+ let i=(index+round)%options.length;
+ if(mode==='smart'&&(round>=3||retry)){const weak=kinds.map((k,n)=>({n,s:stats[k]})).filter(x=>x.s?.attempts>=1&&x.s.correct/x.s.attempts<.8).sort((a,b)=>a.s.correct/a.s.attempts-b.s.correct/b.s.attempts);if(weak.length)i=weak[0].n;if(retry)i=(i+1)%options.length;}
+ return options[i]();
+}
