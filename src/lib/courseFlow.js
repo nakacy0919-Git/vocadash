@@ -16,6 +16,6 @@ export function needsReading(mode,round,record,retry=false){
  const evidence=record?.courseMission?.evidence||[];
  return retry||record?.memory?.lastGrade===1||evidence.some(x=>x&&(x.attempts>x.correct||(Number.isFinite(x.reading)&&x.reading<80)||(Number.isFinite(x.responseMs)&&x.responseMs>20000)));
 }
-export function readLearningMode(storage){try{const mode=storage.getItem('vd-course-learning-mode');if(LEARNING_MODES.includes(mode))return mode;}catch{}return 'smart';}
-export function saveLearningMode(storage,mode){if(LEARNING_MODES.includes(mode))try{storage.setItem('vd-course-learning-mode',mode);}catch{}}
+export function readLearningMode(storage,unit=''){try{const mode=storage.getItem('vd-course-learning-mode:'+unit);if(LEARNING_MODES.includes(mode))return mode;}catch{}return 'smart';}
+export function saveLearningMode(storage,mode,unit=''){if(LEARNING_MODES.includes(mode))try{storage.setItem('vd-course-learning-mode:'+unit,mode);}catch{}}
 export function stableWordIndex(id){return Array.from(String(id)).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);}

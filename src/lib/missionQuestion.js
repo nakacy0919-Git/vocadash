@@ -19,7 +19,7 @@ export function buildMissionQuestion(item,words,round,mode='mixed',shuffle=x=>x)
 function spellingQuestion(item,shuffle){const word=item.word;if(!/^[a-z]{4,24}$/i.test(word))return null;const at=Math.max(1,Math.min(word.length-2,Math.floor(word.length/2)));const correct=word[at],letters=shuffle([...new Set([correct,...'aeioubcdfghjklmnprstvwxyz'.split('').map(x=>correct===correct.toUpperCase()?x.toUpperCase():x)])].filter(x=>x!==correct)).slice(0,3);return {kind:'spelling',title:'スペリングチャレンジ',instruction:'抜けている文字を選びましょう',cue:item.meaning,prompt:word.slice(0,at)+' □ '+word.slice(at+1),correct,options:shuffle([correct,...letters]),lang:'en'};}
 export function buildAdaptiveQuestion(item,words,round,record,retry,shuffle=x=>x,mode='smart'){
  const index=Array.from(String(item.id)).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
- const meaning=()=>{const x=buildMissionQuestion(item,words,2,'mixed',shuffle);return {...x,image:x.kind==='en-ja'&&!!item.image};};
+ const meaning=()=>{const x=buildMissionQuestion(item,words,2,'mixed',shuffle);return {...x,image:x.kind==='en-ja'&&!!item.image,model:x.kind==='en-ja'?item.word:null};};
  if(round===1)return meaning();
  if(round===2&&!retry)return buildMissionQuestion(item,words,1,'mixed',shuffle);
  const options=[()=>buildMissionQuestion(item,words,3,'mixed',shuffle),()=>buildMissionQuestion(item,words,4,'mixed',shuffle),()=>spellingQuestion(item,shuffle)||buildMissionQuestion(item,words,1,'mixed',shuffle),()=>buildMissionQuestion(item,words,1,'mixed',shuffle)];
