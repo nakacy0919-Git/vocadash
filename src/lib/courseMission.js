@@ -20,7 +20,7 @@ export async function missionVersion(words){
 }
 export function exactReading(target,spoken){const r=scoreReading(target,spoken);return {percent:r.editDistance===0&&r.targetCount>0?100:Math.min(99,r.percent),passed:r.editDistance===0&&r.targetCount>0};}
 export const CHALLENGE_ROUNDS=4;
-export const CHALLENGE_GAPS=[0,1,3,7].map(d=>d*86400000);
+export const CHALLENGE_GAPS=[0,8,16,24].map(h=>h*3600000);
 export function validMark(n){return n===0||[1,3,5,7,9,11,13,15].includes(n);}
 export function meaningRounds(n){return validMark(n)?Math.floor((n+3)/4):0;}
 export function readingRounds(n){return validMark(n)?Math.floor((n+1)/4):0;}
