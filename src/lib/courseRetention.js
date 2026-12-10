@@ -18,16 +18,25 @@ export function courseEvidence(record,sentence,round,event){
 }
 export function courseRetention(record){
  const e=record?.courseMission?.evidence;if(!Array.isArray(e)||!e.some(Boolean))return null;
- let vocabulary=0,speed=0,reading=0,rounds=0,planned=4;
+ let vocabulary=0,speed=0,reading=0,rounds=0;
  for(let i=0;i<4;i++){const x=e[i];if(!x)continue;
   if(x.attempts>0){vocabulary+=clamp((x.correct||0)/x.attempts*100);if(x.lastCorrect&&valid(x.responseMs))speed+=clamp((speedLimit[x.kind]||20000)/Math.max(1,x.responseMs)*100);}
-  if(x.completed){rounds++;if(x.readingOmitted)planned--;else if(valid(x.reading))reading+=clamp(x.reading/80*100);}
+  if(x.completed){rounds++;if(!x.readingOmitted&&valid(x.reading))reading+=clamp(x.reading/80*100);}
  }
- // 60% accuracy, 10% speed, 15% reading, 15% completed spaced rounds.
+ // 40% accuracy, 10% speed, 35% measured reading, 15% completed spaced rounds.
+ // All modes share four reading opportunities; omissions never shrink the denominator.
  // Reading saturates at 80%: perfect speech is not a prerequisite for mastery.
- const readingIndex=planned>0?reading/planned:0;
- const percent=Math.round(.60*vocabulary/4+.10*speed/4+.15*readingIndex+.15*rounds*25);
+ const readingIndex=reading/4;
+ const percent=Math.round(.40*vocabulary/4+.10*speed/4+.35*readingIndex+.15*rounds*25);
  return {percent:Math.min(rounds===4?100:99,percent),rounds,vocabulary:vocabulary/4,speed:speed/4,reading:readingIndex};
 }
 export function courseAverage(words,records){const values=words.map(w=>courseRetention(records[w.id])?.percent??0);return values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):0;}
+// Activity coverage is distinct from round completion and estimated retention.
+export function courseProgress(record){
+ const m=record?.courseMission,e=Array.isArray(m?.evidence)?m.evidence.slice(0,4):[];
+ const rounds=Math.max(readingRounds(m?.mark||0),e.filter(x=>x?.completed).length);
+ const measured=e.filter(x=>x?.completed&&!x.readingOmitted&&valid(x.reading)).length;
+ return Math.round(clamp((65*rounds+35*measured)/4));
+}
+export function courseProgressAverage(words,records){return words.length?Math.round(words.reduce((sum,w)=>sum+courseProgress(records[w.id]),0)/words.length):0;}
 export function readingMayAdvance(required,result){return !required||!!result?.passed;}

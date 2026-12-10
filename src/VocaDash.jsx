@@ -23,7 +23,7 @@ import {categoryUnit,categoryCourse} from './lib/category.js';
 const findVocabulary=(...args)=>import('./lib/vocabularyLookup.js').then(m=>m.findVocabulary(...args));
 const searchVocabulary=(...args)=>import('./lib/vocabularyLookup.js').then(m=>m.searchVocabulary(...args));
 import {missionWords,missionCounts,readingRounds} from './lib/courseMission.js';
-import {courseEvidence,courseAverage} from './lib/courseRetention.js';
+import {courseEvidence,courseAverage,courseProgressAverage} from './lib/courseRetention.js';
 import { saveReadingProgress, READING_SCORE_VERSION } from './lib/reading';
 
 import {draftCourseLoader} from './lib/draftCourse.js';
@@ -569,7 +569,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
             allDue={Object.values(store.records).filter(r=>isDue(r)).length} readingPassed={readingPassed}
             questionCount={store.settings.questionCount} loading={loading} error={error} onRetry={retry}
             onExplore={exploreFromHome} onLookup={resolveVocabulary} onSpeak={speak} onDash={launchDash} externalCategory={homeCategory} onCategoryConsumed={()=>setHomeCategory(null)} unitAvailable={(c,u)=>Boolean(unitLoader(c,u))}
-            progress={<><ProgressMedallion value={missionStats.total?Math.floor(missionStats.complete/missionStats.total*100):0} title="コース学習進捗" detail="単語ごとの4回の練習" variant="mastery"/><ProgressMedallion value={courseAverage(missionEligible,store.records)} title="コース定着度（推定）" detail="正誤・速度・音読・復習" variant="mastery"/><ProgressMedallion value={masteryPercent} title="長期記憶の推定定着率" detail="MASTERED" variant="mastery"/><ProgressMedallion value={readingPercent} title="通常音読の合格率" detail="READING" variant="reading"/></>}/>
+            progress={<><ProgressMedallion value={courseProgressAverage(missionEligible,store.records)} title="コース学習充実度" detail="ラウンド完了・実際の音読" variant="mastery"/><ProgressMedallion value={courseAverage(missionEligible,store.records)} title="コース定着度（推定）" detail="正誤・速度・音読の質・復習" variant="mastery"/><ProgressMedallion value={masteryPercent} title="長期記憶の推定定着率" detail="MASTERED" variant="mastery"/><ProgressMedallion value={readingPercent} title="通常音読の合格率" detail="READING" variant="reading"/></>}/>
         ) : mode==='library' ? <CourseLibrary key={selection.courseId+':'+selection.unitId} words={loadedKey===selection.courseId+':'+selection.unitId?words:[]} records={store.records} title={course.label+' / '+unit.label} loading={loading||loadedKey!==selection.courseId+':'+selection.unitId} error={error} onRetry={retry} page={libraryPage} onPage={setLibraryPage} cardDensity={libraryDensity} onCardDensity={setLibraryDensity} sound={store.settings.sound} onSpeak={speak} onExplore={openUniverse} onHome={()=>{resetCard();setDashboardOpen(true);}} onStudy={word=>jumpTo(word,'study')} onSentence={word=>jumpTo(word,'sentence')} onMode={startMode} onMission={ids=>{startMode('fast');setMissionScope(ids);setReturnToLibrary(true);}}/> : (
           <>
         <div className="vd-mobile-course"><label htmlFor="vd-course">教材</label><select id="vd-course" value={course.id} onChange={e => selectCourse(e.target.value)}>{CATALOG.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</select></div>

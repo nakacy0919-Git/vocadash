@@ -12,7 +12,8 @@ export function nextBatchWord(order,marks,reviewAt,now,batch=false){
 export function needsReading(mode,round,record,retry=false){
  if(mode==='mastery')return true;
  if(round===4)return true;
- if(mode==='quick'||round<3)return false;
+ if(mode==='quick'||round<2)return false;
+ if(mode==='smart'&&round===3)return true;
  const evidence=record?.courseMission?.evidence||[];
  return retry||record?.memory?.lastGrade===1||evidence.some(x=>x&&(x.attempts>x.correct||(Number.isFinite(x.reading)&&x.reading<80)||(Number.isFinite(x.responseMs)&&x.responseMs>20000)));
 }
