@@ -1,6 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import './LearningSpace.css';
 import './LibraryHome.css';
+import {hasClassroomLink} from '../lib/directClassroom.js';
 import './LearnJourneyModern.css';
 import {battleCharacter,characterPosition} from '../lib/battleCharacters.js';
 import {removePortraitBackdrop} from '../lib/journeyPortrait.js';
@@ -134,7 +135,7 @@ export default function LearningSpace({catalog,selection,onStart,onResume,onLibr
  {Array.from({length:38},(_,i)=>{const x=(i*73.173+9)%100,y=(i*39.617+7)%92;return <span key={i} className={'lh-star'+(i%7===0?' lh-star-cross':'')} style={{'--x':x+'%','--y':y+'%','--s':(i%7===0?7:1.6+(i%4)*.85)+'px','--delay':(-i*.81)+'s','--period':(3.4+(i%6)*.65)+'s','--drift':((i%5)-2)*8+'px'}}/>})}
  {[{x:12,y:11,delay:-1,period:12},{x:52,y:4,delay:-7,period:17},{x:80,y:20,delay:-13,period:23}].map((s,i)=><span className="lh-meteor" key={i} style={{'--mx':s.x+'%','--my':s.y+'%','--md':s.delay+'s','--mp':s.period+'s'}}/>)}
  </div>
- <header className="lh-toolbar"><a href="/?classroom=1">Classroom</a><div className="lh-language" aria-label="Language"><button aria-pressed={lang==='ja'} onClick={()=>switchLang('ja')}>日本語</button><button aria-pressed={lang==='en'} onClick={()=>switchLang('en')}>EN</button></div><button className="lh-settings" aria-label={t('設定','Settings')} onClick={onSettings}>⚙</button></header>
+ <header className="lh-toolbar"><a className="lh-classroom-entry" href={"/?copeakVocabulary=direct&course="+encodeURIComponent(selection.courseId)+"&unit="+encodeURIComponent(selection.unitId)}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6l6 3 6-3v-6m4-2v7" strokeLinecap="round" strokeLinejoin="round"/></svg><span>Classroom <small>{t("学校の課題","School assignments")}</small></span>{hasClassroomLink(window.localStorage)&&<i aria-label={t("接続履歴あり","Previously connected")}>✓</i>}</a><div className="lh-language" aria-label="Language"><button aria-pressed={lang==='ja'} onClick={()=>switchLang('ja')}>日本語</button><button aria-pressed={lang==='en'} onClick={()=>switchLang('en')}>EN</button></div><button className="lh-settings" aria-label={t('設定','Settings')} onClick={onSettings}>⚙</button></header>
  <div className="lh-center">
  <div className="lh-brand-row"><div className="lh-wordmark"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none"><path d="M24 38c-6-5-13-7-21-5V12c8-2 15 0 21 5 6-5 13-7 21-5v21c-8-2-15 0-21 5Zm0 0V17" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/><path d="M24 13C24 6 29 3 37 2c-1 7-5 11-13 11ZM23 13C15 13 11 9 10 4c7 0 12 3 13 9Z" fill="#69845b"/></svg><h1>VocaDash</h1></div><div className="lh-floating-orb" aria-hidden="true"><Orb/></div></div>
  <p className="lh-tagline">Your everyday English companion.</p>
