@@ -10,7 +10,7 @@ export default function MissionReading({item,challenge,retry,onBusy,onPass,passP
  const control=useRef(null),alive=useRef(false),passTimer=useRef(null),passed=useRef(false),callbacks=useRef({onBusy,onPass});callbacks.current={onBusy,onPass};
  useEffect(()=>{
   alive.current=true;passed.current=false;
-  const controller=createPowerOnMissionSpeech({host:window,item:{id:item.id,sentence:item.sentence},style:micStyle,calculate:scoreReading,
+  const controller=createPowerOnMissionSpeech({host:window,item:{id:item.id,sentence:item.sentence},style:micStyle,calculate:scoreReading,threshold:readingThreshold(passPercent),
    onPhase:p=>{if(!alive.current)return;setPhase(p);callbacks.current.onBusy(p!=='idle');},
    onText:text=>{if(alive.current)setTranscript(text);},
    onStatus:message=>{if(alive.current)setStatus(message);},

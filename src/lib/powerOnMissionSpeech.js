@@ -4,7 +4,7 @@ const KEY='vd_mission_mic_style_v1';
 export function readMicStyle(host){try{const v=host.localStorage?.getItem(KEY);if(v==='natural'||v==='normal')return v;}catch{}return appleMobile(host.navigator)?'natural':'normal';}
 export function saveMicStyle(host,style){try{host.localStorage?.setItem(KEY,style);}catch{}}
 // Adapt PowerOn's automatic natural-end score to VocaDash's explicit end-button UX.
-export function createPowerOnMissionSpeech({host,item,style,calculate,onPhase,onText,onStatus,onFinal}){
+export function createPowerOnMissionSpeech({host,item,style,calculate,threshold=100,onPhase,onText,onStatus,onFinal}){
  let phase='idle',controller,disposed=false,starting=false,resetting=false,stopRequested=false,pending='',timer=null;
  const setPhase=p=>{phase=p;onPhase(p);};
  const clear=()=>{if(timer!==null){host.clearTimeout(timer);timer=null;}};
@@ -12,7 +12,7 @@ export function createPowerOnMissionSpeech({host,item,style,calculate,onPhase,on
  const arm=ms=>{clear();timer=host.setTimeout(()=>reset('文字起こしの応答がありません。マイクを押して再挑戦するか、認識方式を変更してください。'),ms);};
  const deliver=()=>{const text=pending;pending='';clear();setPhase('idle');if(text){onText(text);onFinal(text);}};
  const create=style==='natural'?createNaturalReadingController:createReadingSpeechController;
- controller=create({host,calculate,getThreshold:()=>100,onChange:view=>{
+ controller=create({host,calculate,getThreshold:()=>threshold,onChange:view=>{
   if(disposed||resetting||(starting&&view.phase==='idle'))return;
   onText(view.transcript||'');onStatus(view.status||'');
   if(view.phase==='idle'){clear();setPhase('idle');}
