@@ -14,7 +14,14 @@ const levels=['all','A1','A2','B1','B2','C1','C2'];
 const posList=[['all','全品詞'],['noun','名詞'],['verb','動詞'],['adjective','形容詞'],['adverb','副詞'],['phrase','熟語・句'],['other','その他']];
 const fmt={'ja-en':'日本語 → 英語','en-ja':'英語 → 日本語',spelling:'スペリング',definition:'英英定義',cloze:'例文穴埋め'};
 
-export default function VocaBattle({records,onClose,onFeedback,sound=true}){
+import FaceToFaceBattle from './FaceToFaceBattle.jsx';
+export default function VocaBattle(props){
+ const [mode,setMode]=useState(null);
+ if(mode==='local')return <FaceToFaceBattle records={props.records} onClose={()=>setMode(null)}/>;
+ if(mode==='online')return <OnlineVocaBattle {...props} onClose={()=>setMode(null)}/>;
+ return <section className="ftf-mode-select" aria-label="対戦モード"><small>VOCADASH / PLAY TOGETHER</small><h2>みんなで対戦</h2><p>遊び方を選んでください。</p><button onClick={()=>setMode('local')}><strong>対面チャレンジ</strong><small>1台のiPad・2人で向かい合って学習</small></button><button onClick={()=>setMode('online')}><strong>オンライン対戦</strong><small>2〜6人・別々の端末で対戦</small></button><button className="ftf-menu-back" onClick={props.onClose}>← 戻る</button></section>;
+}
+function OnlineVocaBattle({records,onClose,onFeedback,sound=true}){
  const [characterId,setCharacterId]=useState(''),[code,setCode]=useState(''),[level,setLevel]=useState('B1'),[topic,setTopic]=useState('all'),[pos,setPos]=useState('all'),[count,setCount]=useState(10),[view,setView]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[host,setHost]=useState(false),[pending,setPending]=useState(null),[remaining,setRemaining]=useState(0),[copied,setCopied]=useState(false),[connectingStage,setConnectingStage]=useState('');
  const [setupStep,setSetupStep]=useState('character'),[categoryTab,setCategoryTab]=useState('level'),[chosenCategory,setChosenCategory]=useState(null);
  const kind='mixed';
