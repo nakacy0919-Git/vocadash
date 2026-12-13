@@ -451,3 +451,6 @@ button.rs-example-thumb:focus-visible{outline:2px solid #577847;outline-offset:2
 .vs-gallery-label{text-align:center;font:600 13px/1.4 system-ui;overflow-wrap:anywhere}
 .vs-gallery-label small{display:block;font-weight:400;margin-top:3px}
 .vs-image-preview:has(.vs-gallery){max-height:calc(100svh - 20px);overflow:auto}
+
+/* Compact grade selection for the same desktop and pocket readers. */
+.vs-smart-exam{grid-template-columns:repeat(4,minmax(0,1fr))}.vs-smart-exam button{min-height:88px;padding:8px 4px;gap:3px}.vs-smart-exam button i{font-size:25px}.vs-smart-exam button strong{font-size:clamp(12px,1.6vw,18px)}@media(max-width:700px){.vs-smart-exam{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-smart-exam button{min-height:75px}.vs-smart-exam button strong{font-size:15px}}

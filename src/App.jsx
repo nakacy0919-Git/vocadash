@@ -17,12 +17,12 @@ import PlayAdvanced from './pages/PlayAdvanced';
 const COURSE_MAP = {
   regular: '第1回 定期対策 KICK OFF',
   regular2: '第2回 定期対策 KICK OFF',
-  eiken_pre2: '英検 準2級',
-  eiken_2: '英検 2級',
-  eiken_pre1: '英検 準1級',
-  eiken_1: '英検 1級',
+  eiken_pre2: '検定準二級',
+  eiken_2: '検定二級',
+  eiken_pre1: '検定準一級',
+  eiken_1: '検定一級',
   reading: '業後補習用（長文読解）',
-  eiken1_master: '英検1級 マスター',
+  eiken1_master: '検定一級 マスター',
 };
 
 function App() {
@@ -262,7 +262,7 @@ function App() {
       {/* ▼ 変更：形容詞・名詞・句動詞のボタンをすべて有効化！ */}
       {appState === 'eiken1_master_select' && (
         <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6 text-gray-800">
-          <h2 className="text-2xl font-bold mb-6 text-purple-600">英検1級マスター - 品詞選択</h2>
+          <h2 className="text-2xl font-bold mb-6 text-purple-600">検定一級マスター - 品詞選択</h2>
           <div className="flex flex-col gap-4 w-full max-w-md">
             <button onClick={() => onSelectEiken1Master('verb')} className="bg-white border-2 border-purple-500 text-purple-600 font-bold py-4 rounded-xl shadow-sm hover:bg-purple-50 transition">
               動詞 (100語)

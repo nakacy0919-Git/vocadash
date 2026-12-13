@@ -1,10 +1,21 @@
-import {CATEGORY_WORDS} from './category.js';
+import {CATEGORY_WORDS,CATEGORY_PLAN} from './category.js';
+import {EXAM_ROUTES} from './categoryPlan.js';
 import {TOPIC_DEFINITIONS,inferredTopic} from './bookTopics.js';
 import {ELEMENTARY_WORDS} from '../data/vocasheet-elementary.js';
 import {ADDITIONAL_BOOK_SENSES} from '../data/vocasheet-extra-senses.js';
 
 export const BOOK_PAGE_SIZE=6;
 export const BOOK_LEVELS=['A1','A2','B1','B2','C1','C2'];
+export const BOOK_EXAMS=EXAM_ROUTES.map(([id,label])=>[id,label]);
+const bookExamLegacy=typeof __VOCADASH_BOOK_EXAM_LEGACY__==='undefined'?{}:__VOCADASH_BOOK_EXAM_LEGACY__;
+// Reuse the exact generated course membership plus its authored Stage headwords.
+export function buildBookExamIndex(plan={},legacy={}){
+ return new Map(BOOK_EXAMS.map(([id])=>[id,{senseIds:new Set((plan[id]?.units||[]).flatMap(u=>u.ids||[])),headwords:new Set((legacy[id]||[]).map(schoolKey))}]));
+}
+export function bookExamMatches(word,id,index){
+ const group=index.get(id);
+ return !!group&&(group.headwords.has(schoolKey(word.headword))||word.senses.some(s=>group.senseIds.has(s.senseId)));
+}
 export const BOOK_STORAGE='vd-vocasheet-place-v1';
 const sortId=(a,b)=>String(a).localeCompare(String(b),'en',{numeric:true});
 // Preserve original corpus IDs, but do not expose ambiguous source spellings
@@ -46,7 +57,7 @@ export function bookWithElementary(records=[]){
  return words;
 }
 export function bookScope(route,id='all',pos='all'){
- return {school:route==='school'?id:'all',level:route==='level'?id:'all',topic:route==='topic'?id:'all',pos};
+ return {school:route==='school'?id:'all',level:route==='level'||route==='exam'?id:'all',topic:route==='topic'?id:'all',pos};
 }
 export function bookScopeCounts(words,route,ids){
  return Object.fromEntries(ids.map(id=>{const s=bookScope(route,id);return [id,bookFilter(words,s.level,'',s.pos,'number',s.topic,s.school).length];}));
@@ -54,6 +65,7 @@ export function bookScopeCounts(words,route,ids){
 export const BOOK_SCHOOLS=[['all','すべての学校段階'],['elementary','小学校'],['middle','中学校'],['high','高校']];
 const schoolKey=x=>String(x||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const primaryKeys=new Set([...Object.keys(ELEMENTARY_WORDS),'a.m.','p.m.']);
+const examIndex=buildBookExamIndex(CATEGORY_PLAN||{},bookExamLegacy);
 const gradeIndex=new Map();
 for(const row of CATEGORY_WORDS){const key=topicKey(row.word,row.pos);if(!gradeIndex.has(key))gradeIndex.set(key,new Set());gradeIndex.get(key).add(row.level===1?'middle':'high');}
 export function bookSchoolMatches(s,school='all'){
@@ -70,10 +82,12 @@ export function bookIsContraction(w){
   /^(?:'(?:m|re|s|ve|ll|d)|n't)$/.test(word)||
   /^(?:[a-z]+n't|(?:i|you|he|she|it|we|they|there|that|what|who|where|when|how|here|let)'(?:m|re|s|ve|ll|d))$/.test(word);
 }
-export function bookFilter(words,level='all',query='',pos='all',sort='number',topic='all',school='all'){
+export function bookFilter(words,level='all',query='',pos='all',sort='number',topic='all',school='all',exams=examIndex){
+ const isExam=BOOK_EXAMS.some(([id])=>id===level);
  const q=String(query||'').trim().normalize('NFKC').toLowerCase();
  const rows=words.flatMap(w=>{
-  const senses=w.senses.filter(s=>(level==='all'||s.cefrHeadword===level)&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)&&bookTopicMatches(s,topic)&&bookSchoolMatches(s,school)&&(!q||String(w.number)===q||w.headword.toLowerCase().includes(q)||(w.headword==='a.m.'&&['am','a.m'].includes(q))||(w.headword==='p.m.'&&['pm','p.m'].includes(q))||String(s.meaningJa).includes(q)));
+  if(isExam&&!bookExamMatches(w,level,exams))return [];
+  const senses=w.senses.filter(s=>(isExam||level==='all'||s.cefrHeadword===level)&&(pos==='all'||bookPos(s.partOfSpeech).kind===pos)&&bookTopicMatches(s,topic)&&bookSchoolMatches(s,school)&&(!q||String(w.number)===q||w.headword.toLowerCase().includes(q)||(w.headword==='a.m.'&&['am','a.m'].includes(q))||(w.headword==='p.m.'&&['pm','p.m'].includes(q))||String(s.meaningJa).includes(q)));
   return senses.length?[{...w,senses,displaySenses:w.displaySenses||w.senses,level:senses[0].cefrHeadword||w.level}]:[];
  });
  if(sort==='alpha')rows.sort((a,b)=>a.headword.localeCompare(b.headword,'en')||a.number-b.number);

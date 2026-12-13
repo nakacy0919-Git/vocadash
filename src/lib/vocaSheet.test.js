@@ -216,3 +216,20 @@ test('book gallery retains alternate reviewed meanings without relabelling unrev
  assert.equal(bookConceptGallery({word:'remain',meaning:'残る'}, {remain:['/images/word-profiles/r/remain.webp']}).length,0);
  assert.equal(bookConceptGallery({...entry,meaning:'予約する',partOfSpeech:'verb'})[0].src,'/images/word-profiles/b/book.webp');
 });
+
+import {BOOK_EXAMS,buildBookExamIndex} from './vocaSheet.js';
+test('qualification scope matches actual generated senses and authored headwords, preserving IDs and POS filters',()=>{
+ const words=bookWords([
+ {wordId:'w1',senseId:'s1',headword:'apple',meaningJa:'りんご',partOfSpeech:'noun',cefrHeadword:'A1'},
+ {wordId:'w2',senseId:'s2',headword:'run',meaningJa:'走る',partOfSpeech:'verb',cefrHeadword:'A1'},
+ {wordId:'w3',senseId:'s3',headword:'tree',meaningJa:'木',partOfSpeech:'noun',cefrHeadword:'A1'}
+ ]);
+ const index=buildBookExamIndex({eiken_5:{units:[{ids:['s1']}]}},{eiken_5:['RUN']});
+ const scope=bookScope('exam','eiken_5');
+ assert.equal(scope.level,'eiken_5');
+ assert.deepEqual(BOOK_EXAMS.map(([id])=>id),['eiken_5','eiken_4','eiken_3','eiken_pre2','eiken_pre2plus','eiken_2','eiken_pre1','eiken_1']);
+ assert.deepEqual(BOOK_EXAMS.map(([,label])=>label),['検定五級','検定四級','検定三級','検定準二級','検定準二級プラス','検定二級','検定準一級','検定一級']);
+ assert.deepEqual(bookFilter(words,scope.level,'','all','number','all','all',index).map(w=>w.id),['w1','w2']);
+ assert.deepEqual(bookFilter(words,scope.level,'','noun','number','all','all',index).map(w=>w.id),['w1']);
+ assert.equal(bookFilter(words,'A1').length,3);
+});

@@ -551,7 +551,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
         <span aria-hidden="true">◉</span> ダッシュボード
       </button>
       <div className="vd-overline vd-library-label">LEARNING LIBRARY</div>
-      <nav aria-label="教材カテゴリー" className="vd-nav-group">{[['学年・入試','▤'],['英検対策','◎'],['ジャンル別','◈'],['品詞別','Aa'],['発展学習','✦'],['学校教材','▦']].map(([group,icon])=><button key={group} className="vd-nav-item" onClick={()=>{resetCard();setAutoplay(false);goCategory(group);}}><span className="vd-nav-glyph">{icon}</span><span>{group==='英検対策'?'資格・英検対策':group}</span></button>)}</nav>
+      <nav aria-label="教材カテゴリー" className="vd-nav-group">{[['学年・入試','▤'],['英検対策','◎'],['ジャンル別','◈'],['品詞別','Aa'],['発展学習','✦'],['学校教材','▦']].map(([group,icon])=><button key={group} className="vd-nav-item" onClick={()=>{resetCard();setAutoplay(false);goCategory(group);}}><span className="vd-nav-glyph">{icon}</span><span>{group==='英検対策'?'検定対策':group}</span></button>)}</nav>
       <div className="vd-sidebar-bottom"><span>✦</span><strong>Small steps. Big words.</strong><p>毎日少しずつ、確かな語彙力へ。</p></div>
     </aside>
     <main className="vd-main">
@@ -790,7 +790,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
               </label>
             </div>
             <h3>1回に出題する問題数</h3>
-            <p>英検1級マスターの100問も、少しずつ進められます。</p>
+            <p>検定一級マスターの100問も、少しずつ進められます。</p>
             <div className="vd-count-options">
               {[5,10,20,25,50,100,'all'].map(count => (
                 <button key={count} aria-pressed={String(store.settings.questionCount ?? 10) === String(count)}
