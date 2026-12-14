@@ -2,6 +2,7 @@ import React,{useState,useEffect,useRef} from 'react';
 import './LearningSpace.css';
 import './LibraryHome.css';
 import RouteArt from './RouteArt.jsx';
+export {RouteArt};
 import {hasClassroomLink,requestClassroomBadge} from '../lib/directClassroom.js';
 import './LearnJourneyModern.css';
 import {battleCharacter,characterPosition} from '../lib/battleCharacters.js';
@@ -47,7 +48,7 @@ function Dialog({title,onClose,children,journey=false,lang='ja',route=false,subt
 }
 
 // Original scalable illustrations; no bitmap UI or external dependencies.
-export // Original battle portraits are cut out and placed inside a single illustrated scene.
+// Original battle portraits are cut out and placed inside a single illustrated scene.
 const journeyCharacters=['fox','rabbit','owl','bear','cat','penguin','dog','robot'];
 let mascotSprites;
 function getMascotSprites(){
