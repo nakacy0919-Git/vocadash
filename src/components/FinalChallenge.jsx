@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from 'react';
 import {FINAL_ITEMS,SECTIONS,grade,updateMissed,reviewItems,wordCount,miniItems} from '../lib/finalChallenge.js';
 import './ListeningQuest.css';
 import './FinalChallenge.css';
+import ExamLibraryIcon from './ExamLibraryIcon.jsx';
+import './ExamLibraryTheme.css';
 const KEY='vd-final-challenge-g3-v1';
 const initial={missed:[],last:null};
 function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return initial}}
@@ -21,12 +23,12 @@ export default function FinalChallenge({onBack}){
  function next(){if(!ready)return;if(index+1===queue.length)finish();else{reset();setIndex(i=>i+1)}}
  function prev(){if(index===0||audioStatus!=='idle'||q.src||queue[index-1].src)return;reset();setIndex(i=>i-1)}
  const audioButton=(item,unlimited=false)=><div className="fc-audio"><div className="lq-orb" aria-hidden="true">♫</div><button className="lq-play" disabled={audioStatus!=='idle'||(!unlimited&&plays>=limit)} onClick={()=>play(item,unlimited)}>{audioStatus==='playing'?'♫ 再生中':audioStatus==='loading'?'読み込み中':plays?'↻ もう一度聞く':'▶ 音声を聞く'}</button><span role="status">{unlimited?'再生回数制限なし':plays+' / '+limit+' 回 再生'}</span>{error&&<p role="alert">{error}</p>}</div>;
- return <main className="lq-shell fc-shell"><header className="lq-header"><button onClick={()=>{if(phase==='question'&&!window.confirm('今回の解答を破棄してメニューに戻りますか？'))return;if(phase==='menu'){stop();onBack()}else goMenu()}}>‹ {phase==='menu'?'Quest':'メニュー'}</button><div><small>VOCADASH / GRADE 3</small><strong>FINAL CHALLENGE</strong></div><span className="lq-set">SET 01</span></header>
- {phase==='menu'?<section className="lq-menu"><div className="lq-hero"><small>YOUR NEXT LEVEL</small><h1>総合力を試そう。</h1><p>読解・文法・リスニング・英作文をひとつのコースで。</p></div><div className="fc-menu-cards">
- <button onClick={()=>start('mini',miniItems())}><small>QUICK MISSION</small><strong>ミニ総合テスト</strong><span>15問＋英作文2題</span></button>
- <button onClick={()=>start('full',FINAL_ITEMS)}><small>FULL CHALLENGE</small><strong>総合テスト</strong><span>52問＋英作文2題</span></button>
- <button disabled={!reviewItems(saved.missed).length} onClick={()=>start('review',reviewItems(saved.missed))}><small>RETRY MISSION</small><strong>苦手問題に再挑戦</strong><span>{reviewItems(saved.missed).length}問</span></button></div>
- {saved.last&&<p className="lq-note">前回の得点：{saved.last.correct} / {saved.last.total}</p>}<p className="lq-note">オリジナル教材による総合練習です。リスニングPart 2は照合中のため除外。英作文は語数と模範例で自己確認し、点数には含めません。結果は端末内のみ保存します。</p></section>:
+ return <main className="lq-shell fc-shell"><header className="lq-header"><button onClick={()=>{if(phase==='question'&&!window.confirm('今回の解答を破棄してメニューに戻りますか？'))return;if(phase==='menu'){stop();onBack()}else goMenu()}}>‹ {phase==='menu'?'Quest':'メニュー'}</button><div><small>VOCADASH / GRADE 3</small><strong>Final Challenge</strong></div><span className="lq-set">SET 01</span></header>
+ {phase==='menu'?<section className="lq-menu"><div className="lq-hero fc-hero-title"><div><small>VOCADASH EXAM LIBRARY / GRADE 3</small><h1>Final Challenge</h1><p>学んだ力を、ここで試そう。読解・文法・リスニング・英作文。</p></div><span className="fc-hero-seal"><ExamLibraryIcon name="final"/></span></div><div className="fc-menu-cards">
+ <button className="fc-book mini" onClick={()=>start('mini',miniItems())}><span className="fc-book-icon"><ExamLibraryIcon name="mini"/></span><small>01 · QUICK MISSION</small><strong>ミニ総合テスト</strong><p>毎日の学習の仕上げに。短いセットで総合力を確認。</p><span className="fc-book-count">15問 ＋ 英作文2題 <b aria-hidden="true">›</b></span></button>
+ <button className="fc-book full" onClick={()=>start('full',FINAL_ITEMS)}><span className="fc-book-icon"><ExamLibraryIcon name="full"/></span><small>02 · FULL CHALLENGE</small><strong>総合テスト</strong><p>各分野をまとめて学習し、得意・苦手を見つけよう。</p><span className="fc-book-count">52問 ＋ 英作文2題 <b aria-hidden="true">›</b></span></button>
+ <button className="fc-book retry" disabled={!reviewItems(saved.missed).length} onClick={()=>start('review',reviewItems(saved.missed))}><span className="fc-book-icon"><ExamLibraryIcon name="retry"/></span><small>03 · RETRY MISSION</small><strong>苦手問題に再挑戦</strong><p>{reviewItems(saved.missed).length?'前回までの間違いから、もう一度練習。':'テストを終えると苦手問題がここに集まります。'}</p><span className="fc-book-count">{reviewItems(saved.missed).length}問 <b aria-hidden="true">›</b></span></button></div>
+ {saved.last&&<div className="fc-last"><span>前回の学習結果</span><strong>{saved.last.correct} / {saved.last.total}</strong><span>正解</span></div>}<p className="lq-note">オリジナル教材による総合練習です。リスニングPart 2は照合中のため除外。英作文は語数と模範例で自己確認し、点数には含めません。結果は端末内のみ保存します。</p></section>:
  phase==='question'&&q?<section className="lq-work"><div className="lq-progress"><span>{SECTIONS[q.section]}</span><progress max={queue.length} value={index+1}/><b>{index+1} / {queue.length}</b></div>
  <div className={'fc-question '+(q.passage||q.src||!q.graded?'fc-split':'')} >
  {q.src&&audioButton(q,mode==='review')}{q.passage&&<article className="fc-passage">{q.passage}</article>}
