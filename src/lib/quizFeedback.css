@@ -1,0 +1,12 @@
+/* Gold reward burst is independent of the existing answer feedback and never captures input. */
+.vd-golden-reward{position:fixed;z-index:2147483002;left:50%;top:43%;width:0;height:0;pointer-events:none;isolation:isolate;animation:vd-reward-vanish 1.05s both}
+.vd-reward-medal{position:absolute;left:-43px;top:-43px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#e8f2cd,#739652 50%,#3d6538);color:white;font:800 52px Georgia,serif;border:3px solid #fff1b9;box-shadow:0 0 0 7px #e1b95969,0 0 45px #ffe1a4;animation:vd-reward-pop .55s cubic-bezier(.18,.8,.28,1.35) both}
+.vd-reward-label{position:absolute;top:51px;left:50%;transform:translateX(-50%);font:800 28px Georgia,serif;color:#496b35;white-space:nowrap;text-shadow:0 1px 2px #fff,0 0 13px #fff4bd;background:#fff9e8eb;padding:4px 15px;border-radius:20px;border:1px solid #e5c681}
+.vd-reward-halo{position:absolute;width:150px;height:150px;border:2px solid #e6ba5f;border-radius:50%;left:-75px;top:-75px;animation:vd-reward-ring .85s ease-out both;box-shadow:0 0 23px #ffdda1}
+.vd-golden-reward>i{position:absolute;left:0;top:0;font:normal 21px Georgia,serif;color:#efbd50;text-shadow:0 0 8px #fff8be;animation:vd-reward-spark .86s cubic-bezier(.16,.65,.3,1) var(--delay) both}
+@keyframes vd-reward-pop{0%{transform:scale(.25) rotate(-12deg);opacity:0}65%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+@keyframes vd-reward-ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.8);opacity:0}}
+@keyframes vd-reward-spark{0%{transform:translate(0,0) scale(.1);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(70deg) scale(.6);opacity:0}}
+@keyframes vd-reward-vanish{0%,75%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.vd-golden-reward{display:none}.lh-route-card,.lh-journey-quick button{transition:none!important}}
+

@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {SET01} from '../lib/listeningSet01.js';
 import './ListeningQuest.css';
+import {playQuizFeedbackSound} from '../lib/quizFeedback.js';
+import {safeLoad} from '../lib/learning.js';
 import ExamLibraryIcon from './ExamLibraryIcon.jsx';
 
 const PARTS=['応答選択','会話理解','英文理解'];
@@ -52,7 +54,7 @@ export default function ListeningQuest({onBack,onComplete}){
  <button className="lq-play" disabled={status!=='idle'||played>=limit} onClick={play}>{status==='playing'?'♫ 再生中…':status==='loading'?'読み込み中…':played>=limit?'✓ 再生完了':played?'↻ もう一度聞く':'▶ 音声を聞く'}</button><span role="status">{mode==='test'?played+' / '+limit+' 回 再生':played?played+' 回 再生済み':'イヤホンを推奨'}</span>{error&&<p role="alert">{error}</p>}</div>
  <div className="lq-response">{q.graded?<><h2>{q.part===1?'音声の選択肢から選ぼう':'答えを選ぼう'}</h2><div className={'lq-options '+(q.part===1?'lq-three':'')}>{q.options.map((opt,i)=><button key={i} aria-pressed={selected===i} disabled={!canAnswer||checked} className={checked?(i===q.answer?'right':i===selected?'wrong':''):selected===i?'selected':''} onClick={()=>setSelected(i)}><b>{i+1}</b>{q.part!==1&&<span>{opt}</span>}</button>)}</div>
  {mode==='practice'&&checked&&<div className="lq-feedback" role="status"><strong>{selected===q.answer?'✓ 正解！':'正解は '+(q.answer+1)+' 番'}</strong><span>{q.correct||q.explanation}</span>{q.script&&<button onClick={()=>setShowScript(v=>!v)}>{showScript?'英文を閉じる':'英文・質問を確認'}</button>}{showScript&&<p>{q.script}<br/><b>{q.question}</b></p>}</div>}</>:<div className="lq-ungraded"><h2>会話の聞き取り練習</h2><p>選択肢は準備中です。聞こえた内容と質問への答えを自分の言葉で考えましょう。</p><small>この問題は点数に含まれません。</small></div>}</div></div>
- <div className="lq-footer"><span>{!canAnswer?'音声を最後まで聞いてください':q.graded&&selected===null?'答えをタップしてください':mode==='test'?'解答後に採点します':''}</span>{mode==='practice'&&q.graded&&!checked?<button className="lq-primary" disabled={!canAnswer||selected===null} onClick={()=>setChecked(true)}>答え合わせ</button>:<button className="lq-primary" disabled={!canNext} onClick={next}>{idx+1===queue.length?'結果を見る':'次の問題 →'}</button>}</div>
+ <div className="lq-footer"><span>{!canAnswer?'音声を最後まで聞いてください':q.graded&&selected===null?'答えをタップしてください':mode==='test'?'解答後に採点します':''}</span>{mode==='practice'&&q.graded&&!checked?<button className="lq-primary" disabled={!canAnswer||selected===null} onClick={()=>{playQuizFeedbackSound(selected===q.answer,safeLoad().settings.sound!==false);setChecked(true)}}>答え合わせ</button>:<button className="lq-primary" disabled={!canNext} onClick={next}>{idx+1===queue.length?'結果を見る':'次の問題 →'}</button>}</div>
  </section>:<section className="lq-result"><small>QUEST COMPLETE</small><h1>おつかれさま！</h1><div className="lq-score">{maxScore?score+' / '+maxScore:queue.length+'問'}</div><p>{maxScore?'採点対象の正解数':'聞き取り練習完了'}</p>{queue.some(x=>!x.graded)&&<p>Part 2の10問は採点に含まれません。</p>}<div className="lq-breakdown">{[1,2,3].map(p=>{const items=queue.filter(x=>x.part===p&&x.graded);return items.length?<span key={p}>Part {p}　{items.filter(x=>answers[x.id]===x.answer).length}/{items.length}</span>:null})}</div>{saveError&&<p role="alert">この端末に記録を保存できませんでした。</p>}<div className="lq-actions">{missed.length>0&&<button className="lq-primary" onClick={()=>start(missed,'practice')}>間違えた {missed.length} 問を復習</button>}<button onClick={menu}>メニューに戻る</button></div></section>}
  </main>
 }

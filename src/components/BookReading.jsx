@@ -3,6 +3,9 @@ import {createPortal} from 'react-dom';
 import {scoreReading} from '../lib/reading.js';
 import {targetParts} from '../lib/redSheet.js';
 import './BookReading.css';
+import {createPowerOnMissionSpeech,readMicStyle,saveMicStyle} from '../lib/powerOnMissionSpeech.js';
+import {playModelSpeech,cancelModelSpeech} from '../lib/modelSpeech.js';
+import {EXAM_READING_GOAL,examReadingPassed} from '../lib/examReading.js';
 
 function ReadingIcon({name}){
  const shapes={
@@ -65,10 +68,13 @@ function HistoryGraph({attempts}){
  const pts=recent.map((a,i)=>[recent.length===1?95:8+i*174/(recent.length-1),76-a.percent*.64]);
  return <svg viewBox="0 0 190 90" role="img" aria-label="最近のAccuracyの推移"><defs><linearGradient id="br-trend-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#87a16b" stopOpacity=".38"/><stop offset="1" stopColor="#87a16b" stopOpacity="0"/></linearGradient></defs>{[12,44,76].map(y=><line key={y} x1="8" y1={y} x2="182" y2={y} stroke="#b39b74" strokeOpacity=".18" strokeDasharray="3 4"/>)}{pts.length>1&&<><polygon points={pts.map(p=>p.join(',')).join(' ')+' 182,76 8,76'} fill="url(#br-trend-fill)"/><polyline points={pts.map(p=>p.join(',')).join(' ')} fill="none" stroke="#64844b" strokeWidth="2.5" strokeLinejoin="round"/></>}{pts.map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i===pts.length-1?4:2.5} fill="#b58b42"/>)}<text x="8" y="88" fontSize="7" fill="#8a7559">OLD</text><text x="182" y="88" textAnchor="end" fontSize="7" fill="#8a7559">NEW</text></svg>;
 }
-export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nextEntry,onNext,onSaved}){
+export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nextEntry,onNext,onSaved,course=false,courseLast=false,onCourseNext}){
  const [stage,setStage]=useState(1),[level,setLevel]=useState(1),[phase,setPhase]=useState('idle'),[transcript,setTranscript]=useState(''),[result,setResult]=useState(null),[status,setStatus]=useState('音読開始を押して練習しましょう。'),[history,setHistory]=useState(()=>readBookHistory(entry.key)),[showHistory,setShowHistory]=useState(false),[celebrate,setCelebrate]=useState(false);
  const session=useRef(null),closeButton=useRef(null),timer=useRef(null);
  const [showSettings,setShowSettings]=useState(false);
+ const [micStyle,setMicStyle]=useState(()=>course?readMicStyle(window):'normal'),[model,setModel]=useState(false);
+ const controller=useRef(null),courseAlive=useRef(false),courseAdvance=useRef(false),modelPlayer=useRef(null);
+ const courseCallbacks=useRef({onSaved,onStopAudio,sound});courseCallbacks.current={onSaved,onStopAudio,sound};
  const difficulty=(stage-1)*3+level-1;
  function selectDifficulty(n){setStage(Math.floor(n/3)+1);setLevel(n%3+1);clearResult();setStatus('音読開始を押して練習しましょう。');setShowSettings(false);}
 
@@ -76,8 +82,58 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
   const s=session.current;session.current=null;
   if(s){clearTimeout(s.finishTimer);clearTimeout(s.restartTimer);const r=s.recognition;if(r){r.onresult=r.onend=r.onerror=null;try{r.abort();}catch{/* already ended */}}}
  }
- useEffect(()=>{closeButton.current?.focus();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;release();clearTimeout(timer.current);};},[]);
+ useEffect(()=>{if(course)return;closeButton.current?.focus();const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=old;release();clearTimeout(timer.current);};},[course]);
  useEffect(()=>{setHistory(readBookHistory(entry.key));setShowHistory(false);},[entry.key]);
+ useEffect(()=>{
+  if(!course)return;
+  courseAlive.current=true;courseAdvance.current=false;
+  const ctrl=createPowerOnMissionSpeech({host:window,item:{id:entry.key,sentence:entry.ex.en},style:micStyle,calculate:scoreReading,threshold:EXAM_READING_GOAL,
+   onPhase:p=>{if(courseAlive.current)setPhase(p);},
+   onText:t=>{if(courseAlive.current)setTranscript(t);},
+   onStatus:t=>{if(courseAlive.current)setStatus(t);},
+   onFinal:t=>{
+    if(!courseAlive.current)return;
+    const value=scoreReading(entry.ex.en,t);
+    if(!value.recognizedCount){setStatus('音声を認識できませんでした。もう一度お試しください。');return;}
+    setTranscript(t);setResult(value);
+    const saved=saveHistory(entry.key,value.percent,1,1);setHistory(saved.history);if(saved.saved)courseCallbacks.current.onSaved?.();
+    const pass=examReadingPassed(value);
+    setStatus((pass?'Excellent! 合格！ 次の例文へ進めます。':'目標90%。一致しなかった語を確認して、もう一度音読しましょう。')+(saved.saved?'':' 履歴を保存できませんでした。'));
+    if(pass){setCelebrate(true);chime(courseCallbacks.current.sound,value.percent);clearTimeout(timer.current);timer.current=setTimeout(()=>setCelebrate(false),1800);}
+   }});
+  controller.current=ctrl;
+  const hidden=()=>{if(document.hidden){ctrl.cancel();stopCourseModel();setModel(false);}};
+  document.addEventListener('visibilitychange',hidden);
+  return()=>{courseAlive.current=false;document.removeEventListener('visibilitychange',hidden);clearTimeout(timer.current);ctrl.dispose();controller.current=null;stopCourseModel();};
+ },[course,entry.key,entry.ex.en,micStyle]);
+ function courseMic(){
+  const c=controller.current;if(!c||model||courseAdvance.current)return;
+  const p=c.getPhase();
+  if(p==='listening'||p==='ready'){primeAudio(sound);c.stop();return;}
+  if(p!=='idle')return;
+  primeAudio(sound);courseCallbacks.current.onStopAudio?.();stopCourseModel();
+  clearResult();setShowSettings(false);setShowHistory(false);c.start();
+ }
+ function stopCourseModel(){
+  const player=modelPlayer.current;modelPlayer.current=null;
+  if(player){player.onended=player.onerror=null;try{player.pause();player.removeAttribute('src');player.load();}catch{}}
+  cancelModelSpeech();
+ }
+ function courseModel(){
+  if(phase!=='idle')return;
+  if(model){stopCourseModel();setModel(false);return;}
+  setModel(true);
+  const tts=()=>{if(!courseAlive.current)return;playModelSpeech(entry.ex.en,{rate:.85,onStatus:p=>{if(!courseAlive.current)return;setModel(p==='starting'||p==='playing');if(p==='error')setStatus('お手本を再生できませんでした。');}});};
+  const src=entry.ex.en===entry.w.english?entry.w.audio:'';
+  if(!src){tts();return;}
+  try{
+   const p=new Audio(encodeURI(src));modelPlayer.current=p;p.playbackRate=.85;
+   const fallback=()=>{if(modelPlayer.current!==p)return;modelPlayer.current=null;p.onerror=p.onended=null;try{p.pause();}catch{}tts();};
+   p.onended=()=>{if(modelPlayer.current===p){modelPlayer.current=null;if(courseAlive.current)setModel(false);}};p.onerror=fallback;
+   p.play()?.catch(fallback);
+  }catch{tts();}
+ }
+ function changeMic(){if(phase!=='idle'||model)return;const next=micStyle==='natural'?'normal':'natural';saveMicStyle(window,next);setMicStyle(next);setShowSettings(false);}
  function clearResult(){setTranscript('');setResult(null);setCelebrate(false);clearTimeout(timer.current);}
  function finish(s){
   if(session.current!==s||s.finished)return;
@@ -110,24 +166,26 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
  function advance(){if(session.current||!nextEntry)return;const next=onNext?.();if(next){setHistory(readBookHistory(next.key));setShowHistory(false);start(next);}}
 
  const busy=phase!=='idle';
- return createPortal(<div className="br-overlay" role="dialog" aria-modal="true" aria-label="例文音読練習" onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'){release();onStopAudio?.();onClose();}}}>
-  <section className="br-modal">
-   <header className="br-header"><div className="br-header-brand"><small>VOCADASH / LIBRARY EDITION</small><b>例文音読トレーニング</b></div><div className="br-header-actions"><button type="button" className="br-icon-button" title="練習レベル設定" aria-label="練習レベル設定" disabled={busy} aria-expanded={showSettings} onClick={()=>{setShowHistory(false);setShowSettings(v=>!v);}}><ReadingIcon name="settings"/></button><button type="button" className="br-icon-button" title="学習履歴" aria-label="学習履歴" aria-expanded={showHistory} onClick={()=>{setShowSettings(false);setShowHistory(v=>!v);}}><ReadingIcon name="history"/></button><button ref={closeButton} type="button" className="br-close br-icon-button" onClick={()=>{release();onStopAudio?.();onClose();}} title="閉じる" aria-label="閉じる"><ReadingIcon name="close"/></button></div></header>
+ const coursePassed=course&&examReadingPassed(result);
+ const content=<section className={'br-modal'+(course?' br-course-modal':'')}>
+   <header className="br-header"><div className="br-header-brand"><small>{course?'VOCADASH / EXAM LIBRARY':'VOCADASH / LIBRARY EDITION'}</small><b>例文音読トレーニング</b></div><div className="br-header-actions"><button type="button" className="br-icon-button" title="練習レベル設定" aria-label="練習レベル設定" disabled={busy} aria-expanded={showSettings} onClick={()=>{setShowHistory(false);setShowSettings(v=>!v);}}><ReadingIcon name="settings"/></button><button type="button" className="br-icon-button" title="学習履歴" aria-label="学習履歴" aria-expanded={showHistory} onClick={()=>{setShowSettings(false);setShowHistory(v=>!v);}}><ReadingIcon name="history"/></button>{!course&&<button ref={closeButton} type="button" className="br-close br-icon-button" onClick={()=>{release();onStopAudio?.();onClose();}} title="閉じる" aria-label="閉じる"><ReadingIcon name="close"/></button>}</div></header>
    <div className="br-main">
 
-    {showSettings&&<div className="br-difficulty-list">{descriptions.flatMap((group,s)=>group.map((label,l)=><button type="button" key={s*3+l} disabled={busy} aria-pressed={difficulty===s*3+l} onClick={()=>selectDifficulty(s*3+l)}>S{s+1} · L{l+1}<small>{label}</small></button>))}</div>}
+    {showSettings&&course&&<div className="br-course-settings"><span>音声認識方式</span><button type="button" disabled={busy||model} onClick={changeMic}>{micStyle==='natural'?'iPad互換':'通常'} ⇄ 切替</button><small>コース学習は全文表示・目標90%です。</small></div>}
+    {showSettings&&!course&&<div className="br-difficulty-list">{descriptions.flatMap((group,s)=>group.map((label,l)=><button type="button" key={s*3+l} disabled={busy} aria-pressed={difficulty===s*3+l} onClick={()=>selectDifficulty(s*3+l)}>S{s+1} · L{l+1}<small>{label}</small></button>))}</div>}
     {showHistory&&<div className="br-history-list">{history.attempts.length?history.attempts.map((a,i)=><div key={i}><span>{new Date(a.at).toLocaleString('ja-JP')}</span><span>S{a.stage} · L{a.level}</span><b>{a.percent}%</b></div>):'まだ記録がありません。'}</div>}
     <div className="br-target"><small>TARGET WORD · No. {entry.w.bookNumber} / EX {entry.index+1}</small><div className="br-target-wordline"><strong lang="en">{entry.w.word}</strong><span>{entry.w.meaning}</span></div></div>
-    <div className="br-sentence-card"><button type="button" className="br-model-icon br-icon-button" title="お手本を聞く" aria-label="お手本を聞く" disabled={busy||!sound} onClick={()=>onModel?.(entry)}><ReadingIcon name="volume"/></button><div className="br-sentence" lang="en">{maskBookSentence(entry.ex.en,entry.w.word,stage,level).map((p,i)=>p.hidden?<span className="br-blank" key={i} aria-label="空欄">{'＿'.repeat(Math.min(7,Math.max(2,p.text.replace(/[^\p{L}\p{N}]/gu,'').length)))}</span>:<span key={i} className={p.target?'br-target-ink':undefined}>{p.text}</span>)}</div>{entry.ex.ja&&<p className="br-translation" lang="ja">{entry.ex.ja}</p>}</div>
+    <div className="br-sentence-card"><button type="button" className="br-model-icon br-icon-button" title={model?'お手本を停止':'お手本を聞く'} aria-label={model?'お手本を停止':'お手本を聞く'} aria-pressed={model} disabled={busy||!sound} onClick={()=>course?courseModel():onModel?.(entry)}><ReadingIcon name={model?"stop":"volume"}/></button><div className="br-sentence" lang="en">{maskBookSentence(entry.ex.en,entry.w.word,stage,level).map((p,i)=>p.hidden?<span className="br-blank" key={i} aria-label="空欄">{'＿'.repeat(Math.min(7,Math.max(2,p.text.replace(/[^\p{L}\p{N}]/gu,'').length)))}</span>:<span key={i} className={p.target?'br-target-ink':undefined}>{p.text}</span>)}</div>{entry.ex.ja&&<p className="br-translation" lang="ja">{entry.ex.ja}</p>}</div>
     <div className="br-dashboard"><AccuracyGauge percent={result?.percent??(transcript?scoreReading(entry.ex.en,transcript).percent:null)} live={busy} passed={result?.percent>=90}/><div className="br-side"><div className="br-metrics"><div><small>ATTEMPTS</small><b>{history.count||0}<span> 回</span></b></div><div><small>PERSONAL BEST</small><b>{history.count?history.best:'—'}<span>%</span></b></div></div><div className="br-trend"><small>RECENT ACCURACY</small><HistoryGraph attempts={history.attempts}/></div></div></div>
     <div className="br-transcript" aria-live="polite"><small>YOUR VOICE / 文字起こし</small><p>{result?result.wordMatches.map((w,i)=><span key={i} className={w.matched?'br-match':'br-miss'}>{w.value} </span>):transcript||'ここに認識した英語が表示されます。'}</p></div>
-    {result&&result.missedWords.length>0&&<p className="br-missed">要確認：{result.missedWords.join(' / ')}</p>}
+    {course?<p className="br-missed br-course-missed">{result?.missedWords.length?'要確認：'+result.missedWords.join(' / '):'　'}</p>:result&&result.missedWords.length>0&&<p className="br-missed">要確認：{result.missedWords.join(' / ')}</p>}
     {celebrate&&<div className="br-confetti" aria-hidden="true">{Array.from({length:24},(_,i)=><i key={i} style={{'--x':(i*41)%100+'%','--d':(i%7)*.045+'s','--c':['#d8af55','#83a86c','#eadab2','#b68f60'][i%4]}}/>)}</div>}
     <p className="br-status" role="status">{status}</p>
 
    </div>
-   <footer className="br-footer"><button type="button" className="br-start" disabled={phase==='stopping'} onClick={busy?stop:()=>start()}><ReadingIcon name={busy?'stop':result?'retry':'mic'}/><span>{phase==='stopping'?'判定中…':busy?'終了・判定':result?'もう一度':'音読開始'}</span></button><button type="button" className="br-next" disabled={busy||!nextEntry} onClick={advance}><span>次の例文</span><ReadingIcon name="next"/></button></footer>
+   <footer className="br-footer"><button type="button" className={'br-start'+(course&&busy?' br-course-live':'')} disabled={phase==='stopping'||(course&&(phase==='starting'||model))} onClick={course?courseMic:busy?stop:()=>start()}><ReadingIcon name={busy?'stop':result?'retry':'mic'}/><span>{phase==='starting'?'マイク準備中…':phase==='stopping'?'判定中…':busy?'終了・判定':result?'もう一度':'音読開始'}</span></button><button type="button" className="br-next" disabled={course?(busy||model||!coursePassed):busy||!nextEntry} onClick={course?()=>{if(courseAdvance.current||!coursePassed||busy||model)return;courseAdvance.current=true;onCourseNext?.(result);}:advance}><span>{course?(courseLast?'ステージ完了':'次の例文へ'):'次の例文'}</span><ReadingIcon name="next"/></button></footer>
    <div className="br-note">Accuracyは音声認識結果と例文の語順の一致率です。発音の質そのものではありません。履歴はこのブラウザーに保存されます。</div>
-  </section>
- </div>,document.body);
+  </section>;
+ if(course)return content;
+ return createPortal(<div className="br-overlay" role="dialog" aria-modal="true" aria-label="例文音読練習" onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'){release();onStopAudio?.();onClose();}}}>{content}</div>,document.body);
 }
