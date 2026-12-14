@@ -3,7 +3,6 @@ import {FINAL_ITEMS,SECTIONS,grade,updateMissed,reviewItems,wordCount,miniItems}
 import './ListeningQuest.css';
 import './FinalChallenge.css';
 import ExamLibraryIcon from './ExamLibraryIcon.jsx';
-import './ExamLibraryTheme.css';
 const KEY='vd-final-challenge-g3-v1';
 const initial={missed:[],last:null};
 function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return initial}}
@@ -22,7 +21,7 @@ export default function FinalChallenge({onBack}){
  function finish(){const next={missed:updateMissed(saved.missed,queue,answers),last:{...result,mode,date:new Date().toISOString()}};setSaved(next);try{localStorage.setItem(KEY,JSON.stringify(next))}catch{setPersistError(true)}reset();setPhase('result')}
  function next(){if(!ready)return;if(index+1===queue.length)finish();else{reset();setIndex(i=>i+1)}}
  function prev(){if(index===0||audioStatus!=='idle'||q.src||queue[index-1].src)return;reset();setIndex(i=>i-1)}
- const audioButton=(item,unlimited=false)=><div className="fc-audio"><div className="lq-orb" aria-hidden="true">♫</div><button className="lq-play" disabled={audioStatus!=='idle'||(!unlimited&&plays>=limit)} onClick={()=>play(item,unlimited)}>{audioStatus==='playing'?'♫ 再生中':audioStatus==='loading'?'読み込み中':plays?'↻ もう一度聞く':'▶ 音声を聞く'}</button><span role="status">{unlimited?'再生回数制限なし':plays+' / '+limit+' 回 再生'}</span>{error&&<p role="alert">{error}</p>}</div>;
+ const audioButton=(item,unlimited=false)=><div className="fc-audio"><div className="lq-orb" aria-hidden="true"><ExamLibraryIcon name="listening"/></div><button className="lq-play" disabled={audioStatus!=='idle'||(!unlimited&&plays>=limit)} onClick={()=>play(item,unlimited)}>{audioStatus==='playing'?'♫ 再生中':audioStatus==='loading'?'読み込み中':plays?'↻ もう一度聞く':'▶ 音声を聞く'}</button><span role="status">{unlimited?'再生回数制限なし':plays+' / '+limit+' 回 再生'}</span>{error&&<p role="alert">{error}</p>}</div>;
  return <main className="lq-shell fc-shell"><header className="lq-header"><button onClick={()=>{if(phase==='question'&&!window.confirm('今回の解答を破棄してメニューに戻りますか？'))return;if(phase==='menu'){stop();onBack()}else goMenu()}}>‹ {phase==='menu'?'Quest':'メニュー'}</button><div><small>VOCADASH / GRADE 3</small><strong>Final Challenge</strong></div><span className="lq-set">SET 01</span></header>
  {phase==='menu'?<section className="lq-menu"><div className="lq-hero fc-hero-title"><div><small>VOCADASH EXAM LIBRARY / GRADE 3</small><h1>Final Challenge</h1><p>学んだ力を、ここで試そう。読解・文法・リスニング・英作文。</p></div><span className="fc-hero-seal"><ExamLibraryIcon name="final"/></span></div><div className="fc-menu-cards">
  <button className="fc-book mini" onClick={()=>start('mini',miniItems())}><span className="fc-book-icon"><ExamLibraryIcon name="mini"/></span><small>01 · QUICK MISSION</small><strong>ミニ総合テスト</strong><p>毎日の学習の仕上げに。短いセットで総合力を確認。</p><span className="fc-book-count">15問 ＋ 英作文2題 <b aria-hidden="true">›</b></span></button>
