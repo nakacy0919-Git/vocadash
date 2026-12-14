@@ -1,5 +1,5 @@
 import {BANK} from './examQuest.js';
-import {GRADE3_CLOZE} from './grade3Cloze.js';
+import {GRADE3_CLOZE,grade3Set} from './grade3Cloze.js';
 import {SET01} from './listeningSet01.js';
 export const SECTIONS={grammar:'語彙・文法',dialogue:'会話文',reading:'読解',listening:'リスニング',email:'Eメール英作文',writing:'意見英作文'};
 const bank=BANK.eiken_3;
@@ -24,4 +24,5 @@ export function updateMissed(previous,items,answers){
 }
 export function reviewItems(ids){return GRADED.filter(q=>Array.isArray(ids)&&ids.includes(q.id))}
 export function wordCount(text){return String(text||'').trim().split(/\s+/).filter(Boolean).length}
-export function miniItems(){return [...FINAL_ITEMS.filter(q=>q.section==='grammar').slice(0,5),...FINAL_ITEMS.filter(q=>q.section==='dialogue').slice(0,2),...FINAL_ITEMS.filter(q=>q.section==='reading').slice(0,3),...FINAL_ITEMS.filter(q=>q.section==='listening'&&q.part===1).slice(0,3),...FINAL_ITEMS.filter(q=>q.section==='listening'&&q.part===3).slice(0,2),...FINAL_ITEMS.filter(q=>!q.graded)]}
+export function fullItems(setIndex=0){const ids=new Set(grade3Set(setIndex).map(q=>q.id));return FINAL_ITEMS.filter(q=>q.section!=='grammar'||ids.has(q.id))}
+export function miniItems(setIndex=0){return [...fullItems(setIndex).filter(q=>q.section==='grammar').slice(0,5),...FINAL_ITEMS.filter(q=>q.section==='dialogue').slice(0,2),...FINAL_ITEMS.filter(q=>q.section==='reading').slice(0,3),...FINAL_ITEMS.filter(q=>q.section==='listening'&&q.part===1).slice(0,3),...FINAL_ITEMS.filter(q=>q.section==='listening'&&q.part===3).slice(0,2),...FINAL_ITEMS.filter(q=>!q.graded)]}
