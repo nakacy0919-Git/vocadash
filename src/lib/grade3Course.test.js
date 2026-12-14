@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {examUnitQuestions,contextReadingWords,examScope,completedExamStage} from './grade3Course.js';
 import {examReadingEntries} from './examReading.js';
 import {GRADE3_SETS} from './grade3Cloze.js';
+import {GRADE3_INTERVIEW_PASSAGES,interviewReadingWords} from './grade3InterviewReading.js';
 test('unit vocabulary includes every registered entry in stable order, including alternate senses and short units',()=>{
  const words=Array.from({length:20},(_,i)=>({id:'id'+i,word:'word'+(i%19),meaning:'meaning'+i,english:'This is sentence '+i+'.',image:'/image'+i+'.webp'}));
  const q=examUnitQuestions(words);
@@ -26,4 +27,13 @@ test('unit/set progress does not mark unrelated content as completed',()=>{
  assert.equal(completedExamStage(p,day,'speak',examScope('speak','2',4,'context')),true);
  assert.equal(completedExamStage(p,day,'speak',examScope('speak','2',4,'unit')),false);
  assert.equal(completedExamStage(p,day,'listening','listening'),true);
+});
+
+test('interview-style reading includes ten distinct passages, each around 30 words',()=>{
+ assert.equal(GRADE3_INTERVIEW_PASSAGES.length,10);
+ const all=GRADE3_SETS.flatMap((_,i)=>interviewReadingWords(i));
+ assert.equal(new Set(all.map(w=>w.id)).size,10);
+ for(const w of all){assert.ok(w.passage.split(/\s+/).length>=25&&w.passage.split(/\s+/).length<=35);assert.ok(w.english.startsWith(w.word+'. '));assert.ok(w.japanese);}
+ assert.equal(examReadingEntries(all).length,10);
+ assert.equal(examScope('speak','2',4,'interview'),'speak:interview:4');
 });
