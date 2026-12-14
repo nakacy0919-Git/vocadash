@@ -1,3 +1,4 @@
+import {GRADE3_CLOZE_QUESTIONS} from './grade3Cloze.js';
 // Original practice material; not an official exam or a pass prediction.
 export const BANK={
  eiken_4:{
@@ -11,10 +12,7 @@ export const BANK={
   writing: null
  },
  eiken_3:{
-  grammar:[
-   ['Have you ever ( ) to Kyoto?',['be','been','being','was'],1,'現在完了の経験：have + 過去分詞。'],
-   ['This book was ( ) by a Japanese writer.',['write','wrote','written','writing'],2,'受け身：be + 過去分詞。'],
-   ['I was tired, ( ) I finished my homework.',['but','because','if','when'],0,'疲れていたが終えた、という逆接。']],
+  grammar:GRADE3_CLOZE_QUESTIONS,
   reading:[{text:'Last spring, a junior high school in Japan started a small vegetable garden. At first, only five students joined the garden club. They planted tomatoes and carrots behind the school. When the weather became hot, they had to water the plants before classes. Other students saw their work and decided to help. In July, the club gave some vegetables to a local children’s cafeteria. Now the students want to grow more vegetables next year.',qs:[['Why did the students water the plants before classes?',['The garden was closed later.','The weather became hot.','They wanted to leave school early.','They had no classes.'],1,'気温が高くなったためです。'],['What did the club do in July?',['Started a new school','Bought vegetables','Gave vegetables to a cafeteria','Stopped growing plants'],2,'最後から2文目が根拠です。'],['What is the club’s plan for next year?',['Grow more vegetables','Move to another school','Sell all the plants','Change its name'],0,'最後の文に書かれています。']]}],
   listening:[
    ['I usually ride my bike to school, but this morning it was raining. My father drove me to school instead.','How did the speaker go to school today?',['By bike','By bus','By car','On foot'],2,'My father drove me が根拠。'],
@@ -46,19 +44,6 @@ export function wordQuestions(words,offset=0,count=5){
 }
 
  // Grade 3 original expansion: everyday language and middle-school grammar.
- BANK.eiken_3.grammar.push(
- ['My sister has lived here ( ) 2020.',['for','since','during','until'],1,'起点を表す since。'],
- ['There ( ) many books on the desk.',['is','are','be','was'],1,'many books は複数なので are。'],
- ['This bag is ( ) than mine.',['heavy','heavier','heaviest','heavily'],1,'than があるので比較級。'],
- ['I enjoy ( ) pictures of birds.',['take','taking','took','taken'],1,'enjoy の後ろは動名詞。'],
- ['My mother asked me ( ) the window.',['open','opening','to open','opened'],2,'ask 人 to do の形。'],
- ['If it rains tomorrow, we ( ) at home.',['stayed','stay yesterday','will stay','have stayed'],2,'if 節は現在形、主節は未来の will。'],
- ['The boy ( ) is playing the guitar is my cousin.',['who','which','where','when'],0,'人を修飾する主格の関係代名詞 who。'],
- ['I have never ( ) this movie before.',['see','saw','seen','seeing'],2,'have never + 過去分詞。'],
- ['Could you tell me ( ) the station is?',['who','where','what','which'],1,'間接疑問文 where the station is。'],
- ['We must ( ) our classroom after school.',['clean','cleaned','cleaning','cleans'],0,'助動詞 must の後ろは原形。'],
- ['My father gave ( ) a new notebook.',['I','my','me','mine'],2,'give 人 物：目的格 me。'],
- ['I was watching TV when the phone ( ).',['rings','rang','ringing','ring'],1,'過去の出来事なので rang。']);
  BANK.eiken_3.dialogue=[
  ['A: Would you like some tea? B: ( )',['Yes, please.','It is blue.','At six.','I was there.'],0,'申し出への自然な返答。'],
  ['A: How long does it take to get there? B: ( )',['About twenty minutes.','Next Monday.','By my sister.','Two dollars.'],0,'所要時間を聞いています。'],
