@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {BANK,LEVELS,wordQuestions,localDay,xpFor} from './examQuest.js';
+test('all original practice items have valid unique choices and an explanation',()=>{for(const [id] of LEVELS){const bank=BANK[id];assert.ok(bank);const qs=[...bank.grammar,...bank.reading.flatMap(r=>r.qs),...bank.listening.map(r=>r.slice(1))];for(const [prompt,choices,correct,why] of qs){assert.ok(prompt&&why);assert.equal(choices.length,4);assert.equal(new Set(choices).size,4);assert.ok(Number.isInteger(correct)&&correct>=0&&correct<4);}}});
+test('vocabulary preserves image metadata and correct option; duplicate headwords excluded',()=>{const words=Array.from({length:7},(_,i)=>({word:'word'+i,meaning:'意味'+i,image:'/image'+i+'.webp'}));const q=wordQuestions([...words,words[0]],4,5);assert.equal(q.length,5);assert.equal(new Set(q.map(x=>x.word.word)).size,5);for(const {word,question} of q){assert.equal(question[1][question[2]],word.meaning);assert.ok(word.image);assert.equal(new Set(question[1]).size,4);}assert.deepEqual(wordQuestions(words.slice(0,3)),[]);});
+test('local date and XP helpers',()=>{assert.equal(localDay(new Date(2027,0,3,12)),'2027-01-03');assert.equal(xpFor(true),10);assert.equal(xpFor(false),2);});
