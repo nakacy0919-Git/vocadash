@@ -73,7 +73,7 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
  const session=useRef(null),closeButton=useRef(null),timer=useRef(null);
  const [showSettings,setShowSettings]=useState(false);
  const [micStyle,setMicStyle]=useState(()=>course?readMicStyle(window):'normal'),[model,setModel]=useState(false);
- const controller=useRef(null),courseAlive=useRef(false),courseAdvance=useRef(false);
+ const controller=useRef(null),courseAlive=useRef(false),courseAdvance=useRef(false),modelPlayer=useRef(null);
  const courseCallbacks=useRef({onSaved,onStopAudio,sound});courseCallbacks.current={onSaved,onStopAudio,sound};
  const difficulty=(stage-1)*3+level-1;
  function selectDifficulty(n){setStage(Math.floor(n/3)+1);setLevel(n%3+1);clearResult();setStatus('音読開始を押して練習しましょう。');setShowSettings(false);}
@@ -102,22 +102,36 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
     if(pass){setCelebrate(true);chime(courseCallbacks.current.sound,value.percent);clearTimeout(timer.current);timer.current=setTimeout(()=>setCelebrate(false),1800);}
    }});
   controller.current=ctrl;
-  const hidden=()=>{if(document.hidden){ctrl.cancel();cancelModelSpeech();setModel(false);}};
+  const hidden=()=>{if(document.hidden){ctrl.cancel();stopCourseModel();setModel(false);}};
   document.addEventListener('visibilitychange',hidden);
-  return()=>{courseAlive.current=false;document.removeEventListener('visibilitychange',hidden);clearTimeout(timer.current);ctrl.dispose();controller.current=null;cancelModelSpeech();};
+  return()=>{courseAlive.current=false;document.removeEventListener('visibilitychange',hidden);clearTimeout(timer.current);ctrl.dispose();controller.current=null;stopCourseModel();};
  },[course,entry.key,entry.ex.en,micStyle]);
  function courseMic(){
   const c=controller.current;if(!c||model||courseAdvance.current)return;
   const p=c.getPhase();
   if(p==='listening'||p==='ready'){primeAudio(sound);c.stop();return;}
   if(p!=='idle')return;
-  primeAudio(sound);courseCallbacks.current.onStopAudio?.();cancelModelSpeech();
+  primeAudio(sound);courseCallbacks.current.onStopAudio?.();stopCourseModel();
   clearResult();setShowSettings(false);setShowHistory(false);c.start();
+ }
+ function stopCourseModel(){
+  const player=modelPlayer.current;modelPlayer.current=null;
+  if(player){player.onended=player.onerror=null;try{player.pause();player.removeAttribute('src');player.load();}catch{}}
+  cancelModelSpeech();
  }
  function courseModel(){
   if(phase!=='idle')return;
-  if(model){cancelModelSpeech();setModel(false);return;}
-  setModel(true);playModelSpeech(entry.ex.en,{rate:.85,onStatus:p=>{if(!courseAlive.current)return;setModel(p==='starting'||p==='playing');if(p==='error')setStatus('お手本を再生できませんでした。');}});
+  if(model){stopCourseModel();setModel(false);return;}
+  setModel(true);
+  const tts=()=>{if(!courseAlive.current)return;playModelSpeech(entry.ex.en,{rate:.85,onStatus:p=>{if(!courseAlive.current)return;setModel(p==='starting'||p==='playing');if(p==='error')setStatus('お手本を再生できませんでした。');}});};
+  const src=entry.ex.en===entry.w.english?entry.w.audio:'';
+  if(!src){tts();return;}
+  try{
+   const p=new Audio(encodeURI(src));modelPlayer.current=p;p.playbackRate=.85;
+   const fallback=()=>{if(modelPlayer.current!==p)return;modelPlayer.current=null;p.onerror=p.onended=null;try{p.pause();}catch{}tts();};
+   p.onended=()=>{if(modelPlayer.current===p){modelPlayer.current=null;if(courseAlive.current)setModel(false);}};p.onerror=fallback;
+   p.play()?.catch(fallback);
+  }catch{tts();}
  }
  function changeMic(){if(phase!=='idle'||model)return;const next=micStyle==='natural'?'normal':'natural';saveMicStyle(window,next);setMicStyle(next);setShowSettings(false);}
  function clearResult(){setTranscript('');setResult(null);setCelebrate(false);clearTimeout(timer.current);}
