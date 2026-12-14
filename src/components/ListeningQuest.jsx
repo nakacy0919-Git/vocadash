@@ -5,7 +5,7 @@ import './ListeningQuest.css';
 const PARTS=['応答選択','会話理解','英文理解'];
 const KEY='vd-listening-set01-v1';
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}}
-export default function ListeningQuest({onBack}){
+export default function ListeningQuest({onBack,onComplete}){
  const [mode,setMode]=useState('practice'),[group,setGroup]=useState(0),[phase,setPhase]=useState('menu');
  const [queue,setQueue]=useState([]),[idx,setIdx]=useState(0),[answers,setAnswers]=useState({}),[selected,setSelected]=useState(null),[checked,setChecked]=useState(false);
  const [played,setPlayed]=useState(0),[status,setStatus]=useState('idle'),[error,setError]=useState(''),[showScript,setShowScript]=useState(false),[previous,setPrevious]=useState(read),[saveError,setSaveError]=useState(false);
@@ -28,7 +28,7 @@ export default function ListeningQuest({onBack}){
   a.onerror=()=>{if(t===token.current){setStatus('idle');setError('音声を読み込めませんでした。通信環境を確認して再試行してください。');a.removeAttribute('src');a.load()}};
   try{a.currentTime=0;const p=a.play();if(p?.catch)p.catch(()=>{if(t===token.current){setStatus('idle');setError('再生できませんでした。もう一度再生ボタンを押してください。')}})}catch{setStatus('idle');setError('再生できませんでした。もう一度お試しください。')}
  }
- function finish(final){const result={date:new Date().toISOString(),mode,group,score:queue.filter(x=>x.graded&&final[x.id]===x.answer).length,total:maxScore,answered:queue.length};if(maxScore){setPrevious(result);try{localStorage.setItem(KEY,JSON.stringify(result))}catch{setSaveError(true)}}reset();setPhase('result')}
+ function finish(final){const result={date:new Date().toISOString(),mode,group,score:queue.filter(x=>x.graded&&final[x.id]===x.answer).length,total:maxScore,answered:queue.length};if(maxScore){setPrevious(result);try{localStorage.setItem(KEY,JSON.stringify(result))}catch{setSaveError(true)}}onComplete?.(result);reset();setPhase('result')}
  function next(){
   if(!q||played<1||status!=='idle'||(q.graded&&(selected===null||(mode==='practice'&&!checked))))return;
   if(mode==='test'&&played<limit)return;
