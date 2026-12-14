@@ -21,7 +21,7 @@ export function contextReadingWords(setIndex){
 }
 export function examScope(stage,unitId,setIndex,readingSource){
  if(stage==='vocab')return 'vocab:'+unitId;
- if(stage==='speak')return readingSource==='context'?'speak:context:'+setIndex:'speak:unit:'+unitId;
+ if(stage==='speak')return readingSource==='context'?'speak:context:'+setIndex:readingSource==='interview'?'speak:interview:'+setIndex:'speak:unit:'+unitId;
  if(stage==='grammar')return 'grammar:'+setIndex;
  return stage;
 }
