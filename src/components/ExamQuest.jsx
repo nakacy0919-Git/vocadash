@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {CATALOG,sourcePath,normalizeWords,assetImage,safeLoad} from '../lib/learning.js';
+import {CATALOG,sourcePath,normalizeWords,safeLoad} from '../lib/learning.js';
 import {draftCourseLoader} from '../lib/draftCourse.js';
 import {categoryUnit} from '../lib/category.js';
 import {scoreReading} from '../lib/reading.js';
@@ -11,9 +11,8 @@ import FinalChallenge from './FinalChallenge.jsx';
 import ExamLibraryIcon from './ExamLibraryIcon.jsx';
 import RouteArt from './RouteArt.jsx';
 import './ExamLibraryTheme.css';
-import {bookConceptVisual} from '../lib/profileVisuals.js';
+import {examWordVisual,examAutoAdvance,EXAM_ADVANCE_MS} from '../lib/examExperience.js';
 import {playQuizFeedbackSound} from '../lib/quizFeedback.js';
-import {CORRECT_ADVANCE_MS,shouldAutoAdvance} from '../lib/learningFlow.js';
 import './ExamExperience.css';
 const modules=import.meta.glob('../data/*.json');
 const loader=(c,u)=>draftCourseLoader(c,u)|| (categoryUnit(c,u)?async()=>({default:categoryUnit(c,u)}):modules[sourcePath(c,u).replace('./data/','../data/')]);
@@ -50,11 +49,11 @@ export default function ExamQuest(){
  const questions=stage==='vocab'?vocab.map(x=>x.question):stage==='grammar'?bank.grammar:stage==='dialogue'?bank.dialogue:stage==='reading'?passages.map(x=>x.question):stage==='listening'?bank.listening.map(x=>x.slice(1,5)):[];
  const current=questions[index],word=stage==='vocab'?vocab[index]?.word:speaking[index],target=word?.examples?.[0]?.en||word?.english||'';
  const total=stage==='speak'?speaking.length:writingStage?1:questions.length;
- const registered=word?bookConceptVisual(word):null;
- const picture=registered?.src||(word?.image?assetImage(word.image):'');
+ const registered=examWordVisual(word);
+ const picture=registered?.src||'';
  const isCorrect=choice!==null&&choice===current?.[2];
- const autoAdvance=isCorrect&&(stage==='vocab'||shouldAutoAdvance(true,current?.[3]));
- useEffect(()=>{if(!autoAdvance||finished)return;const timer=setTimeout(()=>next(),Math.max(CORRECT_ADVANCE_MS,1050));return()=>clearTimeout(timer);},[autoAdvance,stage,index,finished]);
+ const autoAdvance=examAutoAdvance(stage,isCorrect,current?.[3]);
+ useEffect(()=>{if(!autoAdvance||finished)return;const timer=setTimeout(()=>next(),EXAM_ADVANCE_MS);return()=>clearTimeout(timer);},[autoAdvance,stage,index,finished]);
  function reset(){answerLock.current=false;stop();setChoice(null);setText('');setReading(null);setHeard(false);setScript(false);setImageFailed(false);setNotice('');setRevealed(false);}
  function start(id){reset();setStage(id);setIndex(0);setScore(0);setFinished(false);setWriting('');}
  function back(){reset();setStage('');}
