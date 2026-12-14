@@ -45,3 +45,39 @@
 .eq-finish-actions .eq-primary{flex:1 0 100%;max-width:460px}.eq-loading{text-align:center;margin:auto;width:min(700px,100%);padding:24px;min-height:180px;display:grid;place-content:center;gap:10px}.eq-loading p{color:#74654d}
 @media(max-height:700px) and (orientation:landscape){.eq-word-meta{min-height:25px;gap:6px}.eq-word-meta .eq-pos{min-height:24px;font-size:12px;padding:2px 9px}.eq-word-visual{gap:6px}.eq-lesson-copy .eq-lesson-next{font-size:10px}.eq-lesson-copy .eq-lesson-progress{gap:5px}}
 @media(orientation:portrait) and (max-width:900px){.eq-home-heading .eq-select:has(>label:only-child){grid-template-columns:minmax(0,1fr);justify-content:stretch}}
+
+/* Exam dashboard typography — stronger hierarchy and legible, aligned UI numerals.
+   Keep literary branding and printed-test English untouched. No remote font requests. */
+.eq-shell{
+ --eq-ui-font:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+ --eq-number-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.eq-shell .eq-head>a,.eq-shell .eq-head>span{font-family:var(--eq-ui-font);font-size:13px;font-weight:700;letter-spacing:0}
+.eq-shell .eq-head>span{font-family:var(--eq-number-font);font-weight:800;font-variant-numeric:lining-nums tabular-nums}
+.eq-home-hero,.eq-chapters,.eq-shell .eq-inner>.eq-note{font-family:var(--eq-ui-font);font-synthesis:weight;letter-spacing:0}
+.eq-home-heading>div:first-child>small{font-family:var(--eq-number-font);font-size:11px;font-weight:750;letter-spacing:.11em;color:#49633f}
+.eq-shell .eq-home-heading h1{font-family:var(--eq-ui-font);font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.25;color:#30291e}
+.eq-home-heading p{font-size:13px;font-weight:600;color:#544d3d;line-height:1.55}
+.eq-home-heading .eq-select label{font-size:12px;font-weight:700;color:#514a3b;line-height:1.4}
+.eq-home-heading .eq-select select{font-family:var(--eq-ui-font);font-size:14px;font-weight:700;letter-spacing:0;color:#302d25}
+.eq-coverage>span{font-size:12px;font-weight:650;color:#534e3f;line-height:1.35;letter-spacing:0}
+.eq-coverage b{font-family:var(--eq-number-font);font-size:19px;font-weight:800;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.035em;color:#3d603e;line-height:1.15}
+.eq-daily-progress{font-size:14px;font-weight:700;color:#484536}
+.eq-daily-progress b{font-family:var(--eq-number-font);font-size:21px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums;color:#3d603e}
+.eq-daily-progress small{font-size:12px;font-weight:650;color:#57513f}
+.eq-recommend small{font-size:11px;font-weight:700;letter-spacing:0;color:#f1f5e5}
+.eq-recommend strong{font-family:var(--eq-ui-font);font-weight:800;letter-spacing:0}
+.eq-recommend>b,.eq-lesson>b{font-family:var(--eq-number-font);font-weight:700;line-height:1}
+.eq-chapter-heading>span:first-child{font-family:var(--eq-number-font);font-weight:800;font-size:21px;letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+.eq-chapter-heading small{font-family:var(--eq-number-font);font-size:10px;font-weight:750;letter-spacing:.09em;color:#5b634d}
+.eq-chapter-heading h2{font-family:var(--eq-ui-font);font-size:clamp(16px,1.8vw,21px);font-weight:800;letter-spacing:-.025em;color:#302c23;line-height:1.3}
+.eq-shell .eq-lesson{font-family:var(--eq-ui-font)}
+.eq-lesson-copy strong{font-family:var(--eq-ui-font);font-size:clamp(15px,1.65vw,19px);font-weight:800;letter-spacing:-.015em;line-height:1.3;color:#302c23}
+.eq-lesson-copy small{font-size:12px;font-weight:600;letter-spacing:0;color:#595443;line-height:1.35}
+.eq-lesson-copy>span,.eq-lesson-copy .eq-lesson-next{font-size:12px;font-weight:700;color:#41623b;line-height:1.25}
+.eq-lesson-copy .eq-lesson-progress{font-family:var(--eq-number-font);font-size:12px;font-weight:750;color:#496543;line-height:1.15}
+.eq-lesson-progress b{font-size:12px;font-weight:800;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.015em}
+.eq-shell .eq-inner>.eq-note{font-size:12px;font-weight:550;color:#554b3a;letter-spacing:0}
+@media(max-width:1100px){.eq-coverage>span{font-size:11px}.eq-coverage b{font-size:17px}.eq-lesson-copy small{font-size:11px}}
+@media(max-height:700px) and (orientation:landscape){.eq-shell .eq-home-heading h1{font-size:27px}.eq-home-heading p{font-size:12px}.eq-coverage>span{font-size:11px}.eq-coverage b{font-size:16px}.eq-daily-progress{font-size:12px}.eq-daily-progress b{font-size:18px}.eq-daily-progress small{font-size:11px}.eq-chapter-heading>span:first-child{font-size:18px}.eq-chapter-heading small{font-size:9px}.eq-chapter-heading h2{font-size:16px}.eq-lesson-copy strong{font-size:15px}.eq-lesson-copy small,.eq-lesson-copy>span,.eq-lesson-copy .eq-lesson-next,.eq-lesson-progress b{font-size:11px}.eq-lesson-copy{gap:2px}.eq-shell .eq-inner>.eq-note{font-size:11px}}
+@media(orientation:portrait) and (max-width:900px){.eq-lesson-copy strong{font-size:15px}.eq-chapter-heading h2{font-size:17px}.eq-lesson-copy small,.eq-lesson-copy>span,.eq-lesson-copy .eq-lesson-next,.eq-lesson-progress b{font-size:11px}}
