@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {SET01} from '../lib/listeningSet01.js';
 import './ListeningQuest.css';
+import ExamLibraryIcon from './ExamLibraryIcon.jsx';
+import './ExamLibraryTheme.css';
 
 const PARTS=['応答選択','会話理解','英文理解'];
 const KEY='vd-listening-set01-v1';
@@ -38,16 +40,16 @@ export default function ListeningQuest({onBack,onComplete}){
  const chosen=SET01.filter(x=>group===0||x.part===group).filter(x=>mode==='practice'||x.graded);
  const canAnswer=played>0&&status==='idle'&&(mode!=='test'||played>=limit);
  const canNext=canAnswer&&(!q?.graded||(selected!==null&&(mode==='test'||checked)));
- return <main className="lq-shell"><header className="lq-header"><button onClick={phase==='menu'?leave:menu} className="lq-back">‹ {phase==='menu'?'Quest':'メニュー'}</button><div><small>VOCADASH / GRADE 3</small><strong>LISTENING OCEAN</strong></div><span className="lq-set">SET 01</span></header>
+ return <main className="lq-shell"><header className="lq-header"><button onClick={phase==='menu'?leave:menu} className="lq-back">‹ {phase==='menu'?'Quest':'メニュー'}</button><div><small>VOCADASH / GRADE 3</small><strong>Listening Ocean</strong></div><span className="lq-set">SET 01</span></header>
  {phase==='menu'?<section className="lq-menu">
- <div className="lq-hero"><small>LISTEN · LEARN · LEVEL UP</small><h1>耳から、英語をつかもう。</h1><p>オリジナル音声30問・採点対応20問</p></div>
+ <div className="lq-hero fc-hero-title"><div><small>VOCADASH EXAM LIBRARY / GRADE 3</small><h1>Listening Ocean</h1><p>耳から、英語をつかもう。オリジナル音声30問・採点対応20問</p></div><span className="fc-hero-seal"><ExamLibraryIcon name="listening"/></span></div>
  <div className="lq-mode" aria-label="学習モード">{[['practice','練習モード','繰り返し再生・すぐに解説'],['test','テスト練習','再生回数制限・最後に採点']].map(([id,title,desc])=><button key={id} aria-pressed={mode===id} onClick={()=>{setMode(id);if(id==='test'&&group===2)setGroup(0)}}><strong>{title}</strong><small>{desc}</small></button>)}</div>
  <div className="lq-parts">{[0,1,2,3].map(p=><button key={p} disabled={mode==='test'&&p===2} aria-pressed={group===p} onClick={()=>setGroup(p)}><small>{p?'PART '+p:'ALL'}</small><strong>{p?PARTS[p-1]:'まとめて学習'}</strong><span>{p===2?'10問 · 聴く練習のみ':p?'10問':mode==='test'?'20問':'30問'}</span></button>)}</div>
  <p className="lq-note">Part 2は選択肢照合中のため採点対象外。テスト練習はPart 1・3のみです。公式試験とは異なり、再生と移動は手動です。</p>
  <div className="lq-menu-footer"><span>{previous?'前回の記録 '+previous.score+' / '+previous.total+' 正解':'記録はこの端末に保存'}</span><button className="lq-primary" disabled={!chosen.length} onClick={()=>start(chosen)}>学習スタート →</button></div></section>:
  phase==='question'&&q?<section className="lq-work">
  <div className="lq-progress"><span>PART {q.part} · {PARTS[q.part-1]}</span><progress max={queue.length} value={idx+1}/><b>{idx+1} / {queue.length}</b></div>
- <div className="lq-question"><div className="lq-audio"><div className="lq-orb" aria-hidden="true">{status==='playing'?'♫':'◉'}</div><small>QUESTION {String(q.number).padStart(2,'0')}</small><h1>{q.part===1?'最も自然な返答を選ぼう':q.part===2?'会話を聞いてみよう':'英文と質問を聞こう'}</h1>
+ <div className="lq-question"><div className="lq-audio"><div className="lq-orb" aria-hidden="true"><ExamLibraryIcon name="listening"/></div><small>QUESTION {String(q.number).padStart(2,'0')}</small><h1>{q.part===1?'最も自然な返答を選ぼう':q.part===2?'会話を聞いてみよう':'英文と質問を聞こう'}</h1>
  <button className="lq-play" disabled={status!=='idle'||played>=limit} onClick={play}>{status==='playing'?'♫ 再生中…':status==='loading'?'読み込み中…':played>=limit?'✓ 再生完了':played?'↻ もう一度聞く':'▶ 音声を聞く'}</button><span role="status">{mode==='test'?played+' / '+limit+' 回 再生':played?played+' 回 再生済み':'イヤホンを推奨'}</span>{error&&<p role="alert">{error}</p>}</div>
  <div className="lq-response">{q.graded?<><h2>{q.part===1?'音声の選択肢から選ぼう':'答えを選ぼう'}</h2><div className={'lq-options '+(q.part===1?'lq-three':'')}>{q.options.map((opt,i)=><button key={i} aria-pressed={selected===i} disabled={!canAnswer||checked} className={checked?(i===q.answer?'right':i===selected?'wrong':''):selected===i?'selected':''} onClick={()=>setSelected(i)}><b>{i+1}</b>{q.part!==1&&<span>{opt}</span>}</button>)}</div>
  {mode==='practice'&&checked&&<div className="lq-feedback" role="status"><strong>{selected===q.answer?'✓ 正解！':'正解は '+(q.answer+1)+' 番'}</strong><span>{q.correct||q.explanation}</span>{q.script&&<button onClick={()=>setShowScript(v=>!v)}>{showScript?'英文を閉じる':'英文・質問を確認'}</button>}{showScript&&<p>{q.script}<br/><b>{q.question}</b></p>}</div>}</>:<div className="lq-ungraded"><h2>会話の聞き取り練習</h2><p>選択肢は準備中です。聞こえた内容と質問への答えを自分の言葉で考えましょう。</p><small>この問題は点数に含まれません。</small></div>}</div></div>
