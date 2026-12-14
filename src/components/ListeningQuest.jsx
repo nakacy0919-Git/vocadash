@@ -2,7 +2,6 @@ import React,{useEffect,useRef,useState} from 'react';
 import {SET01} from '../lib/listeningSet01.js';
 import './ListeningQuest.css';
 import ExamLibraryIcon from './ExamLibraryIcon.jsx';
-import './ExamLibraryTheme.css';
 
 const PARTS=['応答選択','会話理解','英文理解'];
 const KEY='vd-listening-set01-v1';
