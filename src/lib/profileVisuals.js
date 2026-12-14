@@ -1,3 +1,5 @@
+import grade3ExampleImages from '../data/grade3ExampleImages.json' with {type:'json'};
+
 // Authored visual assets. A headword image is conceptual; example images belong
 // to an exact sentence, not to its position in a list or a different sense.
 const key=value=>String(value||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
@@ -47,7 +49,12 @@ export function bookConceptVisual(entry){
  const pattern=senseImageMeaning[word];if(pattern&&!pattern.test(meaning))return null;
  return conceptVisual(entry?.word);
 }
-export function exampleVisual(word,sentence){return visuals[key(word)]?.examples?.[sentenceKey(sentence)]||null;}
+export function exampleVisual(word,sentence){
+ const normalized=sentenceKey(sentence).replace(/[“”]/g,'"');
+ const authored=visuals[key(word)]?.examples?.[normalized];
+ const src=Object.hasOwn(grade3ExampleImages,normalized)?grade3ExampleImages[normalized]:null;
+ return authored||(src?{src,alt:'英文の場面イメージ'}:null);
+}
 
 const uploadedGalleries=typeof __VOCADASH_WORD_GALLERIES__==='undefined'?{}:__VOCADASH_WORD_GALLERIES__;
 const posNames={noun:'名詞',n:'名詞',verb:'動詞',v:'動詞',adjective:'形容詞',adj:'形容詞',adverb:'副詞',adv:'副詞',preposition:'前置詞',prep:'前置詞',conjunction:'接続詞',pronoun:'代名詞'};

@@ -57,7 +57,7 @@ test('school-stage counts are backed by the active vocabulary corpus',()=>{
 });
 
 import {bookWithElementary,bookScope,bookScopeCounts} from './vocaSheet.js';
-import {conceptVisual,bookConceptVisual} from './profileVisuals.js';
+import {conceptVisual,bookConceptVisual,exampleVisual} from './profileVisuals.js';
 test('elementary supplement retains every source headword without changing existing IDs or numbering',()=>{
  const root=new URL('../../data/vocabulary-drafts/',import.meta.url),m=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
  const records=m.batchFiles.flatMap(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')).records),base=bookWords(records),all=bookWithElementary(records);
@@ -232,4 +232,12 @@ test('qualification scope matches actual generated senses and authored headwords
  assert.deepEqual(bookFilter(words,scope.level,'','all','number','all','all',index).map(w=>w.id),['w1','w2']);
  assert.deepEqual(bookFilter(words,scope.level,'','noun','number','all','all',index).map(w=>w.id),['w1']);
  assert.equal(bookFilter(words,'A1').length,3);
+});
+
+test('registered sentence illustrations resolve by the full example, not the headword',()=>{
+ const visual=exampleVisual('a.m.','The museum opens at nine a.m.');
+ assert.equal(visual?.src,'/images/elementary-examples/am.webp');
+ assert.deepEqual(exampleVisual('a.m.','  the museum opens at nine a.m.  '),visual);
+ assert.equal(exampleVisual('a.m.','The museum opens at seven a.m.'),null);
+ assert.equal(exampleVisual('important','Sleep is important for learning.')?.src,'/images/word-profiles/important-sleep-learning.webp');
 });
