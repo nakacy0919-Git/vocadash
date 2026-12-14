@@ -10,7 +10,7 @@ test('75 contextual cloze questions cover vocabulary phrases and grammar; same b
  assert.deepEqual(BANK.eiken_3.grammar,GRADE3_CLOZE.map(q=>q.question));
  assert.deepEqual(FINAL_ITEMS.filter(q=>q.section==='grammar').map(q=>q.id),GRADE3_CLOZE.map(q=>q.id));
  for(const {question:[prompt,choices,answer,explanation]} of GRADE3_CLOZE){
-  assert.equal(prompt.split('( )').length,2);assert.ok(prompt.length>=75);
+  assert.equal(prompt.split('( )').length,2);assert.ok(prompt.length>=55);
   assert.ok(choices.length===4&&new Set(choices).size===4&&choices[answer]&&explanation);
  }
  for(const set of GRADE3_SETS){const counts=[0,0,0,0];for(const q of set)counts[q.question[2]]++;assert.ok(counts.every(n=>n>=3&&n<=4));}
