@@ -3,24 +3,24 @@ const data=[
     "vocabulary",
     "Mina wants to learn more about the stars. She borrowed a book about ( ) from the school library.",
     [
-      "space",
-      "music",
       "sports",
+      "music",
+      "space",
       "history"
     ],
-    0,
+    2,
     "星について学びたいので、宇宙（space）についての本を借りました。"
   ],
   [
     "vocabulary",
     "Our town has a swimming ( ) near the station. Many children go there to swim during summer vacation.",
     [
-      "bridge",
       "pool",
+      "bridge",
       "field",
       "factory"
     ],
-    1,
+    0,
     "swimming pool は「プール」。次の文の swim が手がかりです。"
   ],
   [
@@ -29,10 +29,10 @@ const data=[
     [
       "news",
       "food",
-      "help",
-      "sleep"
+      "sleep",
+      "help"
     ],
-    2,
+    3,
     "give someone some help は「人を手伝う」。一人で箱を運べない状況です。"
   ],
   [
@@ -40,23 +40,23 @@ const data=[
     "The train was so ( ) that Yuki could not find a seat. She had to stand all the way to school.",
     [
       "quiet",
-      "early",
+      "crowded",
       "slow",
-      "crowded"
+      "early"
     ],
-    3,
+    1,
     "座席が見つからないほど混んでいたので crowded（混雑した）が適切です。"
   ],
   [
     "vocabulary",
     "The soccer game was canceled because of the heavy rain. All the players were very ( ) because they had practiced for weeks.",
     [
-      "disappointed",
-      "hungry",
       "healthy",
+      "hungry",
+      "disappointed",
       "famous"
     ],
-    0,
+    2,
     "何週間も練習してきた試合が中止になり、がっかりした（disappointed）という文脈です。"
   ],
   [
@@ -75,12 +75,12 @@ const data=[
     "vocabulary",
     "We had a school trip to a farm yesterday. I had a chance to feed the animals, and it was a wonderful ( ) for me.",
     [
-      "message",
-      "subject",
       "experience",
+      "subject",
+      "message",
       "machine"
     ],
-    2,
+    0,
     "実際に動物に餌をやったことは experience（経験）です。"
   ],
   [
@@ -99,12 +99,12 @@ const data=[
     "phrase",
     "Taro is not at home now. He went to the station to ( ) his aunt, who is coming from Osaka by train.",
     [
-      "pick up",
       "turn off",
+      "pick up",
       "put on",
       "give up"
     ],
-    0,
+    1,
     "pick up 人 は「人を迎えに行く」。電車で来るおばを駅で迎えます。"
   ],
   [
@@ -112,11 +112,11 @@ const data=[
     "My little sister wants to join the tennis club. She is looking ( ) to playing with her friends after school.",
     [
       "up",
-      "forward",
+      "back",
       "around",
-      "back"
+      "forward"
     ],
-    1,
+    3,
     "look forward to ～ing は「～することを楽しみにする」。"
   ],
   [
@@ -135,24 +135,24 @@ const data=[
     "grammar",
     "I started learning the guitar last year. I have practiced it every day ( ) then.",
     [
-      "during",
+      "since",
       "until",
       "before",
-      "since"
+      "during"
     ],
-    3,
+    0,
     "since then は「それ以来」。現在完了と組み合わせて過去から今までの継続を表します。"
   ],
   [
     "grammar",
     "The cake on the table looks delicious. It was ( ) by my younger brother this morning.",
     [
-      "made",
+      "makes",
       "making",
       "make",
-      "makes"
+      "made"
     ],
-    0,
+    3,
     "was made は受け身。ケーキは弟によって作られました。"
   ],
   [
@@ -160,23 +160,23 @@ const data=[
     "I want to visit the new museum this weekend. Do you know ( ) it opens on Sundays?",
     [
       "which",
-      "when",
       "who",
+      "when",
       "whose"
     ],
-    1,
+    2,
     "when it opens は「何時に開くか」という間接疑問文です。"
   ],
   [
     "grammar",
     "My cousin gave me a book for my birthday. It is the most interesting story that I have ever ( ).",
     [
-      "readed",
-      "reading",
+      "to read",
       "read",
+      "reading",
       "reads"
     ],
-    2,
+    1,
     "have ever read は「これまで読んだことがある」。read の過去分詞も read と書きます。"
   ]
 ];
