@@ -6,6 +6,7 @@ import {scoreReading} from '../lib/reading.js';
 import {playModelSpeech,cancelModelSpeech} from '../lib/modelSpeech.js';
 import {BANK,LEVELS,STAGES,localDay,wordQuestions,readingItems,dailyWriting} from '../lib/examQuest.js';
 import './ExamQuest.css';
+import ListeningQuest from './ListeningQuest.jsx';
 const modules=import.meta.glob('../data/*.json');
 const loader=(c,u)=>draftCourseLoader(c,u)|| (categoryUnit(c,u)?async()=>({default:categoryUnit(c,u)}):modules[sourcePath(c,u).replace('./data/','../data/')]);
 const KEY='vd-exam-quest-v1';
@@ -43,6 +44,7 @@ export default function ExamQuest(){
  function changeLevel(v){back();setWords([]);setBusy(true);setLevel(v);setUnit('');}
  const count=writing.trim()?writing.trim().split(/\s+/).length:0;
  const canStart=id=>!['vocab','speak'].includes(id)||(!busy&&!error&&(id==='vocab'?vocab.length:speaking.length)>0);
+ if(stage==='listening'&&level==='eiken_3')return <ListeningQuest onBack={back}/>;
  return <main className="eq-shell"><header className="eq-head"><a href="/">‹ VocaDash</a><div><small>VOCADASH</small><strong>EXAM QUEST</strong></div><span>✦ {progress.xp||0} XP</span></header>
  <div className="eq-inner">{storageError&&<p role="alert">学習記録を端末に保存できません。</p>}{!stage?<><section className="eq-hero"><small>ROAD TO SUCCESS</small><h1>毎日、ひとつ先へ。</h1><p>語彙・音読・読解・リスニングを冒険しよう。</p><div className="eq-select"><label>目標の級<select value={level} onChange={e=>changeLevel(e.target.value)}>{LEVELS.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>語彙ユニット<select value={unitId||''} onChange={e=>{setWords([]);setBusy(true);setUnit(e.target.value);}}>{units.map(u=><option key={u.id} value={u.id}>{u.label}</option>)}</select></label></div><div className="eq-progress"><span>今日のミッション {done.length}/{stages.length}</span><progress max={stages.length} value={done.length}/><small>学習日数 {Object.keys(progress.days||{}).length}日</small></div></section>
  {error&&<p role="alert">{error} <button onClick={()=>setRetry(v=>v+1)}>再試行</button></p>}{busy&&<p role="status">語彙教材を準備中…</p>}
