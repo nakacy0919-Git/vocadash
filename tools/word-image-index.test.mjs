@@ -27,3 +27,14 @@ test('indexes new alphabet folders, old uploads, exact variants and encoded path
   assert.equal(map['go-ex1'],undefined);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+test('shares reviewed photos only when present and preserves dedicated images',()=>{
+ const root=mkdtempSync(join(tmpdir(),'voca-shared-'));
+ try{
+  assert.equal(wordImageIndex(root).domesticity,undefined);
+  writeFileSync(join(root,'domestic.webp'),'fixture');
+  assert.deepEqual(wordImageGalleryIndex(root).domesticity,['/images/word-profiles/domestic.webp']);
+  assert.equal(wordImageIndex(root).domestically,undefined);
+  writeFileSync(join(root,'domesticity.webp'),'fixture');
+  assert.deepEqual(wordImageGalleryIndex(root).domesticity,['/images/word-profiles/domesticity.webp']);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
