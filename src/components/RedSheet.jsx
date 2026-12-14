@@ -12,7 +12,7 @@ const elementaryExampleMap = new Map(elementaryExampleImages.map(x=>[normalizeEx
 const highschoolExampleMap = new Map(highschoolExampleImages.map(x=>[normalizeExample(x.example),x]));
 import {compactBookGroups} from '../lib/vocaSheet.js';
 import PocketSettings from './PocketSettings.jsx';
-import {conceptVisual,bookConceptVisual,bookConceptGallery} from '../lib/profileVisuals.js';
+import {conceptVisual,bookConceptVisual,bookConceptGallery,exampleVisual as registeredExampleVisual} from '../lib/profileVisuals.js';
 import BookCollocation,{BookLexical} from './BookLexical.jsx';
 import BookReading,{bookReadKey,readBookHistory,BookReadingBadge} from './BookReading.jsx';
 
@@ -102,7 +102,8 @@ export default function RedSheet({items,start,page,total,onSpeak,sound,showExamp
   const examples=examplesFor(w),ex=examples[book?Math.min(bookExampleIndex,Math.max(0,examples.length-1)):0],parts=targetParts(ex?.en,w.word),matched=parts.some(p=>p.target);
   const field=(name,valueOverride)=>{const red=isRedField(mode,overrides,w.id,name),cls='rs-field rs-'+name+(red?' rs-red-ink':'')+(custom?' rs-editable':'');const value=valueOverride??(w[name]||'—');return !filtered&&custom?<button type="button" className={cls} aria-pressed={red} aria-label={(name==='word'?'英単語':'日本語訳')+'の消える文字を切り替える '+value} onClick={()=>toggle(w.id,name)}>{value}</button>:<span className={cls} lang={name==='word'?'en':'ja'}>{value}</span>;};
   const visual=book?bookConceptVisual(w):conceptVisual(w.word),gallery=book&&!filtered?bookConceptGallery(w):[];
-  const exampleVisual=book&&bookExampleImages&&ex?(bookExampleImages==='high'?highschoolExampleMap:elementaryExampleMap).get(normalizeExample(ex.en)):null;
+  const schoolExample=book&&bookExampleImages&&ex?(bookExampleImages==='high'?highschoolExampleMap:elementaryExampleMap).get(normalizeExample(ex.en)):null;
+  const exampleVisual=book&&ex?schoolExample||registeredExampleVisual(w.word,ex.en):null;
   const groups=w.meaningGroups||[];
   const {primary,extra}=compactBookGroups(groups,w.senseIndex);
   const posTag=g=>{const active=g.indices.includes(w.senseIndex),label=/^contraction\.?$/i.test(String(g.partOfSpeech||'').trim())?'短縮形':posLabel(g.partOfSpeech);return filtered?<span className="rs-book-pos" data-pos={g.posKind} data-active={active}>{label}</span>:<button type="button" className="rs-book-pos" data-pos={g.posKind} data-active={active} aria-pressed={active} title={label+'の意味・例文を表示'} onClick={()=>onBookSense?.(w.bookId,g.indices[0])}>{label}</button>;};
