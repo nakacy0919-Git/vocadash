@@ -65,6 +65,16 @@ const sharedPhotos={
   "ornamental": "ornament",
   "reluctantly": "reluctant"
 };
+// Grade 4: share existing conceptual imagery for inflections and equivalent forms.
+const grade4SharedPhotos={
+  "celebrate":"celebration",
+  "message":"text message",
+  "pictures":"album",
+  "tallest":"tall",
+  "p.m.":"afternoon",
+  "pm":"afternoon",
+  "p.m./p.m./pm/pm":"afternoon"
+};
 const authoredExamples=new Set(['important-sleep-learning','important-team-meeting']);
 // Explicit equivalents only; do not let approximate matches override an actual image.
 const equivalents={'color_colour':['color','colour'],'eat ate':['eat','ate'],'enjoy enjoyed':['enjoy','enjoyed'],'go went':['go','went'],'have had':['have','had'],'make made':['make','made'],'watch watched':['watch','watched'],'see saw':['see']};
@@ -94,7 +104,7 @@ export function wordImageIndex(root=fileURLToPath(new URL('../public/images/word
    aliases.set(word,src);add(word,src);
   }
  }
- for(const [word,source] of Object.entries(sharedPhotos)){
+ for(const [word,source] of Object.entries({...sharedPhotos,...grade4SharedPhotos})){
   const src=exact.get(source);
   if(src&&!exact.has(word)&&!concept.has(word)&&!aliases.has(word)){
    aliases.set(word,src);add(word,src);
