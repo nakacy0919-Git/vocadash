@@ -40,3 +40,59 @@
 @media(max-width:640px){.ftf-menu-cards{grid-template-columns:1fr}.ftf-menu-inner{margin:0 auto}.ftf-menu-header h1{font-size:32px}.ftf-mode-art{min-height:110px;aspect-ratio:3}.ftf-setup h1 span{display:block;margin:5px 0 0}}
 @media(max-height:520px){.ftf-player{grid-template-rows:42px minmax(0,1fr) 80px;padding:5px;gap:5px}.ftf-head{padding:3px 6px}.ftf-identity .vb-character-portrait{width:34px}.ftf-options button{gap:2px;padding:4px}.ftf-options button span{width:23px;height:23px;font-size:12px}.ftf-options button b{font-size:13px}.ftf-options button b.long{font-size:11px}.ftf-options button b.very-long{font-size:9px}.ftf-prompt h2{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.ftf-root *,.ftf-menu *{animation:none!important;transition:none!important}.ftf-sparks{display:none}}
+
+
+/* Fit both arena choices inside the usable browser viewport, not the page height. */
+.ftf-menu{height:100dvh;max-height:100%;overflow:hidden;padding:clamp(10px,2vh,24px) clamp(12px,3vw,42px);display:grid;grid-template-rows:minmax(0,1fr)}
+.ftf-menu-inner{height:100%;min-height:0;width:min(1200px,100%);margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.4vh,15px)}
+.ftf-menu-header{padding-bottom:7px;gap:8px}
+.ftf-menu-header h1{font-size:clamp(26px,5vh,43px);margin:2px 0}
+.ftf-menu-header small{font-size:10px}
+.ftf-menu-header p{font-size:12px;margin:2px 0}
+.ftf-menu-title small{font-size:10px}
+.ftf-menu-title h2{font-size:clamp(18px,3.6vh,30px);margin:2px 0}
+.ftf-menu-title p{font-size:12px;margin:2px 0}
+.ftf-menu-cards{min-height:0;gap:clamp(8px,2vw,18px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.ftf-mode-card{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:18px}
+.ftf-mode-art{min-height:0;aspect-ratio:auto;height:100%;gap:5px}
+.ftf-mode-art .vb-character-portrait{width:21%;max-width:112px;max-height:70%}
+.ftf-mode-art svg{width:30%;max-height:78%}
+.ftf-mode-copy{padding:clamp(8px,1.6vh,18px);gap:4px;min-height:0}
+.ftf-mode-copy>strong{font-size:clamp(17px,3.2vh,27px)}
+.ftf-mode-copy>span{font-size:clamp(11px,1.9vh,13px);line-height:1.35}
+.ftf-mode-meta{padding-top:5px;margin-top:3px;font-size:11px}
+.ftf-mode-meta i{width:26px;height:26px;font-size:17px}
+.ftf-menu-note{font-size:10px}
+@media(max-width:640px) and (orientation:portrait){.ftf-menu-cards{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.ftf-mode-card{grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.ftf-mode-art{border-bottom:0;border-right:1px solid #c4b184}.ftf-mode-art:before{inset:5px}.ftf-mode-copy{align-content:center}.ftf-menu-header h1{font-size:26px}.ftf-mode-meta{font-size:10px}}
+@media(max-height:480px){.ftf-menu-header p,.ftf-menu-title p,.ftf-menu-note{display:none}.ftf-menu-inner{grid-template-rows:auto auto minmax(0,1fr)}.ftf-menu-header h1{font-size:25px}.ftf-mode-copy{padding:6px 9px}.ftf-mode-copy>strong{font-size:17px}.ftf-mode-meta i{width:20px;height:20px}.ftf-mode-art:before{inset:5px}}
+
+
+/* Final score takes the entire player panel; review is a separate view. */
+.ftf-player.ftf-finished{grid-template-rows:minmax(0,1fr);padding:clamp(5px,1vh,12px)}
+.ftf-result.ftf-final-card{grid-row:1;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;align-items:center;justify-items:center;gap:clamp(3px,1vh,10px);padding:clamp(8px,1.8vh,18px);background:radial-gradient(ellipse at 50% 10%,#fffef7,#f5f0e0);border-radius:18px}
+.ftf-final-card.is-winner{background:radial-gradient(ellipse at 50% 25%,#fffce7,#ffe8a1 85%);border:2px solid #e9ba55;box-shadow:inset 0 0 0 3px #fff8d9,0 0 20px #f4cc5c75}
+.ftf-final-top{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#685e42;font-size:clamp(9px,1.4vh,13px);font-weight:850;letter-spacing:.04em;z-index:1}
+.ftf-final-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;gap:2px;z-index:1}
+.ftf-final-hero .ftf-result-portrait{width:clamp(45px,11vh,110px);margin:0;border:2px solid #dcc58b;flex:none}
+.ftf-final-hero h2{font:900 clamp(23px,5.1vh,52px)/1 Georgia,serif;letter-spacing:-.03em;margin:2px 0;color:var(--ink)}
+.ftf-final-card.is-winner .ftf-final-hero h2{color:#986318;text-shadow:0 1px #fff9e5;animation:ftf-victory-pop .8s cubic-bezier(.15,.9,.35,1.25) both}
+.ftf-final-caption{font-size:clamp(10px,1.8vh,16px);font-weight:800;color:#686346}
+.ftf-victory-crown{width:clamp(31px,6vh,58px);height:clamp(20px,4vh,38px);animation:ftf-victory-pop .8s .1s both}
+.ftf-victory-crown svg{width:100%;height:100%;overflow:visible}
+.ftf-final-score{z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
+.ftf-final-score>small{font-size:clamp(10px,1.5vh,14px);font-weight:900;letter-spacing:.18em;color:#796b48}
+.ftf-final-score .ftf-score{font-size:clamp(46px,11vh,112px);font-weight:950;letter-spacing:-.055em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ftf-final-score .ftf-score small{font-size:clamp(16px,3vh,29px);letter-spacing:0}
+.ftf-final-card.is-winner .ftf-final-score .ftf-score{color:#875b19;animation:ftf-victory-pop .9s .15s both}
+.ftf-final-stats{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;z-index:1}
+.ftf-final-stats>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #decfa6;background:#ffffff8c;border-radius:10px;padding:5px 2px}
+.ftf-final-stats b{font-size:clamp(17px,3.1vh,30px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ftf-final-stats span{font-size:clamp(9px,1.5vh,13px);font-weight:750;margin-top:3px;color:#615b48}
+.ftf-review-toggle{position:relative;z-index:1;background:#ffffffa0;color:#345643;border:1px solid #c7d5b8;border-radius:9px;padding:5px 10px;min-height:28px;font-size:clamp(10px,1.6vh,14px)!important;font-weight:800!important}
+.ftf-final-review{grid-row:2/-1;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;z-index:1}.ftf-final-review .ftf-review{flex:1;min-height:0;overflow:auto;touch-action:pan-y;margin:0}
+.ftf-victory-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.ftf-victory-confetti i{position:absolute;left:var(--x);top:-12px;width:7px;height:11px;background:var(--color);border-radius:2px;opacity:0;animation:ftf-confetti-fall 2.6s var(--delay) ease-in both}
+@keyframes ftf-confetti-fall{0%{transform:translateY(-12px) rotate(0);opacity:0}10%{opacity:.95}85%{opacity:.85}100%{transform:translateY(65vh) rotate(var(--spin));opacity:0}}
+@keyframes ftf-victory-pop{0%{opacity:0;transform:scale(.65)}65%{opacity:1;transform:scale(1.10)}100%{opacity:1;transform:scale(1)}}
+@media(max-height:520px){.ftf-result.ftf-final-card{padding:6px;gap:3px}.ftf-final-hero .ftf-result-portrait{width:39px}.ftf-final-hero h2{font-size:24px}.ftf-final-score .ftf-score{font-size:clamp(38px,10vh,62px)}.ftf-final-stats>div{padding:3px 2px}.ftf-review-toggle{min-height:25px}}
+@media(prefers-reduced-motion:reduce){.ftf-victory-confetti{display:none}.ftf-final-card *{animation:none!important}}

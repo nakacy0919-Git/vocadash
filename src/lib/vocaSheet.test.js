@@ -228,7 +228,7 @@ test('qualification scope matches actual generated senses and authored headwords
  const scope=bookScope('exam','eiken_5');
  assert.equal(scope.level,'eiken_5');
  assert.deepEqual(BOOK_EXAMS.map(([id])=>id),['eiken_5','eiken_4','eiken_3','eiken_pre2','eiken_pre2plus','eiken_2','eiken_pre1','eiken_1']);
- assert.deepEqual(BOOK_EXAMS.map(([,label])=>label),['検定五級','検定四級','検定三級','検定準二級','検定準二級プラス','検定二級','検定準一級','検定一級']);
+ assert.deepEqual(BOOK_EXAMS.map(([,label])=>label),['検定5級','検定4級','検定3級','検定準2級','検定準2級プラス','検定2級','検定準1級','検定1級']);
  assert.deepEqual(bookFilter(words,scope.level,'','all','number','all','all',index).map(w=>w.id),['w1','w2']);
  assert.deepEqual(bookFilter(words,scope.level,'','noun','number','all','all',index).map(w=>w.id),['w1']);
  assert.equal(bookFilter(words,'A1').length,3);

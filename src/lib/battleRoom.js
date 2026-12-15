@@ -1,6 +1,7 @@
 // Host-authoritative room state. No answer keys or choice history before reveal.
 import {battleCharacter,characterName} from "./battleCharacters.js";
 export const ROUND_MS=20000,MAX_PLAYERS=6;
+const BONUS_POINTS=20;
 const player=(id,name,characterId=null)=>({id,name,characterId,connected:true,score:0,correct:0,answeredCount:0,streak:0,bestStreak:0,ms:0,seat:0});
 export function createRoom(code,name,hostId='host',hostMode='player',characterId=null){
  const mode=hostMode==='theater'?'theater':'player';
@@ -21,6 +22,8 @@ export function leaveRoom(room,id){
 export function startRound(room,now=Date.now()){
  if(room.phase!=='lobby'&&room.phase!=='reveal')return false;
  if(room.phase==='lobby'&&(room.players.filter(p=>p.connected).length<2||!room.questions.length))return false;
+ // A shared bonus opens only if at least one player answered the preceding question correctly.
+ if(room.phase==='reveal'&&room.questions[room.round+1]?.bonus&&!Object.values(room.answers).some(a=>a.correct))room.questions.splice(room.round+1,1);
  room.round++;room.answers=Object.create(null);
  if(room.round>=room.questions.length){room.phase='finished';room.deadline=0;return true;}
  room.phase='question';room.startedAt=now;room.deadline=now+ROUND_MS;return true;
@@ -29,7 +32,7 @@ export function submitRound(room,id,round,choice,now=Date.now()){
  if(room.phase!=='question'||room.round!==round||now>=room.deadline||Object.hasOwn(room.answers,id)||!Number.isInteger(choice)||choice<0||choice>3)return false;
  const p=room.players.find(p=>p.id===id&&p.connected);if(!p)return false;
  const correct=choice===room.questions[round].correct,ms=Math.max(0,Math.min(ROUND_MS,now-room.startedAt));
- const points=correct?1000+Math.floor(500*(ROUND_MS-ms)/ROUND_MS):0;
+ const points=correct?(room.questions[round].bonus?BONUS_POINTS:1000+Math.floor(500*(ROUND_MS-ms)/ROUND_MS)):0;
  room.answers[id]={choice,correct,ms,points};return true;
 }
 export function shouldReveal(room,now=Date.now()){
@@ -48,5 +51,5 @@ export function resultRows(players,total){
 export function publicRoom(room,recipient,now=Date.now()){
  const q=room.questions[room.round],revealed=room.phase==='reveal'||room.phase==='finished';
  const players=rankedPlayers(room.players).map(p=>({...p,answered:Object.hasOwn(room.answers,p.id),...(room.phase==='reveal'?{roundAnswer:room.answers[p.id]||null}: {})}));
- return {code:room.code,hostName:room.hostName,hostCharacterId:room.hostCharacterId,hostMode:room.hostMode,phase:room.phase,round:room.round,total:room.questions.length,remainingMs:Math.max(0,room.deadline-now),settings:room.settings||{},players,selfId:recipient,ownAnswer:revealed?room.answers[recipient]||null:null,question:q?{prompt:q.prompt,options:q.options,format:q.format,...(revealed?{correct:q.correct,meaning:q.meaning,word:q.word}: {})}:null};
+ return {code:room.code,hostName:room.hostName,hostCharacterId:room.hostCharacterId,hostMode:room.hostMode,phase:room.phase,round:room.round,total:room.questions.length,remainingMs:Math.max(0,room.deadline-now),settings:room.settings||{},players,selfId:recipient,ownAnswer:revealed?room.answers[recipient]||null:null,question:q?{prompt:q.prompt,options:q.options,format:q.format,bonus:!!q.bonus,...(revealed?{correct:q.correct,meaning:q.meaning,word:q.word}: {})}:null};
 }
