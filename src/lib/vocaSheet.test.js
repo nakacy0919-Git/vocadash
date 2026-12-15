@@ -245,7 +245,7 @@ test('registered sentence illustrations resolve by the full example, not the hea
 test('pre-2 illustrations resolve from full sentences and reference distinct WebP files',()=>{
  const manifest=JSON.parse(readFileSync(new URL('../data/pre2ExampleImages.json',import.meta.url),'utf8'));
  const entries=Object.entries(manifest);
- assert.equal(entries.length,1000);
+ assert.equal(entries.length,1345);
  assert.equal(new Set(entries.map(([,src])=>src)).size,entries.length);
  for(const [sentence,src] of entries){
   assert.equal(exampleVisual('any-headword',sentence)?.src,src);
