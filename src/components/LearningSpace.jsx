@@ -94,7 +94,7 @@ export const missions=[
  ['発展学習','ADVANCED','✦','上級・画像と音声','violet'],
  ['多角度語彙クイズ','QUIZ','◈','意味・例文・発音から語彙を定着','mint']
 ];
-export default function LearningSpace({catalog,selection,onStart,onResume,onLibrary,onVocaSheet,onGrammar,onGrammarUniverse,onQuizStudio,onSettings,progress,courseLabel,unitLabel,stats,today,allLearned,allDue,loading,error,onRetry,onExplore,onLookup,onSpeak,onDash,unitAvailable,externalCategory,onCategoryConsumed,resumeCourseLabel,resumeUnitLabel,resumeProgress}){
+export default function LearningSpace({catalog,selection,onProgressOpen,onStart,onResume,onLibrary,onVocaSheet,onGrammar,onGrammarUniverse,onQuizStudio,onSettings,progress,courseLabel,unitLabel,stats,today,allLearned,allDue,loading,error,onRetry,onExplore,onLookup,onSpeak,onDash,unitAvailable,externalCategory,onCategoryConsumed,resumeCourseLabel,resumeUnitLabel,resumeProgress}){
  const [goal,setGoal]=useState(null),[step,setStep]=useState(0),[picked,setPicked]=useState(null),[unitId,setUnitId]=useState(null),[query,setQuery]=useState(''),[exploreError,setExploreError]=useState(''),[busy,setBusy]=useState(false),[page,setPage]=useState(0),[reviewOnly,setReviewOnly]=useState(false),[searchText,setSearchText]=useState('');
  const [lang,setLang]=useState(()=>{try{return localStorage.getItem('vd-library-language')==='en'?'en':'ja'}catch{return 'ja'}}),[found,setFound]=useState(null);
  const [sheetGuide,setSheetGuide]=useState(false),[classroomBadge,setClassroomBadge]=useState(null);
@@ -106,7 +106,7 @@ export default function LearningSpace({catalog,selection,onStart,onResume,onLibr
  const groupNames=['CEFR levels','School & entrance exams','English proficiency tests','Topics','Parts of speech','School materials','Advanced','Vocabulary quiz'];
  const groupName=group=>lang==='en'?(groupNames[missions.findIndex(m=>m[0]===group)]||group):group==='英検対策'?'検定対策':group;
  const close=()=>{searchEpoch.current++;setBusy(false);setFound(null);setGoal(null);setStep(0);setExploreError('');setPage(0)};
- const begin=(id,review=false)=>{searchEpoch.current++;setBusy(false);setFound(null);setGoal(id);setStep(0);setPicked(null);setUnitId(null);setQuery('');setExploreError('');setPage(0);setReviewOnly(review)};
+ const begin=(id,review=false)=>{if(id==='progress')onProgressOpen?.();searchEpoch.current++;setBusy(false);setFound(null);setGoal(id);setStep(0);setPicked(null);setUnitId(null);setQuery('');setExploreError('');setPage(0);setReviewOnly(review)};
  useEffect(()=>{if(externalCategory){begin(externalCategory.group);onCategoryConsumed?.();}},[externalCategory]);
  const available=catalog.filter(c=>c.units.some(u=>unitAvailable(c.id,u.id))),current=available.find(c=>c.id===selection.courseId);
  const lessonCount=available.reduce((n,c)=>n+c.units.filter(u=>unitAvailable(c.id,u.id)).length,0);
