@@ -1,3 +1,4 @@
+import CdnImage from './components/CdnImage.jsx';
 import {playProfileWarp,cancelProfileWarp} from './lib/profileWarp.js';
 import {playModelSpeech,cancelModelSpeech} from './lib/modelSpeech.js';
 import {recordClassroom, startQuestion} from './classroom/client';
@@ -591,7 +592,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
                       className={(mode === 'listening' ? 'vd-image-choice ' : 'vd-choice ') + (feedback !== null && opt.correct ? 'is-correct' : '') + (feedback === opt.id && !opt.correct ? 'is-wrong' : '')}
                     >
                       {mode === 'listening' ? (
-                        <><span className="vd-image-letter">{String.fromCharCode(65 + i)}</span><img src={opt.image} alt={'選択肢 ' + String.fromCharCode(65 + i)}/></>
+                        <><span className="vd-image-letter">{String.fromCharCode(65 + i)}</span><CdnImage src={opt.image} alt={'選択肢 ' + String.fromCharCode(65 + i)}/></>
                       ) : (
                         <><span>{i + 1}</span><strong>{opt.text}</strong></>
                       )}
@@ -619,7 +620,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
                 {mode === 'sentence' ? (
                   <div className={'vd-sentence-study'+((stage5Word(current)||current.image && !imageError) ? ' has-image' : '')}>
                     <div className="vd-word-eyebrow"><span>LEARN IN CONTEXT</span><span className="vd-course-badge">{course.short}</span></div>
-                    {stage5Word(current)?<LearningImage className="vd-sentence-picture" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <img className="vd-sentence-picture" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
+                    {stage5Word(current)?<LearningImage className="vd-sentence-picture" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <CdnImage className="vd-sentence-picture" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
                     <div className="vd-sentence-content">
                       <QuizSentence text={current.english} highlightWord={current.word}/>
                       <div className="vd-sentence-tools">
@@ -643,7 +644,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
                 <div className="vd-word-heading"><h2>{current.word}</h2><button className="vd-sound" disabled={!store.settings.sound} aria-label="単語の発音を聞く" onClick={() => speak(current)}><Icon name="speaker" size={26}/></button><UniverseLaunchButton entry={current} onLaunch={openUniverse}/></div>
                 {current.pronunciation && <p className="vd-phonetic">{current.pronunciation}</p>}
                 {revealed ? <div className="vd-word-detail"><div className="vd-meaning-caption">MEANING</div><h3>{current.meaning || current.japanese}</h3>
-                  {stage5Word(current)?<LearningImage className="vd-word-image" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <img className="vd-word-image" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
+                  {stage5Word(current)?<LearningImage className="vd-word-image" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <CdnImage className="vd-word-image" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
                   <div className="vd-example"><div><span>EXAMPLE SENTENCE</span><button disabled={!store.settings.sound} aria-label="例文を再生" onClick={() => speak(current, true)}><Icon name="speaker" size={17}/></button></div><p><HighlightedExample text={current.english} word={current.word}/></p><small>{current.japanese}</small></div>
                   {current.etymology && <p className="vd-etymology"><strong>語源・ヒント</strong> {current.etymology}</p>}
                   
