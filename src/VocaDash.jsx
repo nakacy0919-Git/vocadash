@@ -746,7 +746,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
               </label>
             </div>
             <h3>1回に出題する問題数</h3>
-            <p>検定一級マスターの100問も、少しずつ進められます。</p>
+            <p>検定1級マスターの100問も、少しずつ進められます。</p>
             <div className="vd-count-options">
               {[5,10,20,25,50,100,'all'].map(count => (
                 <button key={count} aria-pressed={String(store.settings.questionCount ?? 10) === String(count)}
