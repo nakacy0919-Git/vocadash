@@ -183,10 +183,11 @@ function ProgressMedallion({ value, title, detail, variant }) {
   );
 }
 function Brand() { return <div className="vd-brand"><span className="vd-brandmark"><Icon name="cards" size={23}/></span><div><strong>VocaDash</strong><small>VOCABULARY STUDIO</small></div></div>; }
-function useVocabulary(selection) {
+function useVocabulary(selection, enabled) {
   const [data, setData] = useState({ words: [], loading: true, error: '', key: '' });
   const [retryCount, setRetryCount] = useState(0);
   useEffect(() => {
+    if(!enabled)return;
     let active = true;
     const key=selection.courseId+':'+selection.unitId;
     const loader = unitLoader(selection.courseId, selection.unitId);
@@ -197,7 +198,7 @@ function useVocabulary(selection) {
       setData({ words: normalizeWords(mod.default || mod, selection.courseId, selection.unitId), loading: false, error: '', key });
     }).catch(() => { if (active) setData({ words: [], loading: false, error: '教材の読み込みに失敗しました。', key }); });
     return () => { active = false; };
-  }, [selection.courseId, selection.unitId, retryCount]);
+  }, [selection.courseId, selection.unitId, retryCount, enabled]);
   return { ...data, retry: () => setRetryCount(n => n + 1) };
 }
 
@@ -206,7 +207,10 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   const storageKey = classroomUserId ? STORAGE_KEY + ':classroom:' + classroomUserId : STORAGE_KEY;
   const [store, setStore] = useState(() => safeLoad(storageKey));
   const [selection, setSelection] = useState(() => classroomAssignment ? {courseId:classroomAssignment.course,unitId:classroomAssignment.unit} : store.lastSelection);
-  const { words, loading, error, retry, key:loadedKey } = useVocabulary(selection);
+  // A first-time visitor may only browse the home, open grammar or choose a different course.
+  // Returning learners retain their existing immediate resume/progress behavior.
+  const [needsVocabulary,setNeedsVocabulary]=useState(()=>Boolean(classroomAssignment||store.lastMission||Object.keys(store.records).length));
+  const { words, loading, error, retry, key:loadedKey } = useVocabulary(selection,needsVocabulary);
   const memoryStoreRef=useRef(store),memoryWordsRef=useRef(words);
   memoryStoreRef.current=store;memoryWordsRef.current=words;
   const storeExternalAttempt=useCallback(attempt=>{const before=quizMastery(memoryStoreRef.current.records[attempt.id]?.memory,attempt.at);const next=applyMemoryAttempt(memoryStoreRef.current,attempt);if(!safeSave(next,storageKey))throw Error('Memory storage unavailable');memoryStoreRef.current=next;setStore(next);return {before,after:quizMastery(next.records[attempt.id]?.memory,attempt.at)};},[storageKey]);
@@ -305,18 +309,21 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
   }, [words]);
 
   const selectCourse = id => {
+    setNeedsVocabulary(true);
     pendingMode.current=null;
     resetCard(); readingCounted.current.clear(); setAutoplay(false); setDashboardOpen(false);
     const next = { courseId: id, unitId: firstUnit(id) };
     setSelection(next); setStore(prev => ({ ...prev, lastSelection: next }));
   };
   const selectUnit = id => {
+    setNeedsVocabulary(true);
     pendingMode.current=null;
     resetCard(); readingCounted.current.clear(); setAutoplay(false); setDashboardOpen(false);
     const next = { courseId: course.id, unitId: id };
     setSelection(next); setStore(prev => ({ ...prev, lastSelection: next }));
   };
   const startMode = name => {
+    if(!needsVocabulary){startGuided(selection.courseId,selection.unitId,name);return;}
     if(name==='mission')setStore(prev=>({...prev,lastMission:selection}));
     if(name==='quiz'&&course.id==='eiken1_master'){name='fast';setMissionScope(null);setReturnToLibrary(mode==='library'&&!dashboardOpen);}
     pendingMode.current=null;
@@ -326,6 +333,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
     setQueue(makeSessionQueue(words, name, store.records, categoryCourse(selection.courseId)?{...store.settings,questionCount:'all',randomOrder:false}:store.settings));
   };
   const startGuided = (courseId,unitId,name) => {
+    setNeedsVocabulary(true);
     if(!unitLoader(courseId,unitId))return;
     // A selected periodic exam now opens the one-tap cloze practice instead of the vocabulary card grid.
     const requestedMode = classroomAssignment&&name==='mission'?'fast':courseId === 'regular' && name === 'library' ? 'periodic' : courseId==='eiken1_master'&&name==='quiz'?'fast':name;
@@ -518,7 +526,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
       </header>
       <div className="vd-page">
         {quizStudioOpen ? <QuizStudio initialLevel={course.id.startsWith('draft-')?course.short:'B1'} initialWord={quizStudioWord} preset={quizPreset} sound={store.settings.sound} onFeedback={correct=>playQuizFeedbackSound(correct,store.settings.sound)} onClose={()=>setQuizStudioOpen(false)} onAttempt={attempt=>storeExternalAttempt(quizMemoryAttempt(attempt))}/> : dashboardOpen ? (
-          <LearningSpace catalog={CATALOG} selection={selection} onStart={startGuided} onVocaSheet={()=>{pendingMode.current=null;resetCard();setAutoplay(false);setDashboardOpen(false);setMode('vocasheet');}} onGrammar={()=>{setAutoplay(false);stopAudio();setGrammarOpen('chapters');}} onGrammarUniverse={()=>{setAutoplay(false);stopAudio();setGrammarOpen('universe');}}
+          <LearningSpace catalog={CATALOG} selection={selection} onProgressOpen={()=>setNeedsVocabulary(true)} onStart={startGuided} onVocaSheet={()=>{pendingMode.current=null;resetCard();setAutoplay(false);setDashboardOpen(false);setMode('vocasheet');}} onGrammar={()=>{setAutoplay(false);stopAudio();setGrammarOpen('chapters');}} onGrammarUniverse={()=>{setAutoplay(false);stopAudio();setGrammarOpen('universe');}}
             onQuizStudio={(preset={})=>{resetCard();setAutoplay(false);setQuizStudioWord('');setQuizPreset(preset);setQuizStudioOpen(true);}} onResume={()=>{setMissionScope(null);setReturnToLibrary(false);const target=lastMissionUnit&&unitLoader(lastMission.courseId,lastMission.unitId)?lastMission:selection;startGuided(target.courseId,target.unitId,'mission');}} resumeCourseLabel={lastMissionCourse?.label||course.label} resumeUnitLabel={lastMissionUnit?.label||unit.label} resumeProgress={lastMissionKey===selection.courseId+':'+selection.unitId&&missionStats.total?Math.floor(missionStats.complete/missionStats.total*100):null} onLibrary={()=>startMode(course.id==='regular'?'periodic':'library')} onSettings={()=>setAdvancedOpen(true)}
             courseLabel={course.label} unitLabel={unit.label} stats={stats} today={today}
             totalAnswers={store.totalAnswers} allLearned={Object.values(store.records).filter(r=>r?.seen>0||r?.readingLastAt||r?.memory?.attempts>0).length}
