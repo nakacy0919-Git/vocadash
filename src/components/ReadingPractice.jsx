@@ -1,3 +1,4 @@
+import CdnImage from './CdnImage.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { READING_LEVELS, READING_PASS_PERCENT, READING_SCORE_VERSION, maskReadingSentence, scoreReading, calculateEffectiveWPM } from '../lib/reading';
 import { assetImage, splitDialogueTurns } from '../lib/learning';
@@ -249,7 +250,7 @@ export default function ReadingPractice({
           </button>
         </div>
         <div className={'vd-reading-content'+(item.image?' has-image':'')}>
-          {item.image && <img className="vd-reading-picture" src={assetImage(item.image)} alt={item.word+'の例文イメージ'}/>}
+          {item.image && <CdnImage className="vd-reading-picture" src={assetImage(item.image)} alt={item.word+'の例文イメージ'}/>}
           <div className="vd-reading-copy">
             <p className="vd-reading-english" lang="en">
               {parts.map((part,i)=>part.hidden?
