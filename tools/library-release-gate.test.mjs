@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sha256} from '../src/lib/libraryInstaller.js';
+import {productionGateConfig,matchMediaFiles,verifyRemoteRelease,releaseReport} from './library-release-gate.mjs';
+const origin='https://media.example.com',appOrigin='https://vocadash.pic-speak-story.com';
+const bytes=s=>new TextEncoder().encode(s);
+test('production gate fails closed for pilot or incomplete config and leaves existing online deployment untouched',()=>{
+ const env={VERCEL_ENV:'production',VITE_LIBRARY_ORIGIN:origin,LIBRARY_APP_ORIGIN:appOrigin,LIBRARY_APPROVED_MEDIA_VERSION:'a'.repeat(64),VITE_LIBRARY_SHELL_R2:'true'};
+ assert.equal(productionGateConfig({VERCEL_ENV:'production'}),null);
+ assert.equal(productionGateConfig({...env,VERCEL_ENV:'preview'}),null);
+ assert.throws(()=>productionGateConfig({...env,VITE_LIBRARY_ORIGIN:'https://bucket.r2.dev'}));
+ assert.throws(()=>productionGateConfig({...env,VITE_LIBRARY_SHELL_R2:'false'}));
+ assert.throws(()=>productionGateConfig({...env,LIBRARY_APPROVED_MEDIA_VERSION:''}));
+ assert.equal(productionGateConfig(env).origin,origin);
+});
+test('read-only verification checks approved version, current file list, CORS and both kinds of object',async()=>{
+ const b=bytes('media'),sha=await sha256(b),key='packs/'+sha+'.bin';
+ const payload={schema:1,files:{'/images/word-profiles/a.webp':{pack:key,offset:0,bytes:b.length,sha256:sha,type:'image/webp'}},packs:{[key]:{bytes:b.length,sha256:sha}}};
+ const m={...payload,version:await sha256(bytes(JSON.stringify(payload)))};
+ const shellBody=bytes('app'),shell={version:'b'.repeat(64),files:1,bytes:3,packs:[{key:'shell-packs/'+'b'.repeat(64)+'/0.bin',bytes:3,sha256:await sha256(shellBody)}]};
+ const data=new Map([['release.json',bytes(JSON.stringify({schema:1,version:m.version}))],['manifests/'+m.version+'.json',bytes(JSON.stringify(m))],[key,b],[shell.packs[0].key,shellBody]]);
+ const requests=[];let cors=appOrigin;
+ const fetcher=async(url,opts)=>{assert.equal(opts.headers.Origin,appOrigin);const k=url.slice(origin.length+1);requests.push(k);return new Response(data.get(k)||'',{status:data.has(k)?200:404,headers:{'Access-Control-Allow-Origin':cors}});};
+ const opts={origin,appOrigin,approvedVersion:m.version,expectedMedia:m,shellReport:shell,fetcher};
+ assert.equal((await verifyRemoteRelease(opts)).shellPacks,1);
+ assert.equal(requests.length,4);
+ assert.equal(releaseReport(m,shell).firstInstallR2Reads,4);
+ assert.throws(()=>matchMediaFiles({...m,files:{}},m));
+ await assert.rejects(verifyRemoteRelease({...opts,approvedVersion:'c'.repeat(64)}),/approved version/);
+ data.set(shell.packs[0].key,bytes('bad'));
+ await assert.rejects(verifyRemoteRelease(opts),/checksum/);
+ cors='https://wrong.example.com';await assert.rejects(verifyRemoteRelease(opts),/CORS/);
+});
