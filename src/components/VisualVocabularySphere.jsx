@@ -50,7 +50,7 @@ function makeTrail(w,h,geo){
 }
 function comet(g,geo,head,scale,strength){
  // A flowing gold ribbon with a long soft tail and a bright white-gold head.
- const length=.82,segments=20;
+ const length=.82,segments=12;
  g.save();g.lineCap='round';
  for(let i=0;i<segments;i++){
   const f=i/segments,a=head-length*(1-f),b=head-length*(1-(i+1)/segments),p=geo.pos(a,scale),q=geo.pos(b,scale);
@@ -82,7 +82,7 @@ export default function VisualVocabularySphere({active=true}){
     const turn=i/count+phase,a=geo.angleAt(turn),v=geo.pos(a),near=(v.depth+1)/2;
     // Swap images only at the farthest rear point and crossfade there.
     const shifted=turn+.25,lap=Math.floor(shifted),frac=shifted-lap;
-    const stride=Math.max(1,Math.floor(atlas.count/count)),idx=(i*stride+lap*count)%atlas.count;
+    const idx=(i+lap*count)%atlas.count;
     tiles.push({...v,near,a,idx,prev:(idx-count+atlas.count)%atlas.count,mix:clamp(frac/.035,0,1)});
    }
    tiles.sort((a,b)=>a.depth-b.depth);
