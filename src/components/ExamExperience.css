@@ -81,3 +81,24 @@
 @media(max-width:1100px){.eq-coverage>span{font-size:11px}.eq-coverage b{font-size:17px}.eq-lesson-copy small{font-size:11px}}
 @media(max-height:700px) and (orientation:landscape){.eq-shell .eq-home-heading h1{font-size:27px}.eq-home-heading p{font-size:12px}.eq-coverage>span{font-size:11px}.eq-coverage b{font-size:16px}.eq-daily-progress{font-size:12px}.eq-daily-progress b{font-size:18px}.eq-daily-progress small{font-size:11px}.eq-chapter-heading>span:first-child{font-size:18px}.eq-chapter-heading small{font-size:9px}.eq-chapter-heading h2{font-size:16px}.eq-lesson-copy strong{font-size:15px}.eq-lesson-copy small,.eq-lesson-copy>span,.eq-lesson-copy .eq-lesson-next,.eq-lesson-progress b{font-size:11px}.eq-lesson-copy{gap:2px}.eq-shell .eq-inner>.eq-note{font-size:11px}}
 @media(orientation:portrait) and (max-width:900px){.eq-lesson-copy strong{font-size:15px}.eq-chapter-heading h2{font-size:17px}.eq-lesson-copy small,.eq-lesson-copy>span,.eq-lesson-copy .eq-lesson-next,.eq-lesson-progress b{font-size:11px}}
+
+/* Vocabulary is the learning target: keep the existing photo and warm library
+   theme, but give the headword a prominent, responsive reading size. */
+.eq-shell .eq-vocab-panel .eq-word-visual{width:100%;min-width:0;container-type:inline-size}
+.eq-shell .eq-vocab-panel .eq-word-title{width:100%;min-width:0;gap:clamp(6px,2cqi,12px);align-items:center;justify-content:center;padding:2px 0}
+.eq-shell .eq-vocab-panel .eq-word-title h2{flex:0 1 auto;min-width:0;max-width:100%;margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(32px,5vw,76px);line-height:1.05;letter-spacing:-.025em;color:#302116;overflow-wrap:anywhere;word-break:normal;text-wrap:balance;font-kerning:normal}
+.eq-shell .eq-vocab-panel .eq-word-title[data-length=short] h2{font-size:clamp(52px,22cqi,100px)}
+.eq-shell .eq-vocab-panel .eq-word-title[data-length=medium] h2{font-size:clamp(38px,13.5cqi,76px)}
+.eq-shell .eq-vocab-panel .eq-word-title[data-length=long] h2{font-size:clamp(30px,9.5cqi,56px);line-height:1.12}
+.eq-shell .eq-vocab-panel .eq-word-title .eq-pronounce{flex:0 0 48px;width:48px;min-width:48px;height:48px}
+@media(max-height:700px) and (orientation:landscape){
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=short] h2{font-size:clamp(48px,20cqi,84px)}
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=medium] h2{font-size:clamp(36px,13cqi,66px)}
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=long] h2{font-size:clamp(28px,9cqi,48px)}
+}
+@media(max-width:520px){
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=short] h2{font-size:clamp(48px,21cqi,72px)}
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=medium] h2{font-size:clamp(34px,13cqi,56px)}
+ .eq-shell .eq-vocab-panel .eq-word-title[data-length=long] h2{font-size:clamp(28px,10cqi,42px)}
+ .eq-shell .eq-vocab-panel .eq-word-title .eq-pronounce{flex-basis:42px;width:42px;min-width:42px;height:42px;font-size:20px}
+}
