@@ -12,12 +12,14 @@ import {normalizeGrammarSpeech,grammarSpeechAlternatives,isGrammarReturnCommand,
 import {createVoiceMeter} from '../lib/voiceMeter.js';
 import {playModelSpeech} from '../lib/modelSpeech.js';
 
-const drafts=import.meta.glob('../../data/vocabulary-drafts/batches/*.json',{import:'default'});
+// Reuse the same lazy canonical module as VocaSheet and course learning.
 let draftIndexPromise;
 const norm=x=>String(x||'').toLowerCase().trim().replace(/\s+/g,' ');
 function draftIndex(){
- if(!draftIndexPromise)draftIndexPromise=Promise.allSettled(Object.values(drafts).map(load=>load())).then(results=>{
-  const batches=results.filter(x=>x.status==='fulfilled').map(x=>x.value);if(results.some(x=>x.status==='rejected'))draftIndexPromise=null;
+ if(!draftIndexPromise)draftIndexPromise=Promise.allSettled([import('virtual:vocadash-draft-batches'),import('virtual:vocadash-voice-extra-batches')]).then(results=>{
+  // Match the old glob's lexical file order, including supplemental records.
+  const batches=results.filter(x=>x.status==='fulfilled').flatMap(({value:m})=>m.paths.map((path,i)=>[path,m.default[i]])).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,part])=>part);
+  if(results.some(x=>x.status==='rejected'))draftIndexPromise=null;
   const index=new Map();
   for(const batch of batches)for(const r of batch.records||[]){
    if(!r.headword||!r.meaningJa||!r.senseId)continue;
