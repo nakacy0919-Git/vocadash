@@ -11,13 +11,10 @@ import PocketSettings from './PocketSettings.jsx';
 import {loadDraftRecords,draftKey} from '../lib/draftCorpus.js';
 import {BOOK_PAGE_SIZE,bookWithElementary,bookWithSupplementalSenses,bookEntry,bookIsContraction} from '../lib/vocaSheet.js';
 import './VocaSheet.css';
+import LearningImage,{learningImageSource,stage5Word} from './LearningImage.jsx';
 
 export function WordImage({word,className=''}) {
- const visual=conceptVisual(word?.word);
- const src=visual?.src||(typeof word?.image==='string'&&word.image?assetImage(word.image):'');
- const [failed,setFailed]=useState(false);
- useEffect(()=>setFailed(false),[src]);
- return src&&!failed?<img className={className} src={src} alt={word.word+' の学習画像'} loading="lazy" onError={()=>setFailed(true)}/>:null;
+ return <LearningImage src={learningImageSource(word)} className={className} alt={(word?.word||'単語')+' の学習画像'}/>;
 }
 function WordDetail({word,words,onMove,onClose,onSpeak,sound,onStudy,onExplore,records,onSentence}) {
  const dialog=useRef(null);const index=words.findIndex(w=>w.id===word.id),examples=examplesFor(word),data=wordProgress(records[word.id]);
@@ -33,12 +30,12 @@ function WordDetail({word,words,onMove,onClose,onSpeak,sound,onStudy,onExplore,r
 // Keep the course's original meaning, example and learning ID; only supplement
 // the display with registered senses of the same headword.
 function courseBookWord(w,number,master){
- const key=draftKey(w.word),matches=master.get(key)||[];
+ const key=draftKey(w.headword||w.word),matches=master.get(key)||[];
  const exact=matches.find(s=>posLabel(s.partOfSpeech)===posLabel(w.partOfSpeech)&&draftKey(s.meaningJa)===draftKey(w.meaning));
  const courseExamples=examplesFor(w),seen=new Set(courseExamples.map(ex=>draftKey(ex.en)));
  const examples=[...courseExamples,...(exact?.examples||[]).filter(ex=>!seen.has(draftKey(ex.en)))];
  const first={...(exact||{}),wordId:exact?.wordId||w.id,senseId:exact?.senseId||w.id+':course-book',headword:w.word,partOfSpeech:w.partOfSpeech||exact?.partOfSpeech||'',meaningJa:w.meaning||exact?.meaningJa||'',cefrHeadword:exact?.cefrHeadword||matches[0]?.cefrHeadword||'',examples,audio:courseExamples.length?w.audio||'':exact?.audio||'',definitionEn:w.definition||exact?.definitionEn||'',pronunciation:w.pronunciation||exact?.pronunciation||'',etymology:w.etymology||exact?.etymology||'',synonyms:exact?.synonyms||w.synonyms,antonyms:exact?.antonyms||w.antonyms,wordFamily:exact?.wordFamily||w.wordFamily,collocations:exact?.collocations||w.collocations};
- return {id:w.id,number,headword:w.word,level:first.cefrHeadword,senses:[first,...matches.filter(s=>s.senseId!==exact?.senseId)]};
+ return {id:w.id,number,headword:w.word,courseHeadword:w.headword||w.word,courseImage:w.image||'',level:first.cefrHeadword,senses:[first,...matches.filter(s=>s.senseId!==exact?.senseId)]};
 }
 export default function CourseLibrary({words,records,title,loading,error,onRetry,onHome,onMission,onStudy,onSentence,onMode,onSpeak,sound,onExplore,page,onPage,cardDensity=6,onCardDensity}){
  const [query,setQuery]=useState(''),[sort,setSort]=useState('original'),[sense,setSense]=useState({}),[example,setExample]=useState(0),[settingsOpen,setSettingsOpen]=useState(false),[sheetSettingsOpen,setSheetSettingsOpen]=useState(false),[bookDetail,setBookDetail]=useState(null),[master,setMaster]=useState(()=>new Map()),[mobile,setMobile]=useState(()=>window.matchMedia('(max-width:700px)').matches),[bookSize,setBookSize]=useState(BOOK_PAGE_SIZE);

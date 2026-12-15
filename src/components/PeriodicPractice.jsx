@@ -9,6 +9,7 @@ import {
 } from '../lib/periodicPractice.js';
 import './PeriodicPractice.css';
 import RedSheet from './RedSheet.jsx';
+import LearningImage,{learningImageSource} from './LearningImage.jsx';
 
 const read = (key, fallback = null) => {
   try { const saved = JSON.parse(localStorage.getItem(key) || 'null'); return saved ?? fallback; }
@@ -53,9 +54,8 @@ export default function PeriodicPractice({
   const byId = useMemo(() => new Map(available.map(w => [w.id, w])), [available]);
   const recoverable = useMemo(() => recoverSession(saved, available), [saved, available]);
   const current = session && stage === 'quiz' ? byId.get(session.ids[session.cursor]) : null;
-  const [failedImage,setFailedImage]=useState('');
-  const picture=current?.image?assetImage(current.image):'';
-  const showPicture=!!picture&&failedImage!==picture;
+  const picture=current?learningImageSource(current):'';
+  const showPicture=!!current&&(courseId==='regular'||!!picture);
   const keepAudioFeedback=courseId==='eiken1_master'&&!!current?.audio&&sound&&settings.audio&&settings.instantFeedback;
   const options = useMemo(() => current ? shuffledChoices(current, session.seed) : [], [current, session?.seed]);
   const done = (session?.answers || []).filter(a => a.correct).length;
@@ -226,7 +226,7 @@ export default function PeriodicPractice({
         {stage === 'quiz' && session && current && <>
           <div className="px-quiz-progress"><strong>{session.cursor + 1} <small>/ {session.ids.length} 問</small></strong><div className="px-track"><span style={{ width: String((session.cursor + 1) / session.ids.length * 100) + '%' }}/></div><span>正解 <b>{done}</b></span><span>あと <b>{session.ids.length - session.cursor - 1}問</b></span></div>
           <section className={"px-panel px-question"+(feedback?" px-has-feedback":"")+(feedback?.correct?" px-question-success":"")+(showPicture?" px-with-picture":"")}><div className="px-question-head"><span className="px-qbadge">Q{session.cursor + 1}</span><strong>{current.practiceKind==='meaning'?'日本語の意味に合う英単語を選ぼう':'意味に合う語を選ぼう'}</strong>{currentProgress&&<div className="px-question-progress" role="status"><span>{answerEvidence?(answerEvidence.skipped?'スキップ':answerEvidence.correct?'正解時間':'解答時間'):'定着度（推定）'}<b>{answerEvidence?formatAnswerTime(answerEvidence.responseMs):currentProgress.attempts?currentProgress.percent+'%':'未計測'}</b></span>{answerEvidence&&!answerEvidence.skipped&&answerEvidence.mastery!=null&&<ProgressRing value={answerEvidence.mastery}/>}</div>}</div>
-            <div className="px-question-context">{showPicture&&<figure className="px-illustration"><img key={picture} src={picture} alt="例文の場面を表すイラスト" onError={()=>setFailedImage(picture)}/><figcaption>VISUAL VOCABULARY</figcaption></figure>}<div className="px-prompt-block"><p className="px-sentence" lang={current.practiceKind==="meaning"?"ja":"en"}>{current.practiceKind==="meaning"?current.meaning:current.prompt}</p>{current.practiceKind!=="meaning"&&<p className="px-translation">{current.japanese}</p>}{keepAudioFeedback&&feedback&&<button type="button" className="px-model-audio" onClick={()=>onSpeak(current,true)}>♫ 合成音声で例文を聞く</button>}</div></div>
+            <div className="px-question-context">{showPicture&&<figure className="px-illustration"><LearningImage src={picture} alt="単語の参考画像" caption="VISUAL VOCABULARY"/></figure>}<div className="px-prompt-block"><p className="px-sentence" lang={current.practiceKind==="meaning"?"ja":"en"}>{current.practiceKind==="meaning"?current.meaning:current.prompt}</p>{current.practiceKind!=="meaning"&&<p className="px-translation">{current.japanese}</p>}{keepAudioFeedback&&feedback&&<button type="button" className="px-model-audio" onClick={()=>onSpeak(current,true)}>♫ 合成音声で例文を聞く</button>}</div></div>
             <div className="px-answer-grid">{options.map((option, i) => {
               const selected = feedback?.index === option.index;
               const isRight = feedback && option.index === current.correctIndex;

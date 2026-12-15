@@ -3,6 +3,7 @@ import {playModelSpeech,cancelModelSpeech} from './lib/modelSpeech.js';
 import {recordClassroom, startQuestion} from './classroom/client';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CATALOG, firstUnit, sourcePath, normalizeWords, assetImage, safeLoad, safeSave, updateRecord, isDue, summaryFor, shuffled, splitDialogueTurns, makeSessionQueue, splitTargetSegments, STORAGE_KEY } from './lib/learning';
+import LearningImage,{learningImageSource,stage5Word} from './components/LearningImage.jsx';
 import './VocaDash.css';
 import {playQuizFeedbackSound} from './lib/quizFeedback.js';
 const MemoryTrainer=lazy(()=>import('./components/MemoryTrainer.jsx'));
@@ -608,9 +609,9 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
             <div className={'vd-card-area '+(mode === 'sentence' ? 'is-sentence-card' : 'is-word-card')}>
               <div className="vd-word-card">
                 {mode === 'sentence' ? (
-                  <div className={'vd-sentence-study'+(current.image && !imageError ? ' has-image' : '')}>
+                  <div className={'vd-sentence-study'+((stage5Word(current)||current.image && !imageError) ? ' has-image' : '')}>
                     <div className="vd-word-eyebrow"><span>LEARN IN CONTEXT</span><span className="vd-course-badge">{course.short}</span></div>
-                    {current.image && !imageError && <img className="vd-sentence-picture" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
+                    {stage5Word(current)?<LearningImage className="vd-sentence-picture" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <img className="vd-sentence-picture" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
                     <div className="vd-sentence-content">
                       <QuizSentence text={current.english} highlightWord={current.word}/>
                       <div className="vd-sentence-tools">
@@ -634,7 +635,7 @@ function VocaDashScreen({classroomAssignment, classroomUserId} = {}) {
                 <div className="vd-word-heading"><h2>{current.word}</h2><button className="vd-sound" disabled={!store.settings.sound} aria-label="単語の発音を聞く" onClick={() => speak(current)}><Icon name="speaker" size={26}/></button><UniverseLaunchButton entry={current} onLaunch={openUniverse}/></div>
                 {current.pronunciation && <p className="vd-phonetic">{current.pronunciation}</p>}
                 {revealed ? <div className="vd-word-detail"><div className="vd-meaning-caption">MEANING</div><h3>{current.meaning || current.japanese}</h3>
-                  {current.image && !imageError && <img className="vd-word-image" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
+                  {stage5Word(current)?<LearningImage className="vd-word-image" src={learningImageSource(current)} alt={current.word+' の参考画像'}/>:current.image && !imageError && <img className="vd-word-image" src={assetImage(current.image)} alt={current.word + ' の参考画像'} onError={() => setImageError(true)}/>}
                   <div className="vd-example"><div><span>EXAMPLE SENTENCE</span><button disabled={!store.settings.sound} aria-label="例文を再生" onClick={() => speak(current, true)}><Icon name="speaker" size={17}/></button></div><p><HighlightedExample text={current.english} word={current.word}/></p><small>{current.japanese}</small></div>
                   {current.etymology && <p className="vd-etymology"><strong>語源・ヒント</strong> {current.etymology}</p>}
                   

@@ -154,7 +154,7 @@ export function bookEntry(w,index=0){
  const matching=w.senses,ids=new Set(matching.map(s=>s.senseId));
  const senses=[...matching,...(w.displaySenses||[]).filter(s=>!ids.has(s.senseId))];
  const i=Math.max(0,Math.min(senses.length-1,Math.floor(Number(index)||0))),s=senses[i],pos=bookPos(s.partOfSpeech),ex=s.examples?.[0]||{};
- return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:senses.length,meaningGroups:bookMeaningGroups(senses),allSenses:senses,level:s.cefrHeadword||w.level,word:s.headword,meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
+ return {id:'quiz:'+s.senseId,bookId:w.id,bookNumber:w.number,senseIndex:i,senseCount:senses.length,meaningGroups:bookMeaningGroups(senses),allSenses:senses,level:s.cefrHeadword||w.level,word:s.headword,headword:i===0?w.courseHeadword||s.headword:s.headword,image:i===0?w.courseImage||'':'',meaning:s.meaningJa,partOfSpeech:s.partOfSpeech,posKind:pos.kind,posIcon:pos.icon,english:ex.en||'',japanese:ex.ja||'',examples:s.examples||[],audio:s.audio||'',sense:s};
 }
 
 export function lexicalRows(value){
