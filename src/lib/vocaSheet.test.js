@@ -241,3 +241,18 @@ test('registered sentence illustrations resolve by the full example, not the hea
  assert.equal(exampleVisual('a.m.','The museum opens at seven a.m.'),null);
  assert.equal(exampleVisual('important','Sleep is important for learning.')?.src,'/images/word-profiles/important-sleep-learning.webp');
 });
+
+test('pre-2 illustrations resolve from full sentences and reference distinct WebP files',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('../data/pre2ExampleImages.json',import.meta.url),'utf8'));
+ const entries=Object.entries(manifest);
+ assert.equal(entries.length,1000);
+ assert.equal(new Set(entries.map(([,src])=>src)).size,entries.length);
+ for(const [sentence,src] of entries){
+  assert.equal(exampleVisual('any-headword',sentence)?.src,src);
+  const data=readFileSync(new URL('../../public'+src,import.meta.url));
+  assert.equal(data.toString('ascii',0,4),'RIFF');
+  assert.equal(data.toString('ascii',8,12),'WEBP');
+ }
+ assert.equal(exampleVisual('advice','Her advice helped me prepare for the interview.')?.src,manifest['her advice helped me prepare for the interview']);
+ assert.equal(exampleVisual('advice','Her advice helped me prepare for a different interview.'),null);
+});
