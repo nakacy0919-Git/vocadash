@@ -6,7 +6,11 @@ export async function ensureLibraryWorker(){
   const existing=await container.getRegistration('/');
   if(existing&&[existing.active,existing.waiting,existing.installing].filter(Boolean).some(w=>!ours(w)))throw Error('既存のオフライン設定と競合しています。');
   if(container.controller&&!ours(container.controller))throw Error('既存のオフライン設定と競合しています。');
-  await container.register(WORKER,{scope:'/',type:'module',updateViaCache:'none'});
+  try{
+    await container.register(WORKER,{scope:'/',type:'classic',updateViaCache:'none'});
+  }catch(e){
+    throw Error('教材表示の準備（SW-01）に失敗しました。'+(e?.message?' '+e.message:''));
+  }
   if(ours(container.controller))return;
   await new Promise((resolve,reject)=>{
     const cleanup=()=>{clearTimeout(timer);container.removeEventListener('controllerchange',check);};

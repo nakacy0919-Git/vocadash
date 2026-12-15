@@ -84,3 +84,6 @@ Replace `none` with the current remote version for updates. Use `--pilot` only w
 
 ## iPad pilot fix
 Manual install originally supplied both `ifAvailable: true` and an AbortSignal to Web Locks, which the browser rejects. Both manual and automatic paths now share immediate lock acquisition without a signal; cancellation remains inside the actual task. Regression tests verify option shape, contention and cancellation. Keep the same preview origin and R2 data. No production enablement.
+
+## iPad pilot compatibility fix
+The iPad reported "Importing a module script failed" before any media save. The production build now bundles the worker and its helpers using Vite's installed esbuild into one classic IIFE at the same /complete-library-sw.js URL. Registration explicitly uses classic type and keeps scope and IndexedDB intact. No separate worker module imports are needed. Use npm run build followed by npm run preview for local verification; the unbundled public source is for build/test only. Browser smoke fixture builds the same standalone worker. Status messages distinguish worker preparation, R2 connection, media and shell storage. Actual iPad retest remains required.

@@ -3,6 +3,8 @@ Run: python tools/library-browser-smoke.py [--browser chromium|webkit] [--execut
 Requires Python playwright and installed browser. No network access, R2 or real learner data.
 """
 import argparse
+import subprocess
+import tempfile
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = Counter()
+WORKER = None
 HTML = b'<!doctype html><title>Fixture</title><h1 id="source">network</h1>'
 OFFLINE_HTML = '<!doctype html><title>Fixture</title><h1 id="source">offline</h1>'
 
@@ -20,6 +23,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         COUNTS[path] += 1
         sources = {f'/{n}': ROOT / 'public' / n for n in ('complete-library-sw.js', 'complete-library-media.js', 'complete-library-shell.js')}
+        sources['/complete-library-sw.js'] = WORKER
         sources['/libraryStore.js'] = ROOT / 'src/lib/libraryStore.js'
         if path in sources:
             body, kind = sources[path].read_bytes(), 'text/javascript'
@@ -40,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
 
 SEED = """async html => {
  const {openLibraryStore}=await import('/libraryStore.js');
- const reg=await navigator.serviceWorker.register('/complete-library-sw.js',{scope:'/',type:'module'});
+ const reg=await navigator.serviceWorker.register('/complete-library-sw.js',{scope:'/',type:'classic'});
  await navigator.serviceWorker.ready;
  if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
  const store=await openLibraryStore();
@@ -102,6 +106,9 @@ if __name__ == '__main__':
     parser.add_argument('--browser', choices=['chromium', 'webkit'], default='chromium')
     parser.add_argument('--executable')
     args = parser.parse_args()
+    temp = tempfile.TemporaryDirectory()
+    WORKER = Path(temp.name) / 'complete-library-sw.js'
+    subprocess.run(['node', str(ROOT / 'tools/library-worker-build.mjs'), str(WORKER)], cwd=ROOT, check=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
     Thread(target=server.serve_forever, daemon=True).start()
     try:
@@ -116,3 +123,4 @@ if __name__ == '__main__':
                 browser.close()
     finally:
         server.shutdown()
+        temp.cleanup()

@@ -32,25 +32,33 @@ export default function CompleteLibrary(){
     busy.current=true;
     const controller=new AbortController();abort.current=controller;
     setMessage('');setState('working');setProgress(null);setShellProgress(null);
-    let store;
+    let store,stage='端末保存の準備';
     try{
       await withLibraryLock({signal:controller.signal},async()=>{
+        stage='教材表示の準備';
+        setMessage('教材表示の準備中…');
         await ensureLibraryWorker();
         controller.signal.throwIfAborted();
         await navigator.storage?.persist?.().catch(()=>false);
         controller.signal.throwIfAborted();
         store=await openLibraryStore();
+        stage='R2教材一覧の取得';
+        setMessage('Cloudflare R2に接続しています…');
         const release=await loadLibraryRelease(origin,{signal:controller.signal});
         const active=await store.active();
         const manifest=active?.version===release.version?active:await loadLibraryManifest(origin,{version:release.version,signal:controller.signal});
+        stage='画像・音声の保存';
+        setMessage('画像・音声を保存・検証しています…');
         await installLibrary({origin,store,manifest,signal:controller.signal,verifyExisting:true,onProgress:p=>{if(mounted.current)setProgress(p);}});
         await store.setUpdateState(origin,{checkedAt:Date.now(),pending:null});
         if(mounted.current)setInstalled(true);
+        stage='アプリ本体の保存';
+        setMessage('アプリ本体を保存しています…');
         const savedShell=await saveAppShell({origin:location.origin,mediaOrigin:import.meta.env.VITE_LIBRARY_SHELL_R2==='true'?origin:null,store,signal:controller.signal,onProgress:p=>{if(mounted.current)setShellProgress(p);}});
         if(mounted.current)setShell(savedShell);
       });
       if(mounted.current){setInstalled(true);setState('idle');setMessage('画像・音声とアプリ本体の保存が完了しました。保存済み教材を優先して表示します。');}
-    }catch(e){if(mounted.current){setState('idle');setMessage(controller.signal.aborted?'一時停止しました。保存済みパッケージは次回も利用できます。':(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':e.message||'教材を保存できませんでした。'));}}
+    }catch(e){if(mounted.current){setState('idle');setMessage(controller.signal.aborted?'一時停止しました。保存済みパッケージは次回も利用できます。':(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':stage+'：'+(e.message||'教材を保存できませんでした。')));}}
     finally{store?.close();abort.current=null;busy.current=false;}
   }
   const working=state==='working',ratio=progress?.total?Math.min(100,Math.floor((progress.saved+progress.received)/progress.total*100)):0;
