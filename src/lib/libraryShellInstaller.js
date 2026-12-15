@@ -1,0 +1,47 @@
+import {sha256} from './libraryInstaller.js';
+import {shellType,validateShell,shellCacheName} from '../../public/complete-library-shell.js';
+const MAX_INVENTORY=1024*1024;
+async function readBounded(response,limit,signal){
+ if(!response.ok||response.status!==200||!response.body)throw Error('アプリの取得に失敗しました。');
+ const reader=response.body.getReader();const parts=[];let count=0;
+ try{for(;;){signal?.throwIfAborted();const {done,value}=await reader.read();if(done)break;count+=value.byteLength;if(count>limit)throw Error('アプリファイルが上限を超えています。');parts.push(value);}}
+ finally{try{await reader.cancel();}catch{}reader.releaseLock();}
+ const b=new Uint8Array(count);let offset=0;for(const p of parts){b.set(p,offset);offset+=p.byteLength;}return b;
+}
+export async function saveAppShell({origin,store,signal,fetcher=fetch,cacheStorage=globalThis.caches,storage=globalThis.navigator?.storage,onProgress=()=>{}}){
+ if(!cacheStorage)throw Error('アプリ本体の端末保存に対応していません。');
+ const get=path=>fetcher(origin+path,{signal,cache:'no-store',redirect:'error',credentials:'same-origin'});
+ const inventory=validateShell(JSON.parse(new TextDecoder().decode(await readBounded(await get('/complete-library-shell.json'),MAX_INVENTORY,signal))));
+ const {version,...payload}=inventory;
+ if(await sha256(new TextEncoder().encode(JSON.stringify(payload)))!==version)throw Error('アプリ一覧の整合性エラー。');
+ const name=shellCacheName(version),cache=await cacheStorage.open(name),old=await store.shellState();
+ const total=inventory.files.reduce((n,f)=>n+f.bytes,0);
+ let saved=0;
+ const missing=[];
+ for(const f of inventory.files){
+  signal?.throwIfAborted();
+  const hit=await cache.match(origin+f.path);
+  if(hit&&hit.headers.get('X-VocaDash-SHA256')===f.sha256&&hit.headers.get('Content-Length')===String(f.bytes))saved+=f.bytes;
+  else missing.push(f);
+ }
+ const estimate=await storage?.estimate?.().catch(()=>null);
+ if(missing.length&&estimate?.quota!=null&&estimate?.usage!=null&&estimate.quota-estimate.usage<total-saved+5*1024*1024)throw Error('アプリを保存する空き容量が不足しています。');
+ onProgress({saved,total});
+ for(const f of missing){
+  signal?.throwIfAborted();
+  const response=await get(f.path);
+  const bytes=await readBounded(response,f.bytes,signal);
+  if(bytes.byteLength!==f.bytes||await sha256(bytes)!==f.sha256)throw Error('アプリの更新中です。再度お試しください。');
+  // Preserve response security headers; remove transfer metadata for decoded bytes.
+  const headers=new Headers(response.headers);
+  for(const h of ['Content-Encoding','Transfer-Encoding','Content-Length','Vary','Set-Cookie'])headers.delete(h);
+  headers.set('Content-Type',shellType(f.path));headers.set('Content-Length',String(f.bytes));headers.set('X-VocaDash-SHA256',f.sha256);
+  await cache.put(origin+f.path,new Response(bytes,{headers,status:200}));
+  saved+=f.bytes;onProgress({saved,total});
+ }
+ signal?.throwIfAborted();
+ // Do not activate a partial cache. Retain the previous release for older open tabs.
+ const previous=old?.version&&old.version!==version?old.version:old?.previous||null;
+ await store.setShellState({version,previous,bytes:total,files:inventory.files.length});
+ return {version,bytes:total,files:inventory.files.length};
+}
