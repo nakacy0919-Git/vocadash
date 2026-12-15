@@ -1,5 +1,25 @@
 {
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "headers": [
+    {
+      "source": "/images/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=900, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/vocadash-brand-icon-20261203.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=900, must-revalidate"
+        }
+      ]
+    }
+  ]
 }
