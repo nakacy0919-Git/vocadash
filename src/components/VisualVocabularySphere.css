@@ -1,0 +1,5 @@
+/* Decorative layer only: the library, controls and existing orb stay intact. */
+.lh-visual-sphere{position:absolute;z-index:-1;pointer-events:none;user-select:none;left:50%;top:47%;width:min(88vw,1000px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.53;contain:strict;display:block}
+@media(max-width:650px){.lh-visual-sphere{width:125vw;top:37%;opacity:.36}}
+@media(max-height:500px) and (orientation:landscape){.lh-visual-sphere{width:min(88vw,720px);top:49%;opacity:.36}}
+@media(prefers-reduced-motion:reduce){.lh-visual-sphere{opacity:.35}}
