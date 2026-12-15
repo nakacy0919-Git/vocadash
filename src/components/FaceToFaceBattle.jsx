@@ -53,16 +53,17 @@ function reducer(s,a){
  const p=s.players[a.player],base=s.deck[p?.index],q=p?.bonus?base?.bonusQuestion:base;
  if(!p||!q||p.feedback||q.id!==a.id||!q.options.includes(a.value))return s;
  const correct=q.answers.some(x=>normalize(x)===normalize(a.value));
- const players=s.players.map((v,i)=>i===a.player?{...v,correct:v.correct+Number(correct),score:v.score+(correct?(q.bonus?BONUS_POINTS:LOCAL_POINTS):0),bonusCorrect:v.bonusCorrect+Number(correct&&q.bonus),streak:correct?v.streak+1:0,wrong:correct?v.wrong:[...v.wrong,{q,value:a.value}],feedback:{correct,value:a.value},nextAt:a.now+(correct?650:1050)}:v);
+ const players=s.players.map((v,i)=>i===a.player?{...v,correct:v.correct+Number(correct),score:v.score+(correct?(q.bonus?BONUS_POINTS:LOCAL_POINTS):0),bonusCorrect:v.bonusCorrect+Number(correct&&!!q.bonus),streak:correct?v.streak+1:0,wrong:correct?v.wrong:[...v.wrong,{q,value:a.value}],feedback:{correct,value:a.value},nextAt:a.now+(correct?650:1050)}:v);
  return {...s,players,left:s.deadline-a.now};
 }
 function makeDeck(records,pool,format,schoolMaterial=false){
  // Both players receive the same randomized questions, independently paced.
  const picked=[],seen=new Set();
- for(const r of shuffle(pool)){const key=normalize(r.headword);if(seen.has(key))continue;seen.add(key);picked.push(r);if(picked.length>=240)break;}
+ const eligible=bonusIndex(pool,authored);const shuffledPool=shuffle(pool);const priority=shuffledPool.filter(r=>eligible.has(r.senseId)).slice(0,24);
+ for(const r of [...priority,...shuffledPool]){const key=normalize(r.headword);if(seen.has(key))continue;seen.add(key);picked.push(r);if(picked.length>=240)break;}
  const byId=new Map(picked.map(r=>[r.senseId,r]));
  const targetWords=new Set(picked.map(r=>normalize(r.headword)));const choiceRecords=schoolMaterial?[...picked,...records.filter(r=>!targetWords.has(normalize(r.headword)))]:records;
- const bonuses=bonusIndex(picked,authored);const deck=meaningQuestions(picked,choiceRecords).filter(q=>q.format===format).map(q=>{const r=byId.get(q.senseId);return {...q,word:r.headword,meaning:r.meaningJa,image:assetImage(r.image||''),definition:r.definitionEn||'',bonusQuestion:bonuses.get(q.senseId)||null};});return distributeBonuses(deck,bonuses);
+ const bonuses=eligible;const deck=meaningQuestions(picked,choiceRecords).filter(q=>q.format===format).map(q=>{const r=byId.get(q.senseId);return {...q,word:r.headword,meaning:r.meaningJa,image:assetImage(r.image||''),definition:r.definitionEn||'',bonusQuestion:bonuses.get(q.senseId)||null};});return distributeBonuses(deck,bonuses);
 }
 const clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
 function Picture({src}){const [failed,setFailed]=useState(false);return src&&!failed?<img className="ftf-image" alt="単語の参考画像" src={src} draggable={false} onError={()=>setFailed(true)}/>:null;}
