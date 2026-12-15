@@ -19,8 +19,10 @@ const transferDatasets={
  'virtual:vocadash-draft-batches':{paths:manifest.batchFiles,parts:batchParts},
  'virtual:vocadash-translated-collocations':{paths:translationPaths,parts:translationParts}
 };
+let isBuild=false;
 const vocabularyTransferPlugin={
  name:'vocadash-vocabulary-transfer',
+ configResolved(config){isBuild=config.command==='build';},
  resolveId(id){if(Object.hasOwn(transferDatasets,id))return '\0'+id;},
  load(id){
   if(!id.startsWith('\0'))return;
@@ -29,7 +31,7 @@ const vocabularyTransferPlugin={
   this.addWatchFile(fileURLToPath(new URL('manifest.json',dataRoot)));
   for(const path of dataset.paths)this.addWatchFile(fileURLToPath(new URL(path,dataRoot)));
   // Read again in development to avoid retaining stale data after edits.
-  const parts=dataset.paths.map(readDraftPart);
+  const parts=isBuild?dataset.parts:dataset.paths.map(readDraftPart);
   return 'export default JSON.parse('+JSON.stringify(JSON.stringify(parts))+');';
  }
 };
