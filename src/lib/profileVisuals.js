@@ -1,3 +1,4 @@
+import reviewedExampleImages from '../data/reviewedExampleImages.json' with {type:'json'};
 import grade3ExampleImages from '../data/grade3ExampleImages.json' with {type:'json'};
 import pre2ExampleImages from '../data/pre2ExampleImages.json' with {type:'json'};
 
@@ -53,7 +54,7 @@ export function bookConceptVisual(entry){
 export function exampleVisual(word,sentence){
  const normalized=sentenceKey(sentence).replace(/[“”]/g,'"');
  const authored=visuals[key(word)]?.examples?.[normalized];
- const src=Object.hasOwn(grade3ExampleImages,normalized)?grade3ExampleImages[normalized]:Object.hasOwn(pre2ExampleImages,normalized)?pre2ExampleImages[normalized]:null;
+ const src=Object.hasOwn(reviewedExampleImages,normalized)?reviewedExampleImages[normalized]:Object.hasOwn(grade3ExampleImages,normalized)?grade3ExampleImages[normalized]:Object.hasOwn(pre2ExampleImages,normalized)?pre2ExampleImages[normalized]:null;
  return authored||(src?{src,alt:'英文の場面イメージ'}:null);
 }
 
