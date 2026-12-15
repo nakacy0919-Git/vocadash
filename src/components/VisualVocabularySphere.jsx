@@ -38,11 +38,11 @@ export default function VisualVocabularySphere({active=true}){
    }
    ctx.restore();
    projected.length=0;
-   const count=Math.min(atlas.count,width<540?14:22);
+   const count=Math.min(atlas.count,width<540?12:22);
    for(let i=0;i<count;i++){
     const t=i*TAU/count+angle,depth=Math.sin(t),x=rx*Math.cos(t),y=ry*depth;
     // Select different artwork on each completed lap, never flash mid-orbit.
-    const index=(i*Math.max(1,Math.floor(atlas.count/count))+Math.floor((angle+i*TAU/count)/TAU)*count)%atlas.count;
+    const index=(i*Math.max(1,Math.floor(atlas.count/count))+Math.floor((angle+i*TAU/count+Math.PI/2)/TAU)*count)%atlas.count;
     projected.push({i:index,depth,x:cx+x*Math.cos(rotation)-y*Math.sin(rotation),y:cy+x*Math.sin(rotation)+y*Math.cos(rotation)});
    }
    projected.sort((a,b)=>a.depth-b.depth);
