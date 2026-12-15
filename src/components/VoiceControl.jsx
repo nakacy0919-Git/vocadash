@@ -7,6 +7,7 @@ import './VoiceControl.css';
 import VoiceOrb from './VoiceOrb';
 const GrammarSearchPanel=lazy(()=>import('./GrammarSearchPanel.jsx'));
 import {warmVocabularyIndex} from '../lib/vocabularyLookup.js';
+import {mergeVoiceBatches} from '../lib/vocabularyTransfers.js';
 import {unlockProfileWarp,cancelProfileWarp,playProfileWarp} from '../lib/profileWarp.js';
 import {normalizeGrammarSpeech,grammarSpeechAlternatives,isGrammarReturnCommand,applyGrammarSpeechBias,disableGrammarSpeechBias} from '../lib/grammarSpeech.js';
 import {createVoiceMeter} from '../lib/voiceMeter.js';
@@ -18,7 +19,7 @@ const norm=x=>String(x||'').toLowerCase().trim().replace(/\s+/g,' ');
 function draftIndex(){
  if(!draftIndexPromise)draftIndexPromise=Promise.allSettled([import('virtual:vocadash-draft-batches'),import('virtual:vocadash-voice-extra-batches')]).then(results=>{
   // Match the old glob's lexical file order, including supplemental records.
-  const batches=results.filter(x=>x.status==='fulfilled').flatMap(({value:m})=>m.paths.map((path,i)=>[path,m.default[i]])).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,part])=>part);
+  const batches=mergeVoiceBatches(results);
   if(results.some(x=>x.status==='rejected'))draftIndexPromise=null;
   const index=new Map();
   for(const batch of batches)for(const r of batch.records||[]){
