@@ -28,6 +28,6 @@ test('R2 shell packages match the trusted build; cache only verified files and n
  assert.equal(active.version,report.version);
  assert.equal(requests.filter(x=>x.startsWith(mediaOrigin)).length,1);
  assert.equal(requests.filter(x=>x.startsWith(origin+'/assets/')).length,0);
- assert.equal(await cache.get(origin+'/assets/a-123.js').text(),'export const a=1;');
+ assert.equal(await cache.get(origin+'/assets/a-123.js').clone().text(),'export const a=1;');
  requests.length=0;await saveAppShell(opts);assert.deepEqual(requests,[origin+'/complete-library-shell.json']);
 });
