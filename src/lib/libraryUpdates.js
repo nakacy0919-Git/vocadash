@@ -2,14 +2,22 @@ import {loadLibraryRelease,loadLibraryManifest,planPackInstall,installLibrary,sa
 export const CHECK_INTERVAL=24*60*60*1000;
 export const AUTO_UPDATE_LIMIT=32*1024*1024;
 export const AUTO_UPDATE_KEY='vocadash.library.auto-update.v1';
-export function autoUpdateEnabled(){try{return localStorage.getItem(AUTO_UPDATE_KEY)==='true';}catch{return false;}}
+export function autoUpdatePreference(){try{return localStorage.getItem(AUTO_UPDATE_KEY);}catch{return 'false';}}
+export function autoUpdateEnabled(){return autoUpdatePreference()!=='false';}
+export const FOREGROUND_DOWNLOAD_LIMIT=512*1024*1024;
+export function canStartInitialDownload(connection,preference=autoUpdatePreference()){
+  return preference!=='false'&&allowAutomaticDownload(connection)&&(preference==='true'||connection?.type==='wifi'||connection?.type==='ethernet');
+}
+export function automaticUpdateLimit(connection,preference=autoUpdatePreference()){
+  return canStartInitialDownload(connection,preference)?FOREGROUND_DOWNLOAD_LIMIT:AUTO_UPDATE_LIMIT;
+}
 export function setAutoUpdate(value){localStorage.setItem(AUTO_UPDATE_KEY,String(Boolean(value)));}
 export function allowAutomaticDownload(connection){
   return !connection?.saveData&&connection?.type!=='cellular'&&!['slow-2g','2g','3g'].includes(connection?.effectiveType);
 }
 // Call under LIBRARY_LOCK, shared with the manual installer.
 export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=false,connection,
-    signal,fetcher=fetch,storage,onProgress=()=>{}}){
+    signal,fetcher=fetch,storage,onProgress=()=>{},maxAutomaticBytes=AUTO_UPDATE_LIMIT}){
   const active=await store.active();
   if(!active)return {status:'uninstalled'};
   const keys=await savedPackKeys(store,active,{signal});
@@ -28,7 +36,7 @@ export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=
   if(!automatic||!allowAutomaticDownload(connection))return {status:'available',version:release.version};
   const manifest=await loadLibraryManifest(origin,{version:release.version,signal,fetcher});
   const plan=planPackInstall(manifest,await savedPackKeys(store,manifest,{signal}));
-  if(plan.needed>AUTO_UPDATE_LIMIT)return {status:'available',version:release.version,needed:plan.needed};
+  if(plan.needed>maxAutomaticBytes)return {status:'available',version:release.version,needed:plan.needed};
   await installLibrary({origin,store,manifest,signal,fetcher,storage,onProgress});
   await store.setUpdateState(origin,{checkedAt:now,pending:null});
   return {status:'updated',version:manifest.version,downloaded:plan.needed};
