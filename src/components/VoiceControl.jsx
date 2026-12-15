@@ -1,12 +1,12 @@
 import React,{lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {parseVoice,routeVoice,extractWake,wordCandidates,suggestVoiceWords,speechSegments,opensVoiceUniverse,quickVoiceEntry,returnsToAssistant,nextVoiceWords,recognizedSearchTerms,voiceCandidateCommand,isAppleTouchDevice,voiceRestartDelay,speculativeVoiceWord,supersedesVoiceLookup,speculativeProfileWord,readVoiceLanguage,rememberVoiceLanguage} from '../lib/voice.js';
-import {lookupUniverse,universeEntries,getRelations} from '../lib/universe';
+const loadUniverse=()=>import('../lib/universe.js');
 import {assetImage} from '../lib/learning';
 import './VoiceControl.css';
 import VoiceOrb from './VoiceOrb';
 const GrammarSearchPanel=lazy(()=>import('./GrammarSearchPanel.jsx'));
-import {warmVocabularyIndex} from '../lib/vocabularyLookup.js';
+const warmVocabularyIndex=()=>import('../lib/vocabularyLookup.js').then(m=>m.warmVocabularyIndex());
 import {mergeVoiceBatches} from '../lib/vocabularyTransfers.js';
 import {unlockProfileWarp,cancelProfileWarp,playProfileWarp} from '../lib/profileWarp.js';
 import {normalizeGrammarSpeech,grammarSpeechAlternatives,isGrammarReturnCommand,applyGrammarSpeechBias,disableGrammarSpeechBias} from '../lib/grammarSpeech.js';
@@ -63,6 +63,7 @@ export default function VoiceControl({requested,readyRef,onRequestHandled,voiceD
 
  const speak=text=>playModelSpeech(text,{onStatus:message=>{if(message==='error')flash('モデル音声を再生できません。音声ボタンを再度タップしてください');}});
  async function resolveExact(word){
+  const {lookupUniverse}=await loadUniverse();
   const k=norm(word),local=words.find(w=>norm(w.word)===k),map=lookupUniverse(k);
   let records=[];try{records=(await draftIndex()).get(k)||[];}catch{}
   let course=local;if(!course&&loadCourseWords)try{course=await loadCourseWords(k);}catch{}
@@ -72,9 +73,8 @@ export default function VoiceControl({requested,readyRef,onRequestHandled,voiceD
   return {...map,...course,word:course?.word||map?.word||first?.headword||k,meaning:course?.meaning||map?.meaning||first?.meaningJa||'',records,examples,english:course?.english||examples[0]?.en||'',japanese:course?.japanese||examples[0]?.ja||''};
  }
  async function resolve(word){for(const candidate of wordCandidates(word)){const found=await resolveExact(candidate);if(found)return found;}return null;}
- async function candidates(word){let draft=[];try{draft=[...(await draftIndex()).keys()];}catch{}return suggestVoiceWords(word,[...words.map(w=>norm(w.word)),...universeEntries().map(w=>w.word),...draft]);}
+ async function candidates(word){const {universeEntries}=await loadUniverse();let draft=[];try{draft=[...(await draftIndex()).keys()];}catch{}return suggestVoiceWords(word,[...words.map(w=>norm(w.word)),...universeEntries().map(w=>w.word),...draft]);}
  const selected=()=>entry||current;
- const suggestNext=(result,alternatives,relations)=>{if(!result?.word)return;const known=recognizedSearchTerms(alternatives).filter(k=>lookupUniverse(k)||localIndex.has(k));const links=relations||getRelations(result);setSuggestions(nextVoiceWords(result.word,known,links),'next');};
  async function execute(raw,alternatives=[]){
   const addressed=extractWake(raw);const parsed=parseVoice(addressed?.command||raw);
   if(parsed.kind==='grammar'){if(grammarRef.current!==null&&grammarRef.current===(parsed.value||''))return;commandEpoch.current++;processing.current=false;pending.current=null;clearTimeout(pendingTimer.current);clearTimeout(warmTimer.current);clearTimeout(activeTimer.current);setBusy(false);setSuggestions([]);setHelpOpen(false);setResultOpen(false);grammarRef.current=parsed.value||'';grammarPaused.current=false;grammarWarpUntil.current=Date.now()+850;setOpen(false);setCompact(true);setGrammarQuery(parsed.value||'');setInterim('');clearTimeout(captureTimer.current);if(wanted.current){try{recognition.current?.abort();}catch{running.current=false;restart();}}playProfileWarp(warpSound);return;}
@@ -99,6 +99,12 @@ export default function VoiceControl({requested,readyRef,onRequestHandled,voiceD
     if(kind==='quiz')stop();
     onAppCommand(kind);setStatus(kind==='close'?'VocaDash に戻りました':'画面を切り替えました');return;
    }
+   // The semantic graph is several MB. Keep the idle mic/grammar UI independent.
+   const needsGraph=universeOpen||['search','focus','universe','examples','meaning'].includes(kind);
+   const graph=needsGraph?await loadUniverse():null;
+   if(!valid())return;
+   const {lookupUniverse,universeEntries,getRelations}=graph||{};
+ const suggestNext=(result,alternatives,relations)=>{if(!result?.word)return;const known=recognizedSearchTerms(alternatives).filter(k=>lookupUniverse(k)||localIndex.has(k));const links=relations||getRelations(result);setSuggestions(nextVoiceWords(result.word,known,links),'next');};
    if(universeOpen&&['examples','meaning','back','previous'].includes(kind)){
     let resolvedEntry=null,profileTarget=value;
     if(value&&['examples','meaning'].includes(kind)){resolvedEntry=quickVoiceEntry(value,words,lookupUniverse)||await (resolveVocabulary?resolveVocabulary(value):resolve(value));if(!valid())return;if(!resolvedEntry){flash('未登録: '+value);return;}profileTarget=resolvedEntry.word;}
