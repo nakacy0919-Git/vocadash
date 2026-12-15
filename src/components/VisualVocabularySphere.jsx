@@ -2,12 +2,9 @@ import React,{useEffect,useRef} from 'react';
 import atlas from 'virtual:visual-sphere-atlas';
 import './VisualVocabularySphere.css';
 
-const GOLDEN=Math.PI*(3-Math.sqrt(5));
-function points(count){
- return Array.from({length:count},(_,i)=>{
-  const y=1-2*(i+.5)/count,r=Math.sqrt(1-y*y),a=i*GOLDEN;
-  return {x:r*Math.cos(a),y,z:r*Math.sin(a),i};
- });
+const TAU=Math.PI*2;
+function tilePath(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
 export default function VisualVocabularySphere({active=true}){
  const canvasRef=useRef(null),enabled=useRef(active),refresh=useRef(null);
@@ -18,38 +15,54 @@ export default function VisualVocabularySphere({active=true}){
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection=navigator.connection;
   if(connection?.saveData)return;
-  const image=new Image(),vertices=points(atlas.count);
-  const projected=vertices.map(v=>({...v,depth:0,px:0,py:0,scale:1}));
+  const image=new Image();
+  const projected=[];
   const slow=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
   let fps=slow?15:24,raf=0,timer=0,idle=0,initial=0,loaded=false,disposed=false,last=0,angle=.65,width=0,height=0,over=0,visible=true;
   const clear=()=>{if(raf)cancelAnimationFrame(raf);if(timer)clearTimeout(timer);raf=timer=0;last=0;};
   const drawable=()=>!disposed&&loaded&&enabled.current&&visible&&!document.hidden&&width>0&&height>0;
   function draw(){
    if(!drawable())return;
-   const start=performance.now(),R=Math.min(width,height)*.43,cx=width/2,cy=height/2,ca=Math.cos(angle),sa=Math.sin(angle),tilt=-.20,ct=Math.cos(tilt),st=Math.sin(tilt);
+   const start=performance.now(),cx=width*.5,cy=height*.5,rx=width*.445,ry=height*.36;
    ctx.clearRect(0,0,width,height);
-   const halo=ctx.createRadialGradient(cx,cy,R*.15,cx,cy,R*1.22);
-   halo.addColorStop(0,'rgba(252,221,161,0.05)');halo.addColorStop(.72,'rgba(240,191,108,0.12)');halo.addColorStop(1,'rgba(240,191,108,0)');
-   ctx.fillStyle=halo;ctx.fillRect(0,0,width,height);
-   for(const v of projected){
-    const x=v.x*ca+v.z*sa,z=v.z*ca-v.x*sa,y=v.y*ct-z*st,depth=v.y*st+z*ct;
-    const scale=2.9/(2.9-depth*.75);
-    v.depth=depth;v.px=cx+x*R*scale;v.py=cy+y*R*scale;v.scale=scale;
+   const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(rx,ry));
+   glow.addColorStop(0,'rgba(255,221,153,.13)');glow.addColorStop(.7,'rgba(255,219,143,.07)');glow.addColorStop(1,'rgba(255,219,143,0)');
+   ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+   // Two narrow elliptical light trails, with a deliberately empty centre.
+   const rotation=-.035;
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
+   for(const [r,alpha,stroke] of [[1,.82,1.4],[.89,.37,.8]]){
+    ctx.beginPath();ctx.ellipse(0,0,rx*r,ry*r,0,0,TAU);
+    ctx.strokeStyle='rgba(255,222,135,'+alpha+')';ctx.lineWidth=stroke*Math.max(1,width/900);
+    ctx.shadowColor='rgba(255,191,73,.65)';ctx.shadowBlur=5;ctx.stroke();
+   }
+   ctx.restore();
+   projected.length=0;
+   const count=Math.min(atlas.count,width<540?14:22);
+   for(let i=0;i<count;i++){
+    const t=i*TAU/count+angle,depth=Math.sin(t),x=rx*Math.cos(t),y=ry*depth;
+    // Select different artwork on each completed lap, never flash mid-orbit.
+    const index=(i*Math.max(1,Math.floor(atlas.count/count))+Math.floor((angle+i*TAU/count)/TAU)*count)%atlas.count;
+    projected.push({i:index,depth,x:cx+x*Math.cos(rotation)-y*Math.sin(rotation),y:cy+x*Math.sin(rotation)+y*Math.cos(rotation)});
    }
    projected.sort((a,b)=>a.depth-b.depth);
-   const base=R*Math.sqrt(4*Math.PI/atlas.count)*.68;
    for(const v of projected){
-    if(v.depth<-.12&&v.i%3!==0)continue;
-    const size=base*v.scale*(.79+.21*Math.max(0,v.depth));
-    ctx.globalAlpha=v.depth<0?.15+.14*(v.depth+1):.36+.57*v.depth;
-    ctx.drawImage(image,(v.i%atlas.columns)*atlas.tile,Math.floor(v.i/atlas.columns)*atlas.tile,atlas.tile,atlas.tile,v.px-size/2,v.py-size/2,size,size);
+    const near=(v.depth+1)/2,base=Math.min(width*.049,height*.235),w=base*(.68+.32*near),h=w*.78;
+    const x=v.x-w/2,y=v.y-h/2,r=Math.max(2,w*.13);
+    ctx.save();ctx.globalAlpha=.44+.51*near;
+    tilePath(ctx,x,y,w,h,r);ctx.clip();
+    ctx.fillStyle='#ead9ab';ctx.fillRect(x,y,w,h);
+    ctx.drawImage(image,(v.i%atlas.columns)*atlas.tile,Math.floor(v.i/atlas.columns)*atlas.tile,atlas.tile,atlas.tile,x,y,w,h);
+    ctx.fillStyle='rgba(255,213,144,.065)';ctx.fillRect(x,y,w,h);ctx.restore();
+    ctx.save();ctx.globalAlpha=.38+.52*near;tilePath(ctx,x,y,w,h,r);
+    ctx.strokeStyle='#fff0c5';ctx.lineWidth=Math.max(.8,width/1200);
+    ctx.shadowColor='rgba(255,193,89,.68)';ctx.shadowBlur=near*4;ctx.stroke();ctx.restore();
    }
-   ctx.globalAlpha=1;
    if(performance.now()-start>10){if(++over>=8)fps=15;}else over=Math.max(0,over-1);
   }
   function frame(now){
    raf=0;if(!drawable()||motion.matches){last=0;return;}
-   if(last)angle=(angle+Math.min(now-last,200)*Math.PI*2/60000)%(Math.PI*2);
+   if(last)angle=(angle+Math.min(now-last,200)*TAU/60000)%(TAU*atlas.count);
    last=now;draw();
    timer=window.setTimeout(()=>{timer=0;raf=requestAnimationFrame(frame);},Math.max(0,1000/fps-(performance.now()-now)-8));
   }
@@ -76,5 +89,5 @@ export default function VisualVocabularySphere({active=true}){
   return ()=>{disposed=true;clear();if(idle)window.cancelIdleCallback?.(idle);if(initial)clearTimeout(initial);image.onload=image.onerror=null;ro?.disconnect();io?.disconnect();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',sync);if(motion.removeEventListener)motion.removeEventListener('change',sync);else motion.removeListener?.(sync);refresh.current=null;};
  },[]);
  if(!atlas?.url)return null;
- return <canvas ref={canvasRef} aria-hidden="true" className="lh-visual-sphere" style={active?undefined:{visibility:'hidden'}}/>;
+ return <canvas ref={canvasRef} aria-hidden="true" className="lh-visual-orbit" style={active?undefined:{visibility:'hidden'}}/>;
 }
