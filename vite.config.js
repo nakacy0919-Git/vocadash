@@ -12,11 +12,17 @@ const batchParts=manifest.batchFiles.map(readDraftPart);
 const records=batchParts.flatMap(part=>part.records||[]);
 const translationPaths=readdirSync(new URL('collocations/',dataRoot)).filter(name=>name.endsWith('.json')).sort().map(name=>'collocations/'+name);
 const translationParts=translationPaths.map(readDraftPart);
+// Voice search historically includes alternative batches too. Reuse canonical
+// batches and ship only the additional files when voice search needs them.
+const activePaths=new Set(manifest.batchFiles);
+const voiceExtraPaths=readdirSync(new URL('batches/',dataRoot)).filter(name=>name.endsWith('.json')).map(name=>'batches/'+name).filter(path=>!activePaths.has(path)).sort();
+const voiceExtraParts=voiceExtraPaths.map(readDraftPart);
 // Both consumers already require their entire respective dataset. Emit one lazy,
 // content-hashed module per dataset instead of one HTTP request per JSON batch.
 // Keep the full JSON, including metadata, and preserve the original file order.
 const transferDatasets={
  'virtual:vocadash-draft-batches':{paths:manifest.batchFiles,parts:batchParts},
+ 'virtual:vocadash-voice-extra-batches':{paths:voiceExtraPaths,parts:voiceExtraParts},
  'virtual:vocadash-translated-collocations':{paths:translationPaths,parts:translationParts}
 };
 let isBuild=false;
@@ -32,7 +38,7 @@ const vocabularyTransferPlugin={
   for(const path of dataset.paths)this.addWatchFile(fileURLToPath(new URL(path,dataRoot)));
   // Read again in development to avoid retaining stale data after edits.
   const parts=isBuild?dataset.parts:dataset.paths.map(readDraftPart);
-  return 'export default JSON.parse('+JSON.stringify(JSON.stringify(parts))+');';
+  return 'export const paths='+JSON.stringify(dataset.paths)+';export default JSON.parse('+JSON.stringify(JSON.stringify(parts))+');';
  }
 };
 // One on-demand compact chunk instead of downloading every draft/example batch for the graph.
