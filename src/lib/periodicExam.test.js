@@ -6,9 +6,10 @@ import { CATALOG, normalizeWords, sourcePath } from './learning.js';
 const expectedKeys = {
   regular3: '12222312231222121214424113122224121431213112411414',
   regular4: '21322412234112213323324443132142244342333444214413',
+  regular5: '42114223414233314231134332144221324421221134143312',
 };
 
-test('third and fourth exam sets are available from the periodic-exam catalog', () => {
+test('third, fourth and fifth exam sets are available from the periodic-exam catalog', () => {
   const course = CATALOG.find((entry) => entry.id === 'regular');
   assert.ok(course);
   for (const unitId of Object.keys(expectedKeys)) {
@@ -41,3 +42,16 @@ for (const [unitId, key] of Object.entries(expectedKeys)) {
     assert.ok(normalized.every((word) => word.meaning && word.word));
   });
 }
+
+
+test('Stage 5 stays within No.497–645, with complete readings and existing image links', () => {
+  const rows = JSON.parse(readFileSync(new URL('../data/regular5.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(rows.map(q=>q.sourceNumber)).size,50);
+  assert.ok(rows.every(q=>q.sourceNumber>=497 && q.sourceNumber<=645 && q.headword));
+  const words=normalizeWords(rows,'regular','regular5');
+  assert.ok(words.every(w=>!w.english.includes('________') && w.english===w.examples[0].en));
+  for(const w of words.filter(w=>w.image)) assert.ok(readFileSync(new URL('../../public'+decodeURIComponent(w.image),import.meta.url)).length>0);
+  assert.equal(words[7].english,'It stopped working, so I took it apart to see if I could fix it.');
+  assert.equal(words[11].english,"Why don't you take her out to dinner?");
+  assert.equal(words[14].english,'He took a complete stranger for his best friend.');
+});
