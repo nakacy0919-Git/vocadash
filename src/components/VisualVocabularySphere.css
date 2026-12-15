@@ -1,5 +1,8 @@
-/* Decorative layer only: the library, controls and existing orb stay intact. */
-.lh-visual-sphere{position:absolute;z-index:-1;pointer-events:none;user-select:none;left:50%;top:47%;width:min(88vw,1000px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.53;contain:strict;display:block}
-@media(max-width:650px){.lh-visual-sphere{width:125vw;top:37%;opacity:.36}}
-@media(max-height:500px) and (orientation:landscape){.lh-visual-sphere{width:min(88vw,720px);top:49%;opacity:.36}}
-@media(prefers-reduced-motion:reduce){.lh-visual-sphere{opacity:.35}}
+/* The ornament belongs to the logo, never the menu or full-page background. */
+.lh-orbit-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(6px,1.4dvh,14px);padding:clamp(12px,2.2dvh,26px) 0 clamp(16px,2.8dvh,32px)}
+.lh-orbit-hero .lh-brand-row,.lh-orbit-hero .lh-tagline{z-index:1;position:relative}
+.lh-orbit-hero .lh-tagline{margin-bottom:0}
+.lh-visual-orbit{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;user-select:none;opacity:.92;contain:strict}
+@media(max-width:650px){.lh-orbit-hero{padding:20px 0 18px;gap:8px}.lh-visual-orbit{opacity:.77}.lh-orbit-hero .lh-floating-orb{top:-12px}}
+@media(max-height:580px) and (orientation:landscape){.lh-orbit-hero{padding:5px 0 8px;gap:3px}.lh-visual-orbit{opacity:.68}}
+@media(prefers-reduced-motion:reduce){.lh-visual-orbit{opacity:.75}}
