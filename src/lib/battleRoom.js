@@ -1,8 +1,9 @@
+import {comboAward} from './battleCombo.js';
 // Host-authoritative room state. No answer keys or choice history before reveal.
 import {battleCharacter,characterName} from "./battleCharacters.js";
 export const ROUND_MS=20000,MAX_PLAYERS=6;
 const BONUS_POINTS=20;
-const player=(id,name,characterId=null)=>({id,name,characterId,connected:true,score:0,correct:0,answeredCount:0,streak:0,bestStreak:0,ms:0,seat:0});
+const player=(id,name,characterId=null)=>({id,name,characterId,connected:true,score:0,correct:0,answeredCount:0,streak:0,bestStreak:0,comboPoints:0,ms:0,seat:0});
 export function createRoom(code,name,hostId='host',hostMode='player',characterId=null){
  const mode=hostMode==='theater'?'theater':'player';
  if(characterId!==null&&!battleCharacter(characterId))throw Error('Invalid character');
@@ -32,15 +33,16 @@ export function submitRound(room,id,round,choice,now=Date.now()){
  if(room.phase!=='question'||room.round!==round||now>=room.deadline||Object.hasOwn(room.answers,id)||!Number.isInteger(choice)||choice<0||choice>3)return false;
  const p=room.players.find(p=>p.id===id&&p.connected);if(!p)return false;
  const correct=choice===room.questions[round].correct,ms=Math.max(0,Math.min(ROUND_MS,now-room.startedAt));
- const points=correct?(room.questions[round].bonus?BONUS_POINTS:1000+Math.floor(500*(ROUND_MS-ms)/ROUND_MS)):0;
- room.answers[id]={choice,correct,ms,points};return true;
+ const basePoints=correct?(room.questions[round].bonus?BONUS_POINTS:1000+Math.floor(500*(ROUND_MS-ms)/ROUND_MS)):0;
+ const combo=correct?comboAward(p.streak+1,true):0;
+ room.answers[id]={choice,correct,ms,points:basePoints+combo,combo,basePoints};return true;
 }
 export function shouldReveal(room,now=Date.now()){
  return room.phase==='question'&&(now>=room.deadline||room.players.filter(p=>p.connected).every(p=>Object.hasOwn(room.answers,p.id)));
 }
 export function reveal(room){
  if(room.phase!=='question')return false;
- for(const p of room.players){const a=room.answers[p.id];if(a){p.answeredCount++;p.score+=a.points;p.correct+=Number(a.correct);if(a.correct)p.ms+=a.ms;}p.streak=a?.correct?p.streak+1:0;p.bestStreak=Math.max(p.bestStreak,p.streak);}
+ for(const p of room.players){const a=room.answers[p.id];if(a){p.answeredCount++;p.score+=a.points;p.comboPoints+=a.combo||0;p.correct+=Number(a.correct);if(a.correct)p.ms+=a.ms;}p.streak=a?.correct?p.streak+1:0;p.bestStreak=Math.max(p.bestStreak,p.streak);}
  room.phase='reveal';return true;
 }
 export function rankedPlayers(players){return [...players].sort((a,b)=>b.score-a.score||b.correct-a.correct||a.ms-b.ms||a.seat-b.seat);}
