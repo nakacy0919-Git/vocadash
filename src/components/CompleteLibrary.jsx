@@ -1,12 +1,14 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {libraryOrigin,loadLibraryManifest,installLibrary,planPackInstall} from '../lib/libraryInstaller.js';
+import {libraryOrigin,loadLibraryRelease,loadLibraryManifest,installLibrary,planPackInstall} from '../lib/libraryInstaller.js';
 import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
 import {ensureLibraryWorker,disableLibraryWorker} from '../lib/libraryWorker.js';
+import {autoUpdateEnabled,setAutoUpdate} from '../lib/libraryUpdates.js';
 import './CompleteLibrary.css';
 const origin=libraryOrigin(import.meta.env.VITE_LIBRARY_ORIGIN,{pilot:import.meta.env.VITE_LIBRARY_PILOT==='true'});
 const size=n=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1}).format(n/1e6)+' MB';
 export default function CompleteLibrary(){
   const [state,setState]=useState('checking'),[message,setMessage]=useState(''),[progress,setProgress]=useState(null),[installed,setInstalled]=useState(false);
+  const [automatic,setAutomatic]=useState(autoUpdateEnabled);
   const abort=useRef(null),busy=useRef(false),mounted=useRef(false);
   useEffect(()=>{
     mounted.current=true;let live=true;
@@ -32,8 +34,11 @@ export default function CompleteLibrary(){
         await ensureLibraryWorker();
         await navigator.storage?.persist?.().catch(()=>false);
         store=await openLibraryStore();
-        const manifest=await loadLibraryManifest(origin,{signal:controller.signal});
+        const release=await loadLibraryRelease(origin,{signal:controller.signal});
+        const active=await store.active();
+        const manifest=active?.version===release.version?active:await loadLibraryManifest(origin,{version:release.version,signal:controller.signal});
         await installLibrary({origin,store,manifest,signal:controller.signal,onProgress:p=>{if(mounted.current)setProgress(p);}});
+        await store.setUpdateState(origin,{checkedAt:Date.now(),pending:null});
       });
       if(mounted.current){setInstalled(true);setState('idle');setMessage('全画像・音声の保存が完了しました。保存済み教材を優先して表示します。');}
     }catch(e){if(mounted.current){setState('idle');setMessage(controller.signal.aborted?'一時停止しました。保存済みパッケージは次回も利用できます。':(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':e.message||'教材を保存できませんでした。'));}}
@@ -50,6 +55,7 @@ export default function CompleteLibrary(){
     {progress&&<><progress value={ratio} max={100} aria-label="教材保存の進捗"/><p role="status" className="cl-small">{ratio}% · {progress.completed}/{progress.count} パッケージ{working?' · 保存・検証中':''}</p></>}
     {!origin&&<p className="cl-notice">教材配信先を準備中です。まだダウンロードは開始されません。</p>}
     <button className="cl-primary" onClick={start} disabled={!origin||working||state==='checking'}>{working?'教材を保存しています…':installed?'教材の更新を確認':'全教材をダウンロード'}</button>
+    {installed&&origin&&<label className="cl-small" style={{display:'flex',gap:8,alignItems:'flex-start',marginTop:16}}><input type="checkbox" checked={automatic} disabled={working} onChange={e=>{try{setAutoUpdate(e.target.checked);setAutomatic(e.target.checked);}catch{setMessage('自動更新設定を保存できません。');}}}/> <span>少量の追加教材を自動保存する（最大32MiB・アプリ使用中のみ）。大きな更新は手動で保存します。</span></label>}
     {working&&<button className="cl-secondary" onClick={()=>abort.current?.abort()}>一時停止</button>}
     {installed&&!working&&<button className="cl-secondary" onClick={async()=>{try{await disableLibraryWorker();location.href="/";}catch(e){setMessage(e.message);}}}>オンライン表示に戻す（教材は保持）</button>}
     {message&&<p className="cl-notice" role="status">{message}</p>}
