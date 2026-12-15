@@ -23,7 +23,7 @@ export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=
   const keys=await savedPackKeys(store,active,{signal});
   if(planPackInstall(active,keys).needed)return {status:'repair'};
   const old=await store.updateState(origin);
-  if(old&&Number.isFinite(old.checkedAt)&&now>=old.checkedAt&&now-old.checkedAt<CHECK_INTERVAL){
+  if(old&&Number.isFinite(old.checkedAt)&&now>=old.checkedAt&&now-old.checkedAt<(automatic&&old.retry===true&&allowAutomaticDownload(connection)?15*60*1000:CHECK_INTERVAL)){
     return old.pending&&old.pending!==active.version?{status:'available',version:old.pending}:{status:'skipped'};
   }
   await store.setUpdateState(origin,{checkedAt:now,pending:old?.pending||null});
@@ -37,6 +37,7 @@ export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=
   const manifest=await loadLibraryManifest(origin,{version:release.version,signal,fetcher});
   const plan=planPackInstall(manifest,await savedPackKeys(store,manifest,{signal}));
   if(plan.needed>maxAutomaticBytes)return {status:'available',version:release.version,needed:plan.needed};
+  await store.setUpdateState(origin,{checkedAt:now,pending:release.version,retry:true});
   await installLibrary({origin,store,manifest,signal,fetcher,storage,onProgress});
   await store.setUpdateState(origin,{checkedAt:now,pending:null});
   return {status:'updated',version:manifest.version,downloaded:plan.needed};
