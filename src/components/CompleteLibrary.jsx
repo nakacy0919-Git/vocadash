@@ -1,0 +1,56 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {libraryOrigin,loadLibraryManifest,installLibrary,planPackInstall} from '../lib/libraryInstaller.js';
+import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
+import './CompleteLibrary.css';
+const origin=libraryOrigin(import.meta.env.VITE_LIBRARY_ORIGIN,{pilot:import.meta.env.VITE_LIBRARY_PILOT==='true'});
+const size=n=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1}).format(n/1e6)+' MB';
+export default function CompleteLibrary(){
+  const [state,setState]=useState('checking'),[message,setMessage]=useState(''),[progress,setProgress]=useState(null),[installed,setInstalled]=useState(false);
+  const abort=useRef(null),busy=useRef(false),mounted=useRef(false);
+  useEffect(()=>{
+    mounted.current=true;let live=true;
+    (async()=>{let store;try{
+      store=await openLibraryStore();const m=await store.active();
+      if(!live)return;
+      if(m){const p=planPackInstall(m,await store.keys());if(!live)return;setInstalled(p.needed===0);setProgress({...p,received:0});if(p.needed)setMessage('保存済み教材の一部が見つかりません。再保存できます。');}
+      setState('idle');
+    }catch(e){if(live){setState('error');setMessage(e.message||'端末内保存を確認できません。');}}
+    finally{store?.close();}})();
+    return()=>{live=false;mounted.current=false;abort.current?.abort();};
+  },[]);
+  async function start(){
+    if(busy.current||!origin)return;
+    if(!navigator.locks||!globalThis.crypto?.subtle){setMessage('このブラウザでは安全な教材保存に対応していません。最新のSafariまたはChromeをご利用ください。');return;}
+    busy.current=true;
+    const controller=new AbortController();abort.current=controller;
+    setMessage('');setState('working');setProgress(null);
+    let store;
+    try{
+      await navigator.locks.request(LIBRARY_LOCK,{ifAvailable:true,signal:controller.signal},async lock=>{
+        if(!lock)throw Error('別のタブで教材を保存しています。');
+        await navigator.storage?.persist?.().catch(()=>false);
+        store=await openLibraryStore();
+        const manifest=await loadLibraryManifest(origin,{signal:controller.signal});
+        await installLibrary({origin,store,manifest,signal:controller.signal,onProgress:p=>{if(mounted.current)setProgress(p);}});
+      });
+      if(mounted.current){setInstalled(true);setState('idle');setMessage('全画像・音声の保存が完了しました。');}
+    }catch(e){if(mounted.current){setState('idle');setMessage(controller.signal.aborted?'一時停止しました。保存済みパッケージは次回も利用できます。':(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':e.message||'教材を保存できませんでした。'));}}
+    finally{store?.close();abort.current=null;busy.current=false;}
+  }
+  const working=state==='working',ratio=progress?.total?Math.min(100,Math.floor((progress.saved+progress.received)/progress.total*100)):0;
+  return <main className="cl-page"><section className="cl-card">
+    <a href="/" className="cl-back">← VocaDash ホーム</a>
+    <p className="cl-kicker">VOCADASH · COMPLETE LIBRARY</p>
+    <h1>すべての教材を、<br/>あなたの端末に。</h1>
+    <p className="cl-desc">検定級を選ぶ必要はありません。公開画像・音声をまとめて保存します。</p>
+    <div className="cl-details"><span>全公開画像・音声</span><strong>{progress?size(progress.total):'約 353 MB（初回の参考値）'}</strong></div>
+    <div className="cl-details"><span>保存済み</span><strong>{progress?size(progress.saved):'確認中／未保存'}</strong></div>
+    {progress&&<><progress value={ratio} max={100} aria-label="教材保存の進捗"/><p role="status" className="cl-small">{ratio}% · {progress.completed}/{progress.count} パッケージ{working?' · 保存・検証中':''}</p></>}
+    {!origin&&<p className="cl-notice">教材配信先を準備中です。まだダウンロードは開始されません。</p>}
+    <button className="cl-primary" onClick={start} disabled={!origin||working||state==='checking'}>{working?'教材を保存しています…':installed?'教材の更新を確認':'全教材をダウンロード'}</button>
+    {working&&<button className="cl-secondary" onClick={()=>abort.current?.abort()}>一時停止</button>}
+    {message&&<p className="cl-notice" role="status">{message}</p>}
+    <p className="cl-small">Wi-Fi推奨。空き容量を確認してください。保存は無料です。ブラウザが保存データを削除する場合があります。</p>
+    <p className="cl-small">開発版：保存済み画像を学習画面で使う機能とアプリ全体のオフライン対応は準備中です。</p>
+  </section></main>;
+}
