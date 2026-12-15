@@ -566,3 +566,45 @@
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-lexical-card>.vu-word-thumb{object-fit:cover;object-position:center}
  .vu-library-atlas .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-map-compact .vu-center .vu-center-word{padding-right:23px}
 }
+
+
+/* Premium library atlas: stable grid, gold edges and independent text tracks. */
+.vu-premium .vu-dialog{box-sizing:border-box}
+.vu-premium .vu-space{background:linear-gradient(180deg,#fff6e6a8,#fff8e9ed 34%,#fff7e8f2 78%,#f5ead5d4),url('/images/library-study-hd.avif') center/cover no-repeat}
+.vu-premium .vu-space-nebula{background:radial-gradient(ellipse at 35% 30%,#fffdf6a8,transparent 65%);animation:none}
+.vu-premium .vu-dialog .vu-header{padding:4px clamp(8px,1.3vw,20px) 7px;gap:8px;min-height:0;border-color:#d8c39d}
+.vu-premium .vu-dialog .vu-header h2{font-family:Georgia,"Times New Roman",serif;font-weight:750;line-height:1.05;font-size:clamp(25px,3.5vw,48px);letter-spacing:-.035em;color:#49321e;margin:0}
+.vu-premium .vu-header small{letter-spacing:.14em;color:#8a5d25;font-weight:800;font-size:clamp(9px,1vw,12px)}
+.vu-premium .vu-dialog .vu-header-actions{gap:6px;flex-wrap:nowrap}
+.vu-premium .vu-dialog .vu-header-actions button,.vu-premium .vu-dialog .vu-sidebar button,.vu-premium .vu-dialog .vu-map-footer button{background:linear-gradient(145deg,#fffdf7,#f3e7d0);color:#553d27;border:1px solid #d2b47b;border-radius:999px;box-shadow:0 2px 5px #89622b20,inset 0 1px #fff;font-weight:750}
+.vu-premium .vu-dialog .vu-header-actions button[aria-pressed=true],.vu-premium .vu-dialog .vu-sidebar button[aria-pressed=true],.vu-premium .vu-dialog .vu-map-footer .vu-practice-short,.vu-premium .vu-dialog .vu-premium-map-button{background:linear-gradient(145deg,#879c50,#4c6535);color:#fffdf2;border:1px solid #c5ad63;box-shadow:inset 0 1px #e5e8b988,0 2px 7px #68743835}
+.vu-premium .vu-dialog .vu-map-footer{padding:5px 8px;border:1px solid #e1cba3;border-radius:13px;background:#fff9eea8;box-shadow:0 3px 12px #91672d12;flex:none}
+@media(min-width:760px){
+.vu-premium .vu-dialog .vu-sidebar{flex-wrap:wrap;gap:4px;overflow:visible;padding:2px 0}
+.vu-premium .vu-dialog .vu-sidebar .vu-filters{flex-wrap:wrap;gap:4px}
+.vu-premium .vu-dialog .vu-sidebar button{min-height:30px;padding:4px 8px;font-size:clamp(10px,.9vw,13px)}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll{flex:1 1 0;min-height:0;overflow:hidden}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,36fr) minmax(0,30fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(5px,1.4cqh,14px) clamp(10px,2cqw,30px);padding:clamp(5px,1.3cqh,14px) clamp(5px,1.1cqw,18px);height:100%;width:100%;min-height:0;max-height:none;position:relative;box-sizing:border-box;isolation:isolate;background:radial-gradient(ellipse at center,#fffef7c9,transparent 74%)}
+.vu-premium .vu-dialog .vu-map.vu-premium-grid>.vu-orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.vu-premium .vu-dialog .vu-premium-grid .vu-line{stroke:#b28d49;stroke-width:1.5px;vector-effect:non-scaling-stroke;opacity:.8;stroke-dasharray:none}
+.vu-premium .vu-dialog .vu-premium-grid .vu-ring{stroke:#c9a65a;opacity:.55}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-node.vu-lexical-card{grid-column:var(--vu-column);grid-row:var(--vu-row);position:relative;inset:auto!important;transform:none!important;animation:none!important;width:100%;height:100%;min-height:0;max-height:none;max-width:none;align-self:stretch;justify-self:stretch;z-index:1;box-sizing:border-box;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);gap:6px;padding:clamp(5px,1cqh,12px);overflow:hidden;background:linear-gradient(145deg,#fffefa,#fbf2e3);border:1px solid #cfb78c;border-left:3px solid var(--pos-accent,#8d9a61);border-radius:clamp(10px,1.4cqw,18px);box-shadow:0 4px 12px #79592d20,inset 0 1px #fff}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-node.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,1fr) minmax(0,24%);padding:clamp(5px,1cqh,12px)}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-node.vu-lexical-card>.vu-card-copy{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(2px,.5cqh,5px);width:100%;height:100%;padding:0;min-width:0;min-height:0;overflow:hidden;text-align:left}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-node.vu-lexical-card>.vu-word-thumb{grid-area:1/2;width:100%;height:100%;object-fit:contain;min-height:0}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid .vu-node .vu-card-word{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;word-break:normal;white-space:normal;font-family:Georgia,"Times New Roman",serif;font-weight:750;font-size:clamp(13px,min(1.8cqw,4.3cqh),27px);line-height:1.08;color:#1c3a2a;letter-spacing:-.025em;flex:0 1 auto;max-width:100%;min-height:0}
+.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-card-word.is-long{font-size:clamp(12px,min(1.55cqw,3.9cqh),23px)}
+.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-card-badges{flex:none;display:flex;flex-wrap:nowrap;max-width:100%;gap:3px;overflow:hidden}
+.vu-premium .vu-dialog .vu-premium-grid .vu-card-badges small{font-size:clamp(8px,min(.94cqw,2.3cqh),12px);line-height:1.15;white-space:nowrap;padding:2px 5px;overflow:hidden;text-overflow:ellipsis;border-radius:5px;min-width:0}
+.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-card-ja{font-size:clamp(10px,min(1.2cqw,2.9cqh),17px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0;flex:0 1 auto;color:#493a28}
+.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-node-memory{font-size:clamp(8px,min(.85cqw,2cqh),11px);line-height:1;flex:none;color:#746550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-center.vu-lexical-card{grid-column:2;grid-row:1/-1;position:relative;inset:auto!important;transform:none!important;animation:none!important;width:100%;height:52%;max-height:none;min-height:0;max-width:none;align-self:center;justify-self:center;z-index:2;box-sizing:border-box;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:clamp(8px,1.1cqw,15px);border:2px solid #c7a34e;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f8efdd);box-shadow:0 0 0 3px #fff9e7,0 0 0 5px #d4b96b80,0 9px 24px #8e672b28;overflow:hidden;gap:8px}
+.vu-premium .vu-dialog .vu-wide-workspace>.vu-stage>.vu-map-scroll>.vu-map.vu-premium-grid>.vu-center.vu-lexical-card:has(>.vu-word-thumb){grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center>.vu-card-copy{display:flex;justify-content:center;align-items:flex-start;padding:0;min-width:0;min-height:0;gap:clamp(3px,1cqh,9px)}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center .vu-center-word{padding:0 21px 0 0;max-width:100%;min-height:0}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center .vu-center-word strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,min(3cqw,7cqh),43px);line-height:1.08;white-space:normal;overflow-wrap:anywhere;color:#20452e}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center .vu-card-copy>span:not(.vu-card-badges){font-size:clamp(12px,1.6cqw,21px);line-height:1.24;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center .vu-card-copy>small{font-size:clamp(9px,1cqw,13px);border:1px solid #d3c4aa;padding:3px 6px;border-radius:6px}
+.vu-premium .vu-dialog .vu-premium-grid .vu-center .vu-hero-speak{background:#fff8e1;border-color:#cfb77a;color:#506c38}
+}
+@media(min-width:760px) and (max-height:600px){.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-node-memory{display:none}.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-card-ja{-webkit-line-clamp:1}.vu-premium .vu-dialog .vu-premium-grid .vu-node .vu-card-badges small{padding:1px 3px}}
