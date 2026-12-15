@@ -1,6 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import './LearningSpace.css';
 import './LibraryHome.css';
+import VisualVocabularySphere from './VisualVocabularySphere.jsx';
 import RouteArt from './RouteArt.jsx';
 export {RouteArt};
 import {hasClassroomLink,requestClassroomBadge} from '../lib/directClassroom.js';
@@ -128,6 +129,7 @@ export default function LearningSpace({catalog,selection,onStart,onResume,onLibr
  const progressPct=Number.isFinite(resumeProgress)?Math.min(100,Math.max(0,resumeProgress)):null;
  return <div className="ls-home ls-library-home" lang={lang}>
  <div className="lh-background" aria-hidden="true"/>
+ <VisualVocabularySphere active={!goal&&!sheetGuide}/>
  <div className="lh-starlight" aria-hidden="true">
  {Array.from({length:38},(_,i)=>{const x=(i*73.173+9)%100,y=(i*39.617+7)%92;return <span key={i} className={'lh-star'+(i%7===0?' lh-star-cross':'')} style={{'--x':x+'%','--y':y+'%','--s':(i%7===0?7:1.6+(i%4)*.85)+'px','--delay':(-i*.81)+'s','--period':(3.4+(i%6)*.65)+'s','--drift':((i%5)-2)*8+'px'}}/>})}
  {[{x:12,y:11,delay:-1,period:12},{x:52,y:4,delay:-7,period:17},{x:80,y:20,delay:-13,period:23}].map((s,i)=><span className="lh-meteor" key={i} style={{'--mx':s.x+'%','--my':s.y+'%','--md':s.delay+'s','--mp':s.period+'s'}}/>)}
