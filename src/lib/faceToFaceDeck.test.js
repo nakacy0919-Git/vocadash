@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {pairedDecks,avoidOpponent} from './faceToFaceDeck.js';
+const bank=Array.from({length:12},(_,i)=>({id:'q'+i,word:'word'+i,options:['a','b','c','d'],bonusQuestion:i%3===0?{options:['e','f','g','h']}:null}));
+test('pair receives same bank once each, different starting words, balanced bonus opportunities',()=>{const [a,b]=pairedDecks(bank,()=>.5);assert.equal(a.length,12);assert.equal(b.length,12);assert.notEqual(a[0].word,b[0].word);assert.deepEqual(a.map(q=>q.id).sort(),b.map(q=>q.id).sort());assert.equal(a.slice(0,6).filter(q=>q.bonusQuestion).length,2);assert.equal(b.slice(0,6).filter(q=>q.bonusQuestion).length,2);assert.notEqual(a[0].options,b[0].options);assert.equal(bank[0].options.join(''),'abcd');});
+test('live overlap avoidance retains all questions and prefers the same bonus opportunity',()=>{const deck=bank.slice(0,7);const result=avoidOpponent(deck,0,deck[0],['word3']);assert.equal(result[0].word,'word6');assert.deepEqual(result.map(q=>q.id).sort(),deck.map(q=>q.id).sort());assert.equal(deck[0].word,'word0');assert.equal(avoidOpponent(deck,6,deck[6]),deck);});
