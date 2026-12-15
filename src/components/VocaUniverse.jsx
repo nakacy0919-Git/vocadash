@@ -1,3 +1,4 @@
+import CdnImage from './CdnImage.jsx';
 import React, {lazy,Suspense,useEffect,useSyncExternalStore,useLayoutEffect,useId,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {getRelations,ORBIT_RADII,lookupUniverse,universeEntries,types,tierLabels,getWordForms} from '../lib/universe';
@@ -19,7 +20,7 @@ function UniverseThumbnail({item,fallback,className=''}) {
  const src=concept?.src||(local?assetImage(local):'');
  const [failed,setFailed]=useState('');
  if(!src||failed===src)return null;
- return <img className={'vu-word-thumb '+className} src={src} alt={item.word+' の学習画像'} decoding="async" loading={className==='vu-hero-photo'?'eager':'lazy'} onError={()=>setFailed(src)}/>;
+ return <CdnImage className={'vu-word-thumb '+className} src={src} alt={item.word+' の学習画像'} decoding="async" loading={className==='vu-hero-photo'?'eager':'lazy'} onError={()=>setFailed(src)}/>;
 }
 const mapPos=raw=>({動詞:'verb',名詞:'noun',形容詞:'adjective',副詞:'adverb',v:'verb',verb:'verb',n:'noun',noun:'noun',a:'adjective',adj:'adjective',adjective:'adjective',r:'adverb',adv:'adverb',adverb:'adverb','phrasal verb':'phrase',phrase:'phrase',idiom:'phrase',prep:'preposition',preposition:'preposition',conj:'conjunction',conjunction:'conjunction',pron:'pronoun',pronoun:'pronoun'}[String(raw||'').toLowerCase().replace(/\.$/,'')]||'other');
 let cardIndexPromise;
