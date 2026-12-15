@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {libraryOrigin,loadLibraryManifest,installLibrary,planPackInstall} from '../lib/libraryInstaller.js';
 import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
+import {ensureLibraryWorker,disableLibraryWorker} from '../lib/libraryWorker.js';
 import './CompleteLibrary.css';
 const origin=libraryOrigin(import.meta.env.VITE_LIBRARY_ORIGIN,{pilot:import.meta.env.VITE_LIBRARY_PILOT==='true'});
 const size=n=>new Intl.NumberFormat('ja-JP',{maximumFractionDigits:1}).format(n/1e6)+' MB';
@@ -28,12 +29,13 @@ export default function CompleteLibrary(){
     try{
       await navigator.locks.request(LIBRARY_LOCK,{ifAvailable:true,signal:controller.signal},async lock=>{
         if(!lock)throw Error('別のタブで教材を保存しています。');
+        await ensureLibraryWorker();
         await navigator.storage?.persist?.().catch(()=>false);
         store=await openLibraryStore();
         const manifest=await loadLibraryManifest(origin,{signal:controller.signal});
         await installLibrary({origin,store,manifest,signal:controller.signal,onProgress:p=>{if(mounted.current)setProgress(p);}});
       });
-      if(mounted.current){setInstalled(true);setState('idle');setMessage('全画像・音声の保存が完了しました。');}
+      if(mounted.current){setInstalled(true);setState('idle');setMessage('全画像・音声の保存が完了しました。保存済み教材を優先して表示します。');}
     }catch(e){if(mounted.current){setState('idle');setMessage(controller.signal.aborted?'一時停止しました。保存済みパッケージは次回も利用できます。':(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':e.message||'教材を保存できませんでした。'));}}
     finally{store?.close();abort.current=null;busy.current=false;}
   }
@@ -49,8 +51,9 @@ export default function CompleteLibrary(){
     {!origin&&<p className="cl-notice">教材配信先を準備中です。まだダウンロードは開始されません。</p>}
     <button className="cl-primary" onClick={start} disabled={!origin||working||state==='checking'}>{working?'教材を保存しています…':installed?'教材の更新を確認':'全教材をダウンロード'}</button>
     {working&&<button className="cl-secondary" onClick={()=>abort.current?.abort()}>一時停止</button>}
+    {installed&&!working&&<button className="cl-secondary" onClick={async()=>{try{await disableLibraryWorker();location.href="/";}catch(e){setMessage(e.message);}}}>オンライン表示に戻す（教材は保持）</button>}
     {message&&<p className="cl-notice" role="status">{message}</p>}
     <p className="cl-small">Wi-Fi推奨。空き容量を確認してください。保存は無料です。ブラウザが保存データを削除する場合があります。</p>
-    <p className="cl-small">開発版：保存済み画像を学習画面で使う機能とアプリ全体のオフライン対応は準備中です。</p>
+    <p className="cl-small">開発版：保存済み画像・音声を優先します。アプリ全体のオフライン起動は準備中です。</p>
   </section></main>;
 }

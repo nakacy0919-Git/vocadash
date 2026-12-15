@@ -20,7 +20,7 @@ export async function openLibraryStore(){
       let remaining=Object.keys(manifest.packs).length,missing=false;
       for(const key of Object.keys(manifest.packs)){
         const request=packs.getKey(key);
-        request.onsuccess=()=>{if(request.result===undefined)missing=true;if(--remaining===0){if(missing)tx.abort();else meta.put(manifest,'active');}};
+        request.onsuccess=()=>{if(request.result===undefined)missing=true;if(--remaining===0){if(missing)tx.abort();else {meta.put(manifest,'active');meta.put(manifest.version,'active-version');}}};
       }
       await complete;
     },
