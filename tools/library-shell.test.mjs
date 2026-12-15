@@ -19,6 +19,9 @@ async function fixture(t){
  const fetcher=async url=>{const path=url.slice(origin.length+1);requests.push(path);return new Response(corrupt&&path.startsWith('assets/')?'bad':await readFile(join(dir,path)));};
  return {inventory,summary,requests,store,cacheStorage,fetcher,state:()=>state,corrupt:()=>{corrupt=true;}};
 }
+test('browser and worker share the same shell format',async()=>{
+ assert.equal(await readFile(new URL('../public/complete-library-shell.js',import.meta.url),'utf8'),await readFile(new URL('../src/lib/libraryShellFormat.js',import.meta.url),'utf8'));
+});
 test('build lists exact public assets; shell save verifies and reuses complete files',async t=>{
  const f=await fixture(t),opts={origin,store:f.store,cacheStorage:f.cacheStorage,fetcher:f.fetcher,storage:null};
  assert.equal(f.summary.files,4);
@@ -33,6 +36,7 @@ test('damaged asset does not activate incomplete shell',async t=>{
 test('shell routing excludes private routes and uses verified cache offline',async()=>{
  const req=(path,mode='cors')=>({url:origin+path,method:'GET',mode});
  for(const p of ['/?assignment=secret','/?classroom=1','/?join=abc','/?copeakVocabulary=direct','/api/classroom','/assets/app-abc.js?x=1'])assert.equal(shellRequest(req(p,p.startsWith('/?')?'navigate':'cors'),origin),null);
+ assert.equal(shellRequest({...req('/assets/app-abc.js'),cache:'no-store'},origin),null);
  const navigation=shellRequest(req('/','navigate'),origin);
  assert.deepEqual(navigation,{kind:'navigation',path:'/index.html'});
  const saved=()=>Promise.resolve(new Response('offline'));

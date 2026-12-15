@@ -26,7 +26,7 @@ export function shellRequest(request,origin){
   if(u.pathname==='/'&&(!u.search||u.search==='?completeLibrary=1'))return {kind:'navigation',path:'/index.html'};
   return null;
  }
- if(u.search||u.pathname==='/index.html'||!shellType(u.pathname))return null;
+ if(request.cache==='no-store'||u.search||u.pathname==='/index.html'||!shellType(u.pathname))return null;
  return {kind:'asset',path:u.pathname};
 }
 // Never store a server response from navigation. Use only a verified, explicitly installed shell.
