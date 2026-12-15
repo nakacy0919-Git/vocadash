@@ -59,8 +59,11 @@ export function planPackInstall(manifest,savedKeys){
   const needed=missing.reduce((sum,[,p])=>sum+p.bytes,0);
   return {missing,total,needed,saved:total-needed,count:entries.length,completed:entries.length-missing.length};
 }
-export async function installLibrary({origin,store,manifest,signal,fetcher=fetch,storage=globalThis.navigator?.storage,onProgress=()=>{}}){
-  const plan=planPackInstall(manifest,await store.keys());
+export async function savedPackKeys(store,manifest,options={}){
+  return store.validPackKeys?store.validPackKeys(manifest,options):store.keys();
+}
+export async function installLibrary({origin,store,manifest,signal,fetcher=fetch,storage=globalThis.navigator?.storage,onProgress=()=>{},verifyExisting=false}){
+  const plan=planPackInstall(manifest,await savedPackKeys(store,manifest,{verifyHash:verifyExisting,signal}));
   const estimate=await storage?.estimate?.().catch(()=>null);
   if(plan.needed&&estimate?.quota!=null&&estimate?.usage!=null&&estimate.quota-estimate.usage<plan.needed+5*1024*1024)throw Error('端末の保存容量が不足しています。空き容量を増やしてください。');
   const byPack=new Map();

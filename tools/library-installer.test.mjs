@@ -33,3 +33,14 @@ test('storage budget, manifest integrity and pilot origin controls',async()=>{
   assert.equal(libraryOrigin('https://abc.r2.dev',{pilot:true}),'https://abc.r2.dev');
   assert.equal(libraryOrigin('https://assets.example.com/secret'),null);
 });
+test('repair only downloads invalid existing packs instead of trusting key presence',async()=>{
+ const f=await fixture(),keys=Object.keys(f.manifest.packs),origin='https://assets.example.com';
+ const opts={origin,store:f.store,manifest:f.manifest,fetcher:f.fetcher,storage:null};
+ await installLibrary(opts);
+ f.saved.set(keys[1],b('BAD'));
+ f.store.validPackKeys=async(m,{verifyHash})=>{assert.equal(verifyHash,true);const valid=new Set();for(const [key,p] of Object.entries(m.packs)){const bytes=f.saved.get(key);if(bytes?.length===p.bytes&&await sha256(bytes)===p.sha256)valid.add(key);}return valid;};
+ f.requested.length=0;
+ await installLibrary({...opts,verifyExisting:true});
+ assert.deepEqual(f.requested,[keys[1]]);
+ assert.equal(await sha256(f.saved.get(keys[1])),f.manifest.packs[keys[1]].sha256);
+});

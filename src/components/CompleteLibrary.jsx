@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {libraryOrigin,loadLibraryRelease,loadLibraryManifest,installLibrary,planPackInstall} from '../lib/libraryInstaller.js';
+import {libraryOrigin,loadLibraryRelease,loadLibraryManifest,installLibrary,planPackInstall,savedPackKeys} from '../lib/libraryInstaller.js';
 import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
 import {ensureLibraryWorker,disableLibraryWorker} from '../lib/libraryWorker.js';
 import {autoUpdateEnabled,setAutoUpdate} from '../lib/libraryUpdates.js';
@@ -19,7 +19,7 @@ export default function CompleteLibrary(){
       const savedShell=await store.shellState();
       if(live&&savedShell)setShell(savedShell);
       if(!live)return;
-      if(m){const p=planPackInstall(m,await store.keys());if(!live)return;setInstalled(p.needed===0);setProgress({...p,received:0});if(p.needed)setMessage('保存済み教材の一部が見つかりません。再保存できます。');}
+      if(m){const p=planPackInstall(m,await savedPackKeys(store,m));if(!live)return;setInstalled(p.needed===0);setProgress({...p,received:0});if(p.needed)setMessage('保存済み教材の一部が見つかりません。再保存できます。');}
       setState('idle');
     }catch(e){if(live){setState('error');setMessage(e.message||'端末内保存を確認できません。');}}
     finally{store?.close();}})();
@@ -41,7 +41,7 @@ export default function CompleteLibrary(){
         const release=await loadLibraryRelease(origin,{signal:controller.signal});
         const active=await store.active();
         const manifest=active?.version===release.version?active:await loadLibraryManifest(origin,{version:release.version,signal:controller.signal});
-        await installLibrary({origin,store,manifest,signal:controller.signal,onProgress:p=>{if(mounted.current)setProgress(p);}});
+        await installLibrary({origin,store,manifest,signal:controller.signal,verifyExisting:true,onProgress:p=>{if(mounted.current)setProgress(p);}});
         await store.setUpdateState(origin,{checkedAt:Date.now(),pending:null});
         if(mounted.current)setInstalled(true);
         const savedShell=await saveAppShell({origin:location.origin,store,signal:controller.signal,onProgress:p=>{if(mounted.current)setShellProgress(p);}});
@@ -67,6 +67,7 @@ export default function CompleteLibrary(){
     {installed&&origin&&<label className="cl-small" style={{display:'flex',gap:8,alignItems:'flex-start',marginTop:16}}><input type="checkbox" checked={automatic} disabled={working} onChange={e=>{try{setAutoUpdate(e.target.checked);setAutomatic(e.target.checked);}catch{setMessage('自動更新設定を保存できません。');}}}/> <span>少量の追加教材を自動保存する（最大32MiB・アプリ使用中のみ）。大きな更新は手動で保存します。</span></label>}
     {working&&<button className="cl-secondary" onClick={()=>abort.current?.abort()}>一時停止</button>}
     {installed&&!working&&<button className="cl-secondary" onClick={async()=>{try{await disableLibraryWorker();location.href="/";}catch(e){setMessage(e.message);}}}>オンライン表示に戻す（教材は保持）</button>}
+    {installed&&!working&&<p className="cl-small">更新・再保存時は端末内の教材も検査し、破損した部分だけを取得します。</p>}
     {message&&<p className="cl-notice" role="status">{message}</p>}
     <p className="cl-small">Wi-Fi推奨。空き容量を確認してください。保存は無料です。ブラウザが保存データを削除する場合があります。</p>
     <p className="cl-small">開発版：保存済みの一般学習画面はオフライン起動に対応します。音声認識・対戦・Classroomなどには通信が必要な場合があります。</p>

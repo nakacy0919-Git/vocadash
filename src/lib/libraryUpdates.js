@@ -1,4 +1,4 @@
-import {loadLibraryRelease,loadLibraryManifest,planPackInstall,installLibrary} from './libraryInstaller.js';
+import {loadLibraryRelease,loadLibraryManifest,planPackInstall,installLibrary,savedPackKeys} from './libraryInstaller.js';
 export const CHECK_INTERVAL=24*60*60*1000;
 export const AUTO_UPDATE_LIMIT=32*1024*1024;
 export const AUTO_UPDATE_KEY='vocadash.library.auto-update.v1';
@@ -12,7 +12,7 @@ export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=
     signal,fetcher=fetch,storage,onProgress=()=>{}}){
   const active=await store.active();
   if(!active)return {status:'uninstalled'};
-  const keys=await store.keys();
+  const keys=await savedPackKeys(store,active,{signal});
   if(planPackInstall(active,keys).needed)return {status:'repair'};
   const old=await store.updateState(origin);
   if(old&&Number.isFinite(old.checkedAt)&&now>=old.checkedAt&&now-old.checkedAt<CHECK_INTERVAL){
@@ -27,7 +27,7 @@ export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=
   await store.setUpdateState(origin,{checkedAt:now,pending:release.version});
   if(!automatic||!allowAutomaticDownload(connection))return {status:'available',version:release.version};
   const manifest=await loadLibraryManifest(origin,{version:release.version,signal,fetcher});
-  const plan=planPackInstall(manifest,keys);
+  const plan=planPackInstall(manifest,await savedPackKeys(store,manifest,{signal}));
   if(plan.needed>AUTO_UPDATE_LIMIT)return {status:'available',version:release.version,needed:plan.needed};
   await installLibrary({origin,store,manifest,signal,fetcher,storage,onProgress});
   await store.setUpdateState(origin,{checkedAt:now,pending:null});
