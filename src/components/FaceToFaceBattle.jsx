@@ -1,5 +1,6 @@
 import React,{useEffect,useMemo,useReducer,useState,useRef} from 'react';
 import {createPortal} from 'react-dom';
+import {pairedDecks,avoidOpponent,questionWordKey} from '../lib/faceToFaceDeck.js';
 import {bonusIndex,distributeBonuses,BONUS_POINTS,LOCAL_POINTS} from '../lib/battleBonus.js';
 import authored from '../data/quiz-authored.json';
 import {meaningQuestions} from '../lib/meaningQuestions.js';
@@ -33,16 +34,21 @@ function SetupChoices({title,options,value,onSelect,notes={}}){
  return <div className="fw-group"><h3>{title}</h3><div className="fw-options" role="group" aria-label={title}>{options.map(([id,label])=><button type="button" key={id} className="fw-option" aria-pressed={value===id} onClick={()=>onSelect(id)}><span>{label}</span>{notes[id]&&<small>{notes[id]}</small>}{value===id&&<span className="fw-check" aria-hidden="true">✓</span>}</button>)}</div></div>;
 }
 
-const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,streak:0,wrong:[],feedback:null,nextAt:0});
-const initial={phase:'setup',deck:[],players:[emptyPlayer(),emptyPlayer()],deadline:0,left:0};
+const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,recent:[],streak:0,wrong:[],feedback:null,nextAt:0});
+const initial={phase:'setup',decks:[[],[]],players:[emptyPlayer(),emptyPlayer()],deadline:0,left:0};
 function settle(s,now){
  if(s.phase!=='play')return s;
  if(now>=s.deadline)return {...s,phase:'finished',left:0};
- const players=s.players.map(p=>{if(!p.feedback||now<p.nextAt)return p;const bonus=!p.bonus&&p.feedback.correct&&!!s.deck[p.index]?.bonusQuestion;return {...p,index:p.index+(bonus?0:1),bonus,feedback:null,nextAt:0};});
- return {...s,players,left:s.deadline-now,phase:players.every(p=>p.index>=s.deck.length)?'finished':'play'};
+ const decks=[...s.decks],players=[...s.players];
+ for(let i=0;i<2;i++){const p=players[i],other=players[1-i];if(!p.feedback||now<p.nextAt)continue;
+ const base=decks[i][p.index],bonus=!p.bonus&&p.feedback.correct&&!!base?.bonusQuestion;
+ const index=p.index+(bonus?0:1);const recent=bonus?p.recent:[questionWordKey(base),...p.recent].filter(Boolean).slice(0,3);
+ if(!bonus)decks[i]=avoidOpponent(decks[i],index,decks[1-i][other.index],other.recent);
+ players[i]={...p,index,bonus,recent,feedback:null,nextAt:0};}
+ return {...s,decks,players,left:s.deadline-now,phase:players.every((p,i)=>p.index>=decks[i].length)?'finished':'play'};
 }
 function reducer(s,a){
- if(a.type==='start')return {...initial,phase:'play',deck:a.deck,players:[emptyPlayer(),emptyPlayer()],deadline:a.now+a.duration,left:a.duration,duration:a.duration};
+ if(a.type==='start')return {...initial,phase:'play',decks:a.decks,players:[emptyPlayer(),emptyPlayer()],deadline:a.now+a.duration,left:a.duration,duration:a.duration};
  if(a.type==='reset')return {...initial,players:[emptyPlayer(),emptyPlayer()]};
  if(a.type==='tick')return s.phase==='play'?settle(s,a.now):s;
  if(a.type==='finish')return {...s,phase:'finished'};
@@ -50,32 +56,43 @@ function reducer(s,a){
  if(a.type==='resume'&&s.phase==='paused')return {...s,phase:'play',deadline:a.now+s.left,players:s.players.map(p=>p.feedback?{...p,nextAt:p.nextAt+a.now-s.pausedAt}:p)};
  if(a.type!=='answer'||s.phase!=='play')return s;
  if(a.now>=s.deadline)return settle(s,a.now);
- const p=s.players[a.player],base=s.deck[p?.index],q=p?.bonus?base?.bonusQuestion:base;
+ const p=s.players[a.player],base=s.decks[a.player]?.[p?.index],q=p?.bonus?base?.bonusQuestion:base;
  if(!p||!q||p.feedback||q.id!==a.id||!q.options.includes(a.value))return s;
  const correct=q.answers.some(x=>normalize(x)===normalize(a.value));
  const players=s.players.map((v,i)=>i===a.player?{...v,correct:v.correct+Number(correct),score:v.score+(correct?(q.bonus?BONUS_POINTS:LOCAL_POINTS):0),bonusCorrect:v.bonusCorrect+Number(correct&&!!q.bonus),streak:correct?v.streak+1:0,wrong:correct?v.wrong:[...v.wrong,{q,value:a.value}],feedback:{correct,value:a.value},nextAt:a.now+(correct?650:1050)}:v);
  return {...s,players,left:s.deadline-a.now};
 }
 function makeDeck(records,pool,format,schoolMaterial=false){
- // Both players receive the same randomized questions, independently paced.
+ // Select one scoped bank; separate balanced decks are generated before play.
  const picked=[],seen=new Set();
- const eligible=bonusIndex(pool,authored);const shuffledPool=shuffle(pool);const priority=shuffledPool.filter(r=>eligible.has(r.senseId)).slice(0,24);
+ const eligible=bonusIndex(pool,authored);const shuffledPool=shuffle(pool);const priority=shuffledPool.filter(r=>eligible.has(r.senseId)).slice(0,60);
  for(const r of [...priority,...shuffledPool]){const key=normalize(r.headword);if(seen.has(key))continue;seen.add(key);picked.push(r);if(picked.length>=240)break;}
  const byId=new Map(picked.map(r=>[r.senseId,r]));
  const targetWords=new Set(picked.map(r=>normalize(r.headword)));const choiceRecords=schoolMaterial?[...picked,...records.filter(r=>!targetWords.has(normalize(r.headword)))]:records;
- const bonuses=eligible;const deck=meaningQuestions(picked,choiceRecords).filter(q=>q.format===format).map(q=>{const r=byId.get(q.senseId);return {...q,word:r.headword,meaning:r.meaningJa,image:assetImage(r.image||''),definition:r.definitionEn||'',bonusQuestion:bonuses.get(q.senseId)||null};});return distributeBonuses(deck,bonuses);
+ const bonuses=eligible;const deck=meaningQuestions(picked,choiceRecords).filter(q=>q.format===format).map(q=>{const r=byId.get(q.senseId);return {...q,word:r.headword,meaning:r.meaningJa,image:assetImage(r.image||''),definition:r.definitionEn||'',bonusQuestion:bonuses.get(q.senseId)||null};});return pairedDecks(deck);
 }
 const clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
 function Picture({src}){const [failed,setFailed]=useState(false);return src&&!failed?<img className="ftf-image" alt="単語の参考画像" src={src} draggable={false} onError={()=>setFailed(true)}/>:null;}
 function Player({i,state,dispatch,style,character,play}){
- const p=state.players[i],base=state.deck[p.index],q=p.bonus?base?.bonusQuestion:base,finished=state.phase==='finished',other=state.players[1-i],win=p.score===other.score?'引き分け':p.score>other.score?'WIN!':'おつかれさま！';
+ const p=state.players[i],base=state.decks[i][p.index],q=p.bonus?base?.bonusQuestion:base,finished=state.phase==='finished',other=state.players[1-i],win=p.score===other.score?'引き分け':p.score>other.score?'WIN!':'おつかれさま！';
  const locked=useRef(null);
- const options=q?Array.from({length:4},(_,j)=>q.options[(j+(i?2:0))%4]):[];
+ const options=q?q.options:[];
+ const [review,setReview]=useState(false);
+ const winner=finished&&p.score>other.score,draw=finished&&p.score===other.score;
+ useEffect(()=>{if(!finished)setReview(false);},[finished]);
  function answer(v){const now=performance.now();if(!q||p.feedback||state.phase!=='play'||now>=state.deadline||locked.current===q.id)return;locked.current=q.id;const right=q.answers.some(a=>normalize(a)===normalize(v));play(right?(p.streak>=2?'combo':'correct'):'wrong');dispatch({type:'answer',player:i,id:q.id,value:v,now});}
  useEffect(()=>{locked.current=null;},[q?.id]);
- return <section className={'ftf-player ftf-p'+i} style={style} aria-label={'Player '+(i+1)}>
- <header className="ftf-head"><div className="ftf-identity"><CharacterPortrait id={character}/><div><small>PLAYER {i+1}</small><strong>{battleCharacter(character)?.name}</strong></div></div><div className="ftf-tally"><small>POINTS</small><b key={p.score}>{p.score}</b></div><div className="ftf-combo"><small>COMBO</small><b>{p.streak} <span>✦</span></b></div><div className={'ftf-time '+(state.left<=10000?'urgent':'')}><small>TIME LEFT</small><b className="ftf-clock">{clock(state.left)}</b></div></header>
- {finished?<div className="ftf-result"><small>FACE-TO-FACE CHALLENGE</small><CharacterPortrait id={character} className="ftf-result-portrait"/><h2>{win}</h2><strong className="ftf-score">{p.score} <small>pt</small></strong><p>正解 {p.correct} 問 · ボーナス正解 {p.bonusCorrect} 問 · 不正解 {p.wrong.length} 問</p><div className="ftf-review"><h3>間違えた単語</h3>{p.wrong.length?p.wrong.map(({q,value},j)=><div key={j}><b>{q.word}</b> {q.meaning}<small>{q.bonus?'類義語・対義語：'+q.answers[0]+' ／ ':''}選択：{value}</small></div>):<p>間違えた単語はありません。</p>}</div></div>:!q?<div className="ftf-result"><h2>全問終了！</h2><p>相手の終了を待ちましょう。</p></div>:<>
+ return <section className={'ftf-player ftf-p'+i+(finished?' ftf-finished':'')+(winner?' ftf-winner':'')} style={style} aria-label={'Player '+(i+1)}>
+ {!finished&&<><header className="ftf-head"><div className="ftf-identity"><CharacterPortrait id={character}/><div><small>PLAYER {i+1}</small><strong>{battleCharacter(character)?.name}</strong></div></div><div className="ftf-tally"><small>POINTS</small><b key={p.score}>{p.score}</b></div><div className="ftf-combo"><small>COMBO</small><b>{p.streak} <span>✦</span></b></div><div className={'ftf-time '+(state.left<=10000?'urgent':'')}><small>TIME LEFT</small><b className="ftf-clock">{clock(state.left)}</b></div></header></>}
+ {finished?<div className={'ftf-result ftf-final-card'+(winner?' is-winner':draw?' is-draw':'')}>
+ {winner&&<div className="ftf-victory-confetti" aria-hidden="true">{Array.from({length:26},(_,j)=><i key={j} style={{'--x':(j*37%100)+'%','--delay':(j%7*.10)+'s','--spin':(j%2?1:-1)*360+'deg','--color':['#e9b944','#80b96f','#f2d77e','#8bc9dd','#dba1cf'][j%5]}}/>)}</div>}
+ <div className="ftf-final-top"><span>PLAYER {i+1} · {battleCharacter(character)?.name}</span><span>FINAL RESULT</span></div>
+ {review?<div className="ftf-final-review"><button className="ftf-review-toggle" onClick={()=>setReview(false)}>← スコアに戻る</button><div className="ftf-review"><h3>間違えた単語</h3>{p.wrong.length?p.wrong.map(({q,value},j)=><div key={j}><b>{q.word}</b> {q.meaning}<small>正解：{q.answers[0]} ／ 選択：{value}</small></div>):<p>間違えた単語はありません。</p>}</div></div>:<>
+ <div className="ftf-final-hero">{winner&&<div className="ftf-victory-crown" aria-hidden="true"><svg viewBox="0 0 80 50"><path d="M7 12 24 28 40 5 56 28 73 12 65 43H15Z" fill="#f7cf62" stroke="#ad7820" strokeWidth="2.5"/><path d="M16 37h48" stroke="#fff0ab" strokeWidth="3"/><circle cx="7" cy="10" r="4" fill="#e7af36"/><circle cx="40" cy="5" r="4" fill="#e7af36"/><circle cx="73" cy="10" r="4" fill="#e7af36"/></svg></div>}<CharacterPortrait id={character} className="ftf-result-portrait"/><h2>{winner?'VICTORY!':draw?'DRAW!':'GOOD GAME!'}</h2><span className="ftf-final-caption">{winner?'勝利おめでとう！':draw?'引き分け！':'ナイスチャレンジ！'}</span></div>
+ <div className="ftf-final-score"><small>TOTAL SCORE</small><strong className="ftf-score">{p.score.toLocaleString()}<small> pt</small></strong></div>
+ <div className="ftf-final-stats"><div><b>{p.correct}</b><span>正解</span></div><div><b>{p.bonusCorrect}</b><span>ボーナス正解</span></div><div><b>{p.wrong.length}</b><span>不正解</span></div></div>
+ <button className="ftf-review-toggle" onClick={()=>setReview(true)}>間違えた単語を確認 →</button></>}
+ </div>:!q?<div className="ftf-result"><h2>全問終了！</h2><p>相手の終了を待ちましょう。</p></div>:<>
  <div key={q.id} className={'ftf-question '+(q.bonus?'ftf-bonus-question ':'')+(p.feedback?(p.feedback.correct?'is-correct':'is-wrong'):'')}><div className="ftf-question-top"><span>{q.bonus?'✦ BONUS QUIZ':('QUESTION '+String(p.index+1).padStart(2,'0'))}</span><span>{q.bonus?'+20 POINTS':q.format==='en-ja'?'EN → JP':'JP → EN'}</span></div><div className="ftf-progress"><i style={{width:(state.left/state.duration*100)+'%'}}/></div>
  <div className="ftf-question-body"><div className="ftf-prompt"><small>{q.bonus?'✦ POINT UP CHANCE ✦':'◆ VOCABULARY CHALLENGE ◆'}</small>{q.bonus?<><p className="ftf-instruction">{q.format==='synonym'?'類義語 / SYNONYM':'対義語 / ANTONYM'}</p><h2 className="ftf-bonus-prompt">{q.prompt}</h2></>:<><p className="ftf-instruction">{q.format==='en-ja'?'この単語の意味は？':'意味に合う英単語は？'}</p><h2>{q.format==='en-ja'?q.word:q.meaning}</h2></>}{q.format==='en-ja'&&q.prompt.split('\n').length>2&&<p className="ftf-definition">{q.definition}</p>}</div>{q.image&&<Picture key={q.id} src={q.image}/>}</div>
  {p.feedback&&<div role="status" className={'ftf-feedback '+(p.feedback.correct?'good':'bad')}><strong>{p.feedback.correct?'✓ CORRECT!':'× 不正解'}</strong><span>{p.feedback.correct?(q.bonus?'BONUS! +20 pt':p.streak>=3?p.streak+' COMBO! +10 pt':'正解！ +10 pt'):'正解：'+q.answers[0]}</span>{p.feedback.correct&&<div className="ftf-sparks" aria-hidden="true">{Array.from({length:8},(_,k)=><i key={k} style={{'--angle':(k*45)+'deg'}}/> )}</div>}</div>}</div>
@@ -95,7 +112,7 @@ export default function FaceToFaceBattle({records,onClose,sound=true}){
  const [muted,setMuted]=useState(!sound),[characters,setCharacters]=useState(['owl','fox']);
  const rootRef=useRef(null),lastCue=useRef('');
  function play(kind){if(!muted){unlockBattleAudio();battleSound(kind);}}
- useEffect(()=>{const cue=state.phase==='finished'?'finish':state.phase==='play'&&state.left>0&&state.left<=5000?'tick-'+Math.ceil(state.left/1000):'';if(cue&&cue!==lastCue.current&&!muted)battleSound(cue==='finish'?'finish':'tick');lastCue.current=cue;},[state.phase,state.left,muted]);
+ useEffect(()=>{const cue=state.phase==='finished'?(state.players[0].score===state.players[1].score?'finish':'victory'):state.phase==='play'&&state.left>0&&state.left<=5000?'tick-'+Math.ceil(state.left/1000):'';if(cue&&cue!==lastCue.current&&!muted)battleSound(cue.startsWith('tick-')?'tick':cue);lastCue.current=cue;},[state.phase,state.left,muted]);
  const [size,setSize]=useState(()=>({w:window.innerWidth,h:window.innerHeight}));
  useEffect(()=>{const resize=()=>{const el=rootRef.current;if(el)setSize({w:el.clientWidth,h:el.clientHeight});};resize();const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;if(rootRef.current)ro?.observe(rootRef.current);window.addEventListener('resize',resize);return()=>{ro?.disconnect();window.removeEventListener('resize',resize);};},[]);
  useEffect(()=>{if(state.phase!=='play')return;const id=setInterval(()=>dispatch({type:'tick',now:performance.now()}),100);return()=>clearInterval(id);},[state.phase]);
@@ -104,7 +121,7 @@ export default function FaceToFaceBattle({records,onClose,sound=true}){
  const pool=useMemo(()=>{if(material)return scopeReady?schoolLoad.rows:[];if(scopeType==='all')return records;if(scopeType==='exam')return bookFilter(book,scopeId).flatMap(w=>w.senses);if(scopeType==='school')return bookFilter(schoolBook||book,'all','','all','number','all',scopeId).flatMap(w=>w.senses);return records.filter(r=>(level==='all'||r.cefrHeadword===level)&&(pos==='all'||bookPos(r.partOfSpeech).kind===pos)&&(topic==='all'||bookTopicMatches(r,topic)));},[records,book,schoolBook,scopeType,scopeId,level,pos,topic,material,scopeReady,schoolLoad]);
  const available=pool.length;
  const scopeSummary=scopeType==='custom'?(level==='all'?'全レベル':level)+' · '+setupPos.find(([v])=>v===pos)?.[1]+' · '+BOOK_TOPICS.find(([v])=>v===topic)?.[1]:scopeLabel(scopeType,scopeId);
- function start(){setError('');const deck=makeDeck(records,pool,format,material||scopeType==='school');if(deck.length<4){setError('有効な4択問題が不足しています。範囲を広げてください。');return;}play('start');dispatch({type:'start',deck,duration:minutes*60000,now:performance.now()});}
+ function start(){setError('');const decks=makeDeck(records,pool,format,material||scopeType==='school');if(decks[0].length<4){setError('有効な4択問題が不足しています。範囲を広げてください。');return;}play('start');dispatch({type:'start',decks,duration:minutes*60000,now:performance.now()});}
  const exit=()=>{if(state.phase==='play'||state.phase==='paused'){if(!window.confirm('対戦を終了して戻りますか？'))return;}onClose();};
  const landscape=size.w>=size.h,mid=48,half=(size.w-mid)/2;
  const playerStyle=i=>({width:size.h,height:half,left:i===0?half/2:size.w-half/2,top:size.h/2,transform:'translate(-50%,-50%) rotate('+(i===0?90:-90)+'deg)'});
