@@ -1,14 +1,8 @@
 // Canonical active drafts only; supplemental alternative batches remain in Git.
-import manifest from '../../data/vocabulary-drafts/manifest.json';
-const batches=import.meta.glob('../../data/vocabulary-drafts/batches/*.json',{import:'default'});
-const translations=import.meta.glob('../../data/vocabulary-drafts/collocations/*.json',{import:'default'});
-const root='../../data/vocabulary-drafts/';
 export const draftKey=x=>String(x??'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 let recordsPromise, translatedPromise;
 export function loadDraftRecords(){
- if(!recordsPromise)recordsPromise=Promise.all(manifest.batchFiles.map(path=>{
-  const load=batches[root+path];if(!load)throw Error('Missing active vocabulary batch '+path);return load();
- })).then(parts=>{
+ if(!recordsPromise)recordsPromise=import('virtual:vocadash-draft-batches').then(({default:parts})=>{
   const records=new Map();
   for(const part of parts)for(const r of part.records||[]){
    if(!r.senseId||!r.headword||!r.meaningJa)continue;
@@ -20,7 +14,7 @@ export function loadDraftRecords(){
  return recordsPromise;
 }
 export function loadTranslatedCollocations(){
- if(!translatedPromise)translatedPromise=Promise.all(Object.keys(translations).sort().map(path=>translations[path]())).then(parts=>{
+ if(!translatedPromise)translatedPromise=import('virtual:vocadash-translated-collocations').then(({default:parts})=>{
   const bySense=new Map();
   for(const part of parts)for(const row of part.records||[]){
    if(!row.senseId)continue;
