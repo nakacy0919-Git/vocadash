@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { isDue, assetImage } from '../lib/learning.js';
+import { isDue } from '../lib/learning.js';
 import { gradeAnswer, reviewMemory, mastery } from '../lib/memoryEngine.js';
 import {wordProgress,courseProgress,formatAnswerTime,libraryPage} from '../lib/courseLibrary.js';
 import {ProgressRing,WordProgress,CourseProgress} from './WordProgress.jsx';

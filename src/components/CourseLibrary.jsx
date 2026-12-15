@@ -1,6 +1,4 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {assetImage} from '../lib/learning.js';
-import {conceptVisual} from '../lib/profileVisuals.js';
 import {ProgressRing,WordProgress,CourseProgress} from './WordProgress.jsx';
 import {libraryPage,posLabel,examplesFor,PAGE_SIZE,cardPageSize,wordProgress,courseProgress,formatAnswerTime} from '../lib/courseLibrary.js';
 import './CourseLibrary.css';
@@ -11,7 +9,7 @@ import PocketSettings from './PocketSettings.jsx';
 import {loadDraftRecords,draftKey} from '../lib/draftCorpus.js';
 import {BOOK_PAGE_SIZE,bookWithElementary,bookWithSupplementalSenses,bookEntry,bookIsContraction} from '../lib/vocaSheet.js';
 import './VocaSheet.css';
-import LearningImage,{learningImageSource,stage5Word} from './LearningImage.jsx';
+import LearningImage,{learningImageSource} from './LearningImage.jsx';
 
 export function WordImage({word,className=''}) {
  return <LearningImage src={learningImageSource(word)} className={className} alt={(word?.word||'単語')+' の学習画像'}/>;
