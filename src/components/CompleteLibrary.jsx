@@ -74,9 +74,9 @@ export default function CompleteLibrary(){
     {shellProgress&&<><progress value={shellProgress.saved} max={shellProgress.total} aria-label="アプリ本体保存の進捗"/><p role="status" className="cl-small">アプリ本体：{size(shellProgress.saved)} / {size(shellProgress.total)}</p></>}
     {!origin&&<p className="cl-notice">教材配信先を準備中です。まだダウンロードは開始されません。</p>}
     <button className="cl-primary" onClick={start} disabled={!origin||working||state==='checking'}>{working?'教材を保存しています…':installed?'教材・アプリの更新を確認':'全教材をダウンロード'}</button>
-    {installed&&origin&&<label className="cl-small" style={{display:'flex',gap:8,alignItems:'flex-start',marginTop:16}}><input type="checkbox" checked={automatic} disabled={working} onChange={e=>{try{setAutoUpdate(e.target.checked);setAutomatic(e.target.checked);}catch{setMessage('自動更新設定を保存できません。');}}}/> <span>少量の追加教材を自動保存する（最大32MiB・アプリ使用中のみ）。大きな更新は手動で保存します。</span></label>}
+    {installed&&origin&&<label className="cl-small" style={{display:'flex',gap:8,alignItems:'flex-start',marginTop:16}}><input type="checkbox" checked={automatic} disabled={working} onChange={e=>{try{setAutoUpdate(e.target.checked);setAutomatic(e.target.checked);}catch{setMessage('自動更新設定を保存できません。');}}}/> <span>学習中に追加教材を自動保存する（通常は少量、Wi-Fiまたは自動保存の許可がある場合は最大512MiB）。通信節約中は停止します。</span></label>}
     {working&&<button className="cl-secondary" onClick={()=>abort.current?.abort()}>一時停止</button>}
-    {installed&&!working&&<button className="cl-secondary" onClick={async()=>{try{await disableLibraryWorker();location.href="/";}catch(e){setMessage(e.message);}}}>オンライン表示に戻す（教材は保持）</button>}
+    {installed&&!working&&<button className="cl-secondary" onClick={async()=>{try{setAutoUpdate(false);await disableLibraryWorker();location.href="/";}catch(e){setMessage(e.message);}}}>オンライン表示に戻す（教材は保持）</button>}
     {installed&&!working&&<p className="cl-small">更新・再保存時は端末内の教材も検査し、破損した部分だけを取得します。</p>}
     {message&&<p className="cl-notice" role="status">{message}</p>}
     <p className="cl-small">Wi-Fi推奨。空き容量を確認してください。保存は無料です。ブラウザが保存データを削除する場合があります。</p>
