@@ -11,7 +11,7 @@ export const GRADE_ROUTES=[
  ['advanced','大学受験・発展',['C1','C2']]
 ];
 // Independent study recommendations based on proficiency bands, not official exam word lists.
-export const EXAM_ROUTES=[['eiken_5','検定五級',['A1']],['eiken_4','検定四級',['A1']],['eiken_3','検定三級',['A1','A2']],['eiken_pre2','検定準二級',['A2']],['eiken_pre2plus','検定準二級プラス',['A2','B1']],['eiken_2','検定二級',['B1']],['eiken_pre1','検定準一級',['B2']],['eiken_1','検定一級',['C1','C2']]];
+export const EXAM_ROUTES=[['eiken_5','検定5級',['A1']],['eiken_4','検定4級',['A1']],['eiken_3','検定3級',['A1','A2']],['eiken_pre2','検定準2級',['A2']],['eiken_pre2plus','検定準2級プラス',['A2','B1']],['eiken_2','検定2級',['B1']],['eiken_pre1','検定準1級',['B2']],['eiken_1','検定1級',['C1','C2']]];
 const POS_ROUTES=[['v','動詞',['v','verb']],['n','名詞',['n','noun']],['a','形容詞',['a','adj','adjective']],['r','副詞',['r','adv','adverb']],['phrase','熟語・句・複合語',['phrase','idiom','phrasal verb','expression','collocation','fixed expression','multiword expression']],['other','その他の品詞',[]]];
 const norm=x=>String(x||'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 const pos=x=>norm(x).replace(/\.$/,'');
