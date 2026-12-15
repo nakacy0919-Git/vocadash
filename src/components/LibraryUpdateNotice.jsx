@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {libraryOrigin} from '../lib/libraryInstaller.js';
-import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
+import {openLibraryStore} from '../lib/libraryStore.js';
+import {withLibraryLock} from '../lib/libraryLock.js';
 import {checkLibraryUpdate,autoUpdateEnabled} from '../lib/libraryUpdates.js';
 const origin=libraryOrigin(import.meta.env.VITE_LIBRARY_ORIGIN,{pilot:import.meta.env.VITE_LIBRARY_PILOT==='true'});
 export default function LibraryUpdateNotice(){
@@ -14,8 +15,8 @@ export default function LibraryUpdateNotice(){
      if(!live||running||document.visibilityState!=='visible'||navigator.onLine===false)return;
      running=true;controller=new AbortController();
      try{
-       await navigator.locks.request(LIBRARY_LOCK,{ifAvailable:true},async lock=>{
-         if(!lock||!live)return;
+       await withLibraryLock({signal:controller.signal,required:false},async()=>{
+         if(!live)return;
          const store=await openLibraryStore();
          try{
            const r=await checkLibraryUpdate({origin,store,automatic:autoUpdateEnabled(),connection:navigator.connection,

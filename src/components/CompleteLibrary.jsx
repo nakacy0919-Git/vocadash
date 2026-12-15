@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {libraryOrigin,loadLibraryRelease,loadLibraryManifest,installLibrary,planPackInstall,savedPackKeys} from '../lib/libraryInstaller.js';
-import {openLibraryStore,LIBRARY_LOCK} from '../lib/libraryStore.js';
+import {openLibraryStore} from '../lib/libraryStore.js';
+import {withLibraryLock} from '../lib/libraryLock.js';
 import {ensureLibraryWorker,disableLibraryWorker} from '../lib/libraryWorker.js';
 import {autoUpdateEnabled,setAutoUpdate} from '../lib/libraryUpdates.js';
 import {saveAppShell} from '../lib/libraryShellInstaller.js';
@@ -33,10 +34,11 @@ export default function CompleteLibrary(){
     setMessage('');setState('working');setProgress(null);setShellProgress(null);
     let store;
     try{
-      await navigator.locks.request(LIBRARY_LOCK,{ifAvailable:true,signal:controller.signal},async lock=>{
-        if(!lock)throw Error('別のタブで教材を保存しています。');
+      await withLibraryLock({signal:controller.signal},async()=>{
         await ensureLibraryWorker();
+        controller.signal.throwIfAborted();
         await navigator.storage?.persist?.().catch(()=>false);
+        controller.signal.throwIfAborted();
         store=await openLibraryStore();
         const release=await loadLibraryRelease(origin,{signal:controller.signal});
         const active=await store.active();
@@ -57,8 +59,8 @@ export default function CompleteLibrary(){
     <p className="cl-kicker">VOCADASH · COMPLETE LIBRARY</p>
     <h1>すべての教材を、<br/>あなたの端末に。</h1>
     <p className="cl-desc">検定級を選ぶ必要はありません。公開画像・音声をまとめて保存します。</p>
-    <div className="cl-details"><span>全公開画像・音声</span><strong>{progress?size(progress.total):'約 353 MB（初回の参考値）'}</strong></div>
-    <div className="cl-details"><span>保存済み</span><strong>{progress?size(progress.saved):'確認中／未保存'}</strong></div>
+    <div className="cl-details"><span>全公開画像・音声</span><strong>{progress?size(progress.total):'約 358 MB（初回の参考値）'}</strong></div>
+    <div className="cl-details"><span>保存済み</span><strong>{progress?size(progress.saved):state==='checking'?'確認中':'未保存'}</strong></div>
     {progress&&<><progress value={ratio} max={100} aria-label="教材保存の進捗"/><p role="status" className="cl-small">{ratio}% · {progress.completed}/{progress.count} パッケージ{working?' · 保存・検証中':''}</p></>}
     <div className="cl-details"><span>アプリ本体・学習データ</span><strong>{shell?size(shell.bytes)+' 保存済み':'未保存'}</strong></div>
     {shellProgress&&<><progress value={shellProgress.saved} max={shellProgress.total} aria-label="アプリ本体保存の進捗"/><p role="status" className="cl-small">アプリ本体：{size(shellProgress.saved)} / {size(shellProgress.total)}</p></>}
