@@ -165,3 +165,32 @@
 .ls-home .ls-rings .vd-medallion-label{color:#d6e6f5;font-weight:700;margin:0;line-height:1.35;text-align:center}
 .ls-home .ls-rings .vd-progress-medallion.is-reading .vd-medallion-value small{color:#a8d9cc}
 @media(prefers-reduced-motion:reduce){.ls-cosmic-stars{animation:none!important;will-change:auto;transform:none}.ls-home .ls-hero .ls-stars{animation:none!important}}
+
+
+/* One Universe gateway, two semantic worlds. */
+.ls-dialog:has(.lh-universe-choice),.ls-dialog:has(.lh-universe-search){width:min(790px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;background:linear-gradient(135deg,#fffaf0,#f0ead7);color:#2e4939;border:1px solid #d4c39a;overflow:auto}
+.ls-dialog:has(.lh-universe-choice) header h2,.ls-dialog:has(.lh-universe-search) header h2{font-family:Georgia,serif;color:#2e4939;font-size:clamp(24px,4vw,42px);margin:0}
+.ls-dialog:has(.lh-universe-choice) .ls-eyebrow,.ls-dialog:has(.lh-universe-search) .ls-eyebrow{color:#8b7349}
+.lh-universe-choice,.lh-universe-search{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.lh-universe-choice>p,.lh-universe-search>p{margin:0;font-size:clamp(13px,1.7vw,17px);color:#53674c}
+.lh-universe-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ls-dialog .lh-universe-card{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;padding:0;overflow:hidden;border:1px solid #c8c69e;border-radius:18px;background:#fffcf2;color:#314b39;text-align:left;box-shadow:0 4px 12px #755e2820;transition:transform .18s,box-shadow .18s}
+.ls-dialog .lh-universe-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px #755e2830}
+.lh-universe-art{display:grid;place-items:center;background:radial-gradient(ellipse at center,#dce8bd,#b7cfa5);border-bottom:1px solid #c8c69e;padding:8px;min-height:0}
+.lh-universe-card.is-vocabulary .lh-universe-art{background:radial-gradient(ellipse at center,#fff5d9,#ebd9ad)}
+.lh-universe-art svg{display:block;width:100%;height:clamp(75px,20dvh,145px)}
+.lh-universe-copy{display:flex;flex-direction:column;gap:5px;padding:clamp(9px,1.8vw,18px);min-width:0}
+.lh-universe-copy>small{font-size:10px;letter-spacing:.13em;font-weight:800;color:#88713e}
+.lh-universe-copy>strong{font:750 clamp(22px,3.5vw,36px)/1.1 Georgia,serif;color:#304f37;overflow-wrap:anywhere}
+.lh-universe-copy>b{font-size:clamp(13px,1.8vw,17px);color:#3c583f}
+.lh-universe-copy>span{font-size:clamp(11px,1.4vw,14px);line-height:1.4;color:#665d48}
+.lh-universe-copy>i{font-size:12px;font-weight:800;font-style:normal;color:#43643c;margin-top:4px}
+.lh-universe-search>.ls-choice{align-self:flex-start;color:#3d5d42;background:#f6f0de;border-color:#c7bc96}
+.lh-universe-search .ls-search{color:#334d3b}
+.lh-universe-search .ls-search input{background:#fffdf6;color:#324d39;border:1px solid #c0c8a1}
+.lh-universe-search .ls-primary{background:#4e7048;color:#fffdf1;border-color:#4e7048}
+.lh-universe-suggestions{display:flex;flex-wrap:wrap;gap:6px}
+.ls-dialog .lh-universe-suggestions button{background:#ecedd8;color:#39583b;border:1px solid #c4cba3;border-radius:999px;padding:7px 12px;font-weight:700}
+.lh-universe-search>p[role=alert]{color:#a33d32}
+@media(max-width:480px){.lh-universe-cards{gap:8px}.lh-universe-copy{padding:9px;gap:4px}.lh-universe-copy>strong{font-size:20px}.lh-universe-art svg{height:85px}}
+@media(prefers-reduced-motion:reduce){.ls-dialog .lh-universe-card{transition:none}}
