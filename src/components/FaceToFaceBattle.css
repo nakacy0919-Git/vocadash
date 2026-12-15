@@ -96,3 +96,17 @@
 @keyframes ftf-victory-pop{0%{opacity:0;transform:scale(.65)}65%{opacity:1;transform:scale(1.10)}100%{opacity:1;transform:scale(1)}}
 @media(max-height:520px){.ftf-result.ftf-final-card{padding:6px;gap:3px}.ftf-final-hero .ftf-result-portrait{width:39px}.ftf-final-hero h2{font-size:24px}.ftf-final-score .ftf-score{font-size:clamp(38px,10vh,62px)}.ftf-final-stats>div{padding:3px 2px}.ftf-review-toggle{min-height:25px}}
 @media(prefers-reduced-motion:reduce){.ftf-victory-confetti{display:none}.ftf-final-card *{animation:none!important}}
+
+.ftf-feedback.ftf-combo-burst{width:min(90%,440px);padding:clamp(8px,2vh,18px);gap:3px;background:radial-gradient(ellipse at 50% 0%,#fff8d7,#ffd56a 70%,#edaa35);color:#683b12;border:3px solid #fff3b1;box-shadow:0 0 0 3px #dba440,0 0 32px #ffcf55aa;animation:ftf-combo-impact .62s cubic-bezier(.17,.85,.29,1) both}
+.ftf-feedback.ftf-combo-tier-5{background:radial-gradient(ellipse at top,#fff4d8,#ffb35f 65%,#ed773f);border-color:#ffe4a8;box-shadow:0 0 0 3px #ed9844,0 0 36px #ff9a55aa}
+.ftf-feedback.ftf-combo-tier-10{background:radial-gradient(ellipse at top,#fff6cf,#d6afff 58%,#a684e7);border-color:#f9e6ff;box-shadow:0 0 0 3px #bc8bef,0 0 40px #b593ffaa;color:#4e286b}
+.ftf-feedback .ftf-combo-kicker{font-weight:900;letter-spacing:.12em;font-size:clamp(10px,1.8vh,15px)}
+.ftf-feedback strong.ftf-combo-number{font:950 clamp(26px,6vh,56px)/1 system-ui,sans-serif;letter-spacing:-.05em;color:inherit;text-shadow:0 2px #fff9e8}
+.ftf-feedback .ftf-combo-points{font-size:clamp(22px,4.5vh,42px);line-height:1;font-weight:950;color:inherit}
+.ftf-combo-burst>small:last-of-type{font-size:clamp(10px,1.6vh,14px);font-weight:800}
+.ftf-combo-burst .ftf-sparks i{width:9px;height:13px;background:#fff0a3;box-shadow:0 0 8px #ffc446;animation-duration:.64s}
+.ftf-combo-hot{animation:ftf-combo-header .65s ease-out both;border-radius:8px}
+.ftf-final-combo-stats{grid-template-columns:repeat(5,minmax(0,1fr))}.ftf-final-combo-stats span{font-size:clamp(8px,1.3vh,12px);overflow-wrap:anywhere}
+@keyframes ftf-combo-impact{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ftf-combo-header{0%,100%{transform:scale(1)}35%{transform:scale(1.15);background:#fff1b7;color:#69451b}}
+@media(prefers-reduced-motion:reduce){.ftf-combo-burst,.ftf-combo-hot{animation:none!important}.ftf-combo-burst .ftf-sparks{display:none}}
