@@ -3,9 +3,9 @@ const key=q=>normalize(q?.word||q?.headword||q?.senseId||'');
 // Same vocabulary bank and number of bonus opportunities for each player.
 // Split balanced bonus/no-bonus streams, then exchange halves in the second lap.
 export function pairedDecks(bank,random=Math.random){
- const yes=shuffle(bank.filter(q=>q.bonusQuestion),random),no=shuffle(bank.filter(q=>!q.bonusQuestion),random);
- const halves=[[],[]];for(const stream of [yes,no])stream.forEach((q,i)=>halves[i%2].push(q));
- const mix=rows=>{const y=rows.filter(q=>q.bonusQuestion),n=rows.filter(q=>!q.bonusQuestion),out=[];let i=0,j=0;while(i<n.length||j<y.length){if(i<n.length)out.push(n[i++]);if(j<y.length)out.push(y[j++]);if(i<n.length)out.push(n[i++]);}return out;};
+ const halves=[[],[]],groups=new Map();for(const q of bank){const k=Number(!!q.bonusQuestion)+':'+Number(!!q.visual);const list=groups.get(k)||[];list.push(q);groups.set(k,list);}
+ for(const rows of groups.values()){const stream=shuffle(rows,random);const start=halves[0].length<=halves[1].length?0:1;stream.forEach((q,i)=>halves[(start+i)%2].push(q));}
+ const mix=rows=>{const visual=rows.filter(q=>q.visual),text=rows.filter(q=>!q.visual);const order=list=>{const y=list.filter(q=>q.bonusQuestion),n=list.filter(q=>!q.bonusQuestion),out=[];let i=0,j=0;while(i<n.length||j<y.length){if(i<n.length)out.push(n[i++]);if(j<y.length)out.push(y[j++]);if(i<n.length)out.push(n[i++]);}return out;};const v=order(visual),t=order(text),out=[];let i=0,j=0;while(i<t.length||j<v.length){if(i<t.length)out.push(t[i++]);if(j<v.length)out.push(v[j++]);if(i<t.length)out.push(t[i++]);}return out;};
  const a=mix(halves[0]),b=mix(halves[1]);
  const clone=q=>({...q,options:shuffle(q.options,random),bonusQuestion:q.bonusQuestion?{...q.bonusQuestion,options:shuffle(q.bonusQuestion.options,random)}:null});
  return [[...a,...b].map(clone),[...b,...a].map(clone)];
