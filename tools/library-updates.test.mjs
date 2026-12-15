@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sha256} from '../src/lib/libraryInstaller.js';
-import {checkLibraryUpdate,CHECK_INTERVAL,allowAutomaticDownload} from '../src/lib/libraryUpdates.js';
+import {checkLibraryUpdate,CHECK_INTERVAL,allowAutomaticDownload,canStartInitialDownload,automaticUpdateLimit,AUTO_UPDATE_LIMIT,FOREGROUND_DOWNLOAD_LIMIT} from '../src/lib/libraryUpdates.js';
 const b=s=>new TextEncoder().encode(s),origin='https://assets.example.com';
 async function fixture(){
  const responses=new Map(),packs={},files={};
@@ -38,4 +38,21 @@ test('manual mode, metered connection, missing local packs and failed requests a
  const failure={...opts,store:h.store,fetcher:async()=>{attempts++;throw Error('offline');}};
  await assert.rejects(checkLibraryUpdate(failure));assert.equal((await checkLibraryUpdate({...failure,now:200})).status,'skipped');assert.equal(attempts,1);
  assert.equal(allowAutomaticDownload({type:'cellular'}),false);
+});
+
+test('foreground initial download requires known Wi-Fi or explicit consent on unknown connections',()=>{
+ assert.equal(canStartInitialDownload(undefined,null),false);
+ assert.equal(canStartInitialDownload({type:'wifi'},null),true);
+ assert.equal(canStartInitialDownload(undefined,'true'),true);
+ assert.equal(canStartInitialDownload({type:'wifi'},'false'),false);
+ assert.equal(canStartInitialDownload({type:'cellular'},'true'),false);
+ assert.equal(canStartInitialDownload({type:'wifi',saveData:true},'true'),false);
+ assert.equal(automaticUpdateLimit(undefined,null),AUTO_UPDATE_LIMIT);
+ assert.equal(automaticUpdateLimit(undefined,'true'),FOREGROUND_DOWNLOAD_LIMIT);
+});
+test('automatic download respects the selected byte limit',async()=>{
+ const f=await fixture();
+ const result=await checkLibraryUpdate({origin,store:f.store,fetcher:f.fetcher,automatic:true,now:100,storage:null,maxAutomaticBytes:1});
+ assert.equal(result.status,'available');assert.equal(f.active().version,f.old.version);
+ assert.deepEqual(f.requests,['release.json','manifests/'+f.next.version+'.json']);
 });
