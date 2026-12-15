@@ -83,6 +83,10 @@ export async function buildLibrary({publicDir, outputDir, previous=null, maxPack
     downloadBytes:Object.values(packs).reduce((n,p)=>n+p.bytes,0),newBytes,newPacks,
     reusedPacks:Object.keys(packs).length-newPacks};
   await writeFile(join(out,'manifest.json'),JSON.stringify(manifest));
+  await mkdir(join(out,'manifests'),{recursive:true});
+  await writeFile(join(out,'manifests',manifest.version+'.json'),JSON.stringify(manifest));
+  // Upload release.json last after remote verification.
+  await writeFile(join(out,'release.json'),JSON.stringify({schema:1,version:manifest.version}));
   return {manifest,statistics};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {

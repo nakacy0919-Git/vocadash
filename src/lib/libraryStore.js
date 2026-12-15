@@ -12,6 +12,8 @@ export async function openLibraryStore(){
   return {
     async keys(){const tx=db.transaction('packs');return new Set(await result(tx.objectStore('packs').getAllKeys()));},
     async active(){const tx=db.transaction('meta');return (await result(tx.objectStore('meta').get('active')))||null;},
+    async updateState(origin){return (await result(db.transaction('meta').objectStore('meta').get('update:'+origin)))||null;},
+    async setUpdateState(origin,value){const tx=db.transaction('meta','readwrite');const complete=done(tx);tx.objectStore('meta').put(value,'update:'+origin);await complete;},
     async putPack(key,buffer){const tx=db.transaction('packs','readwrite');const complete=done(tx);tx.objectStore('packs').put(new Blob([buffer]),key);await complete;},
     async activate(manifest){
       // Verify all immutable pack keys in the same transaction as the active pointer.

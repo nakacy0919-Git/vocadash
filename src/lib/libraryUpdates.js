@@ -1,0 +1,35 @@
+import {loadLibraryRelease,loadLibraryManifest,planPackInstall,installLibrary} from './libraryInstaller.js';
+export const CHECK_INTERVAL=24*60*60*1000;
+export const AUTO_UPDATE_LIMIT=32*1024*1024;
+export const AUTO_UPDATE_KEY='vocadash.library.auto-update.v1';
+export function autoUpdateEnabled(){try{return localStorage.getItem(AUTO_UPDATE_KEY)==='true';}catch{return false;}}
+export function setAutoUpdate(value){localStorage.setItem(AUTO_UPDATE_KEY,String(Boolean(value)));}
+export function allowAutomaticDownload(connection){
+  return !connection?.saveData&&connection?.type!=='cellular'&&!['slow-2g','2g','3g'].includes(connection?.effectiveType);
+}
+// Call under LIBRARY_LOCK, shared with the manual installer.
+export async function checkLibraryUpdate({origin,store,now=Date.now(),automatic=false,connection,
+    signal,fetcher=fetch,storage,onProgress=()=>{}}){
+  const active=await store.active();
+  if(!active)return {status:'uninstalled'};
+  const keys=await store.keys();
+  if(planPackInstall(active,keys).needed)return {status:'repair'};
+  const old=await store.updateState(origin);
+  if(old&&Number.isFinite(old.checkedAt)&&now>=old.checkedAt&&now-old.checkedAt<CHECK_INTERVAL){
+    return old.pending&&old.pending!==active.version?{status:'available',version:old.pending}:{status:'skipped'};
+  }
+  await store.setUpdateState(origin,{checkedAt:now,pending:old?.pending||null});
+  const release=await loadLibraryRelease(origin,{signal,fetcher});
+  if(release.version===active.version){
+    await store.setUpdateState(origin,{checkedAt:now,pending:null});
+    return {status:'current'};
+  }
+  await store.setUpdateState(origin,{checkedAt:now,pending:release.version});
+  if(!automatic||!allowAutomaticDownload(connection))return {status:'available',version:release.version};
+  const manifest=await loadLibraryManifest(origin,{version:release.version,signal,fetcher});
+  const plan=planPackInstall(manifest,keys);
+  if(plan.needed>AUTO_UPDATE_LIMIT)return {status:'available',version:release.version,needed:plan.needed};
+  await installLibrary({origin,store,manifest,signal,fetcher,storage,onProgress});
+  await store.setUpdateState(origin,{checkedAt:now,pending:null});
+  return {status:'updated',version:manifest.version,downloaded:plan.needed};
+}

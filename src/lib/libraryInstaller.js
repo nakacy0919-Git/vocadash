@@ -34,10 +34,20 @@ async function boundedFetch(url,{limit,expected,signal,fetcher=fetch,onBytes=()=
   for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.byteLength;}
   return joined;
 }
+export async function loadLibraryRelease(origin,opts={}){
+  const bytes=await boundedFetch(origin+'/release.json',{...opts,limit:4096});
+  const r=JSON.parse(new TextDecoder().decode(bytes));
+  if(r?.schema!==1||typeof r.version!=='string'||!(/^[a-f0-9]{64}$/).test(r.version))throw Error('教材バージョン情報が不正です。');
+  return {schema:1,version:r.version};
+}
 export async function loadLibraryManifest(origin,opts={}){
-  const bytes=await boundedFetch(origin+'/manifest.json',{...opts,limit:MANIFEST_LIMIT});
+  const wanted=opts.version;
+  if(wanted&&!(/^[a-f0-9]{64}$/).test(wanted))throw Error('Invalid release version');
+  const path=wanted?'/manifests/'+wanted+'.json':'/manifest.json';
+  const bytes=await boundedFetch(origin+path,{...opts,limit:MANIFEST_LIMIT});
   const m=validateLibraryManifest(JSON.parse(new TextDecoder().decode(bytes)));
   const {version,...payload}=m;
+  if(wanted&&wanted!==version)throw Error('教材バージョンが一致しません。');
   if(await sha256(new TextEncoder().encode(JSON.stringify(payload)))!==version)throw Error('教材一覧の整合性を確認できません。');
   return m;
 }

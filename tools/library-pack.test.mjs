@@ -22,6 +22,8 @@ test('pack files are deduplicated, bounded, reproducible, and exclude non-media'
   await put('student.json','private');
   const first=await buildLibrary({publicDir,outputDir:out,maxPackBytes:5});
   const {manifest,statistics}=first;
+  assert.deepEqual(JSON.parse(await readFile(join(out,'release.json'),'utf8'))),{schema:1,version:manifest.version});
+  assert.equal(await readFile(join(out,'manifests',manifest.version+'.json'),'utf8'),JSON.stringify(manifest));
   assert.equal(statistics.files,3);assert.equal(statistics.uniqueObjects,2);assert.equal(statistics.packs,2);
   assert.equal(statistics.downloadBytes,8);
   for(const [path,p] of Object.entries(manifest.packs)){
