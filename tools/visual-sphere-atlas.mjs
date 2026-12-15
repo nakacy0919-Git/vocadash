@@ -1,0 +1,71 @@
+import {readFileSync,existsSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {wordImageIndex} from './word-image-index.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const publicRoot=resolve(root,'public');
+const LIMIT=300*1024,COLS=20;
+const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0;};
+function localImage(url){
+ if(typeof url!=='string'||!url.startsWith('/images/'))return null;
+ try{const p=resolve(publicRoot,'.'+decodeURIComponent(url));return p.startsWith(publicRoot+sep)&&existsSync(p)?p:null;}catch{return null;}
+}
+function distinct(paths){return [...new Set(paths.filter(Boolean))].sort((a,b)=>hash(a)-hash(b)||a.localeCompare(b));}
+function sourcePaths(){
+ const words=distinct(Object.values(wordImageIndex()).map(localImage));
+ const examples=distinct(['reviewedExampleImages','grade3ExampleImages','pre2ExampleImages'].flatMap(name=>{
+  try{return Object.values(JSON.parse(readFileSync(join(root,'src/data',name+'.json'),'utf8'))).map(localImage);}catch{return [];}
+ }));
+ const picked=distinct([...words.slice(0,300),...examples.slice(0,100)]);
+ const seen=new Set(picked);
+ return [...picked,...words.filter(p=>!seen.has(p)),...examples.filter(p=>!seen.has(p)&&!words.includes(p))];
+}
+async function makeAtlas(){
+ const candidates=sourcePaths();if(!candidates.length)return null;
+ let sharp,temp;
+ try{
+  try{sharp=createRequire(import.meta.url)('sharp');}catch{
+   // Build-only dependency, isolated from application packages and lockfile.
+   temp=mkdtempSync(join(tmpdir(),'voca-sphere-'));
+   execFileSync('npm',['install','--prefix',temp,'--no-save','--no-package-lock','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=0','sharp@0.34.5'],{timeout:90000,stdio:'pipe'});
+   sharp=createRequire(join(temp,'package.json'))('sharp');
+  }
+  const tile=48,tiles=[];
+  for(let i=0;i<candidates.length&&tiles.length<400;i+=8){
+   const batch=await Promise.all(candidates.slice(i,i+8).map(async path=>{
+    try{return await sharp(path,{limitInputPixels:16000000}).resize(tile,tile,{fit:'cover',position:'centre'}).png().toBuffer();}catch{return null;}
+   }));
+   tiles.push(...batch.filter(Boolean).slice(0,400-tiles.length));
+  }
+  if(tiles.length<32)return null;
+  const rows=Math.ceil(tiles.length/COLS);
+  const canvas=await sharp({create:{width:COLS*tile,height:rows*tile,channels:3,background:'#b99b78'}}).composite(tiles.map((input,i)=>({input,left:(i%COLS)*tile,top:Math.floor(i/COLS)*tile}))).png().toBuffer();
+  for(const quality of [70,58,46,34,24,15]){
+   const data=await sharp(canvas).webp({quality,effort:4}).toBuffer();
+   if(data.length<=LIMIT){console.log('[visual sphere] '+tiles.length+' images, '+Math.round(data.length/1024)+' KiB');return {data,count:tiles.length,tile,columns:COLS};}
+  }
+  console.warn('[visual sphere] atlas exceeded budget; decorative background disabled');
+  return null;
+ }finally{if(temp)rmSync(temp,{recursive:true,force:true});}
+}
+export function visualSpherePlugin(){
+ let building=false;
+ const virtual='virtual:visual-sphere-atlas';
+ return {name:'vocadash-visual-sphere-atlas',
+  configResolved(config){building=config.command==='build';},
+  resolveId(id){if(id===virtual)return '\0'+virtual;},
+  async load(id){
+   if(id!=='\0'+virtual)return;
+   if(!building)return 'export default null;';
+   try{
+    const atlas=await makeAtlas();if(!atlas)return 'export default null;';
+    const ref=this.emitFile({type:'asset',name:'visual-sphere.webp',source:atlas.data});
+    return 'export default {url:import.meta.ROLLUP_FILE_URL_'+ref+',count:'+atlas.count+',tile:'+atlas.tile+',columns:'+atlas.columns+'};';
+   }catch(e){console.warn('[visual sphere] disabled: '+String(e?.message||e).slice(0,250));return 'export default null;';}
+  }
+ };
+}
