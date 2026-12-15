@@ -2,16 +2,41 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { wordImageIndex,wordImageGalleryIndex } from './tools/word-image-index.mjs'
 import { readFileSync,readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { CATEGORY_WORDS } from './src/lib/category.js'
 import { buildCategoryPlan } from './src/lib/categoryPlan.js'
 const dataRoot=new URL('./data/vocabulary-drafts/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('manifest.json',dataRoot),'utf8'));
-const records=manifest.batchFiles.flatMap(path=>JSON.parse(readFileSync(new URL(path,dataRoot),'utf8')).records||[]);
+const readDraftPart=path=>JSON.parse(readFileSync(new URL(path,dataRoot),'utf8'));
+const batchParts=manifest.batchFiles.map(readDraftPart);
+const records=batchParts.flatMap(part=>part.records||[]);
+const translationPaths=readdirSync(new URL('collocations/',dataRoot)).filter(name=>name.endsWith('.json')).sort().map(name=>'collocations/'+name);
+const translationParts=translationPaths.map(readDraftPart);
+// Both consumers already require their entire respective dataset. Emit one lazy,
+// content-hashed module per dataset instead of one HTTP request per JSON batch.
+// Keep the full JSON, including metadata, and preserve the original file order.
+const transferDatasets={
+ 'virtual:vocadash-draft-batches':{paths:manifest.batchFiles,parts:batchParts},
+ 'virtual:vocadash-translated-collocations':{paths:translationPaths,parts:translationParts}
+};
+const vocabularyTransferPlugin={
+ name:'vocadash-vocabulary-transfer',
+ resolveId(id){if(Object.hasOwn(transferDatasets,id))return '\0'+id;},
+ load(id){
+  if(!id.startsWith('\0'))return;
+  const dataset=transferDatasets[id.slice(1)];
+  if(!dataset)return;
+  this.addWatchFile(fileURLToPath(new URL('manifest.json',dataRoot)));
+  for(const path of dataset.paths)this.addWatchFile(fileURLToPath(new URL(path,dataRoot)));
+  // Read again in development to avoid retaining stale data after edits.
+  const parts=dataset.paths.map(readDraftPart);
+  return 'export default JSON.parse('+JSON.stringify(JSON.stringify(parts))+');';
+ }
+};
 // One on-demand compact chunk instead of downloading every draft/example batch for the graph.
 const collocationsBySense=new Map();
-for(const name of readdirSync(new URL('collocations/',dataRoot)).sort()){
- if(!name.endsWith('.json'))continue;
- for(const r of JSON.parse(readFileSync(new URL('collocations/'+name,dataRoot),'utf8')).records||[]){
+for(const part of translationParts){
+ for(const r of part.records||[]){
   const pairs=collocationsBySense.get(r.senseId)||new Map();
   for(const c of r.collocations||[]){if(c.en&&c.ja)pairs.set(c.en,c.ja);}
   collocationsBySense.set(r.senseId,pairs);
@@ -46,7 +71,7 @@ const categoryPlan=buildCategoryPlan(records,CATEGORY_WORDS,manifest.editorialHo
 console.log('[category curriculum] '+Object.values(categoryPlan).map(c=>c.id+':'+c.wordCount+' words/'+c.units.length+' units').join(' | '));
 
 export default defineConfig({
-  plugins: [react(), universeCardPlugin],
+  plugins: [react(), universeCardPlugin, vocabularyTransferPlugin],
   define: { __VOCADASH_WORD_IMAGES__: JSON.stringify(wordImageIndex()), __VOCADASH_WORD_GALLERIES__: JSON.stringify(wordImageGalleryIndex()), __VOCADASH_CATEGORY_PLAN__: JSON.stringify(categoryPlan), __VOCADASH_BOOK_EXAM_LEGACY__: JSON.stringify(bookExamLegacy) },
   server: {proxy: {'/api/classroom': 'http://127.0.0.1:8787'}},
   // ▼ ここを '/' に戻す
