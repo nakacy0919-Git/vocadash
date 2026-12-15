@@ -44,7 +44,7 @@ export default function CompleteLibrary(){
         await installLibrary({origin,store,manifest,signal:controller.signal,verifyExisting:true,onProgress:p=>{if(mounted.current)setProgress(p);}});
         await store.setUpdateState(origin,{checkedAt:Date.now(),pending:null});
         if(mounted.current)setInstalled(true);
-        const savedShell=await saveAppShell({origin:location.origin,store,signal:controller.signal,onProgress:p=>{if(mounted.current)setShellProgress(p);}});
+        const savedShell=await saveAppShell({origin:location.origin,mediaOrigin:import.meta.env.VITE_LIBRARY_SHELL_R2==='true'?origin:null,store,signal:controller.signal,onProgress:p=>{if(mounted.current)setShellProgress(p);}});
         if(mounted.current)setShell(savedShell);
       });
       if(mounted.current){setInstalled(true);setState('idle');setMessage('画像・音声とアプリ本体の保存が完了しました。保存済み教材を優先して表示します。');}

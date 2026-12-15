@@ -1,5 +1,6 @@
 import {sha256} from './libraryInstaller.js';
 import {shellType,validateShell,shellCacheName} from './libraryShellFormat.js';
+import {shellPackPlan} from './libraryShellPacks.js';
 const MAX_INVENTORY=1024*1024;
 async function readBounded(response,limit,signal){
  if(!response.ok||response.status!==200||!response.body)throw Error('アプリの取得に失敗しました。');
@@ -8,7 +9,7 @@ async function readBounded(response,limit,signal){
  finally{try{await reader.cancel();}catch{}reader.releaseLock();}
  const b=new Uint8Array(count);let offset=0;for(const p of parts){b.set(p,offset);offset+=p.byteLength;}return b;
 }
-export async function saveAppShell({origin,store,signal,fetcher=fetch,cacheStorage=globalThis.caches,storage=globalThis.navigator?.storage,onProgress=()=>{}}){
+export async function saveAppShell({origin,mediaOrigin=null,store,signal,fetcher=fetch,cacheStorage=globalThis.caches,storage=globalThis.navigator?.storage,onProgress=()=>{}}){
  if(!cacheStorage)throw Error('アプリ本体の端末保存に対応していません。');
  const get=path=>fetcher(origin+path,{signal,cache:'no-store',redirect:'error',credentials:'same-origin'});
  const inventory=validateShell(JSON.parse(new TextDecoder().decode(await readBounded(await get('/complete-library-shell.json'),MAX_INVENTORY,signal))));
@@ -31,7 +32,28 @@ export async function saveAppShell({origin,store,signal,fetcher=fetch,cacheStora
  const estimate=await storage?.estimate?.().catch(()=>null);
  if(missing.length&&estimate?.quota!=null&&estimate?.usage!=null&&estimate.quota-estimate.usage<total-saved+5*1024*1024)throw Error('アプリを保存する空き容量が不足しています。');
  onProgress({saved,total});
- for(const f of missing){
+ const missingPaths=new Set(missing.map(f=>f.path));
+ if(mediaOrigin){
+  for(const p of shellPackPlan(inventory)){
+   const needed=p.files.filter(f=>missingPaths.has(f.path));
+   if(!needed.length)continue;
+   signal?.throwIfAborted();
+   const response=await fetcher(mediaOrigin+'/'+p.key,{signal,cache:'default',redirect:'error',credentials:'omit'});
+   const bytes=await readBounded(response,p.bytes,signal);
+   if(bytes.byteLength!==p.bytes)throw Error('アプリパッケージの整合性エラー。');
+   // Verify EVERY slice against the same-origin inventory before trusting executable bytes.
+   for(const f of p.files){
+    if(await sha256(bytes.subarray(f.offset,f.offset+f.bytes))!==f.sha256)throw Error('アプリパッケージの整合性エラー。');
+   }
+   for(const f of needed){
+    signal?.throwIfAborted();
+    const headers={'Content-Type':shellType(f.path),'Content-Length':String(f.bytes),'X-VocaDash-SHA256':f.sha256,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+    await cache.put(origin+f.path,new Response(bytes.slice(f.offset,f.offset+f.bytes),{headers,status:200}));
+    saved+=f.bytes;onProgress({saved,total});
+   }
+  }
+ }
+ for(const f of missing.filter(f=>!mediaOrigin||!f.path.startsWith('/assets/'))){
   signal?.throwIfAborted();
   const response=await get(f.path);
   const bytes=await readBounded(response,f.bytes,signal);
