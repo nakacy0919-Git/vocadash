@@ -18,6 +18,7 @@ const BASE_CATALOG = [
     { id: 'regular', label: '第1回 KICK OFF' }, { id: 'regular2', label: '第2回 KICK OFF' },
     { id: 'regular3', label: '第3回 定期テスト（No.233–362）' },
     { id: 'regular4', label: '第4回 KICK OFF（Stage 4 / No.363–496）' },
+    { id: 'regular5', label: '第5回 KICK OFF（Stage 5 / No.497–645）' },
   ] },
   { id: 'reading', label: '長文読解 語彙', short: '長文語彙', group: '学校教材', units: Array.from({ length: 15 }, (_, i) => ({ id: String(i + 1), label: 'Lesson ' + (i + 1) })) },
 ];
@@ -56,11 +57,11 @@ export function normalizeWords(raw, courseId, unitId) {
     const detail = (item.word_details || []).find(d => String(d.word).toLowerCase() === word.toLowerCase());
     const meaning = String(item.meaning || detail?.meaning || item.dictionary?.[word] || '').trim();
     const prompt = String(item.english || '');
-    const english = prompt.replace('________', word);
+    const english = String(item.fullSentence || prompt.replace('________', word));
     const japanese = String(item.japanese || '').replace('________', meaning || '（空欄）');
     return {
       id: item.learningId || courseId + ':' + unitId + ':' + (item.id == null ? index : item.id),
-      word, meaning, english, prompt, japanese, explanation: item.explanation || '',
+      word, meaning, english, prompt, japanese, headword: item.headword || word, explanation: item.explanation || '',
       etymology: item.etymology || detail?.etymology || '',
       pronunciation: item.pronunciation || detail?.pronunciation || item.ipa || '',
       partOfSpeech:item.partOfSpeech||item.pos||detail?.partOfSpeech||detail?.pos||'',
