@@ -1,5 +1,5 @@
 import {sha256} from './libraryInstaller.js';
-import {shellType,validateShell,shellCacheName} from '../../public/complete-library-shell.js';
+import {shellType,validateShell,shellCacheName} from './libraryShellFormat.js';
 const MAX_INVENTORY=1024*1024;
 async function readBounded(response,limit,signal){
  if(!response.ok||response.status!==200||!response.body)throw Error('アプリの取得に失敗しました。');
@@ -18,10 +18,14 @@ export async function saveAppShell({origin,store,signal,fetcher=fetch,cacheStora
  const total=inventory.files.reduce((n,f)=>n+f.bytes,0);
  let saved=0;
  const missing=[];
+ const prior=old?.version&&old.version!==version?await cacheStorage.open(shellCacheName(old.version)):null;
  for(const f of inventory.files){
   signal?.throwIfAborted();
+  const valid=r=>r&&r.headers.get('X-VocaDash-SHA256')===f.sha256&&r.headers.get('Content-Length')===String(f.bytes);
   const hit=await cache.match(origin+f.path);
-  if(hit&&hit.headers.get('X-VocaDash-SHA256')===f.sha256&&hit.headers.get('Content-Length')===String(f.bytes))saved+=f.bytes;
+  if(valid(hit)){saved+=f.bytes;continue;}
+  const previous=prior&&await prior.match(origin+f.path);
+  if(valid(previous)){await cache.put(origin+f.path,previous);saved+=f.bytes;}
   else missing.push(f);
  }
  const estimate=await storage?.estimate?.().catch(()=>null);

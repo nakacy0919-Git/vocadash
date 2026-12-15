@@ -1,4 +1,5 @@
 import {mediaPath,routeMedia,unavailable} from './complete-library-media.js';
+import {shellRequest,routeShell,shellCacheName} from './complete-library-shell.js';
 const DB='vocadash-complete-library-v1';
 let opening=null, cached=null;
 function result(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
@@ -22,9 +23,27 @@ async function manifest(){
   cached=(await read('meta','active'))||null;
   return cached;
 }
+async function savedShell(path,kind){
+  try{
+    const state=await read('meta','active-shell');
+    if(!state?.version)return null;
+    const url=self.location.origin+path;
+    // The previous release can serve hashed chunks for tabs already open during an update.
+    for(const version of [state.version,...(kind==='asset'&&path.startsWith('/assets/')&&state.previous?[state.previous]:[])]){
+      const hit=await caches.match(url,{cacheName:shellCacheName(version)});
+      if(hit)return hit;
+    }
+  }catch{/* Storage unavailable: continue with the original network path. */}
+  return null;
+}
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
+  const shell=shellRequest(event.request,self.location.origin);
+  if(shell){
+    event.respondWith(routeShell(event.request,shell,{cache:path=>savedShell(path,shell.kind),online:req=>fetch(req)}));
+    return;
+  }
   const path=mediaPath(event.request,self.location.origin);
   if(!path)return;
   const notify=()=>{if(!event.clientId)return;self.clients.get(event.clientId).then(c=>c?.postMessage({type:'VOCADASH_LIBRARY_REPAIR'})).catch(()=>{});};

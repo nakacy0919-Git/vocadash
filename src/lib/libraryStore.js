@@ -12,6 +12,8 @@ export async function openLibraryStore(){
   return {
     async keys(){const tx=db.transaction('packs');return new Set(await result(tx.objectStore('packs').getAllKeys()));},
     async active(){const tx=db.transaction('meta');return (await result(tx.objectStore('meta').get('active')))||null;},
+    async shellState(){return (await result(db.transaction('meta').objectStore('meta').get('active-shell')))||null;},
+    async setShellState(value){const tx=db.transaction('meta','readwrite');const complete=done(tx);tx.objectStore('meta').put(value,'active-shell');await complete;},
     async updateState(origin){return (await result(db.transaction('meta').objectStore('meta').get('update:'+origin)))||null;},
     async setUpdateState(origin,value){const tx=db.transaction('meta','readwrite');const complete=done(tx);tx.objectStore('meta').put(value,'update:'+origin);await complete;},
     async putPack(key,buffer){const tx=db.transaction('packs','readwrite');const complete=done(tx);tx.objectStore('packs').put(new Blob([buffer]),key);await complete;},
