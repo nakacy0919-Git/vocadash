@@ -4,7 +4,7 @@ import {openLibraryStore} from '../lib/libraryStore.js';
 import {withLibraryLock} from '../lib/libraryLock.js';
 import {ensureLibraryWorker} from '../lib/libraryWorker.js';
 import {saveAppShell} from '../lib/libraryShellInstaller.js';
-import {checkLibraryUpdate,autoUpdateEnabled,autoUpdatePreference,setAutoUpdate,canStartInitialDownload,automaticUpdateLimit,allowAutomaticDownload,FOREGROUND_DOWNLOAD_LIMIT} from '../lib/libraryUpdates.js';
+import {checkLibraryUpdate,autoUpdateEnabled,setAutoUpdate,canStartInitialDownload,automaticUpdateLimit,allowAutomaticDownload,FOREGROUND_DOWNLOAD_LIMIT} from '../lib/libraryUpdates.js';
 const origin=libraryOrigin(import.meta.env.VITE_LIBRARY_ORIGIN,{pilot:import.meta.env.VITE_LIBRARY_PILOT==='true'});
 const shellR2=import.meta.env.VITE_LIBRARY_SHELL_R2==='true';
 const RETRY_MS=15*60*1000;
@@ -28,7 +28,8 @@ export default function LibraryUpdateNotice(){
      if(!allowAutomaticDownload(navigator.connection))return;
      running=true;controller=new AbortController();
      const signal=controller.signal;
-     let stage='initial';
+     let stage='initial',lastProgress=0;
+     const progress=p=>{const now=Date.now();if(now-lastProgress>=300){lastProgress=now;publish({status:'working',progress:p});}};
      try{
        await withLibraryLock({signal,required:false},async()=>{
          const store=await openLibraryStore();
@@ -44,19 +45,19 @@ export default function LibraryUpdateNotice(){
              if(plan.needed>FOREGROUND_DOWNLOAD_LIMIT){publish({status:'available'});return;}
              await ensureLibraryWorker();
              signal.throwIfAborted();
-             await installLibrary({origin,store,manifest,signal,onProgress:p=>publish({status:'working',progress:p})});
+             await installLibrary({origin,store,manifest,signal,onProgress:progress});
              await store.setUpdateState(origin,{checkedAt:Date.now(),pending:null});
              stage='shell';
-             await saveAppShell({origin:location.origin,mediaOrigin:shellR2?origin:null,store,signal,onProgress:p=>publish({status:'working',progress:{...p,received:0}})});
+             await saveAppShell({origin:location.origin,mediaOrigin:shellR2?origin:null,store,signal,onProgress:progress});
              publish({status:'updated'});
              return;
            }
-           if(!navigator.serviceWorker.controller){
+           if(!navigator.serviceWorker.controller||new URL(navigator.serviceWorker.controller.scriptURL).pathname!=='/complete-library-sw.js'){
              if(!canStartInitialDownload(navigator.connection))return;
              await ensureLibraryWorker();
            }
            stage='update';
-           const result=await checkLibraryUpdate({origin,store,automatic:true,connection:navigator.connection,maxAutomaticBytes:automaticUpdateLimit(navigator.connection),signal,onProgress:p=>publish({status:'working',progress:p})});
+           const result=await checkLibraryUpdate({origin,store,automatic:true,connection:navigator.connection,maxAutomaticBytes:automaticUpdateLimit(navigator.connection),signal,onProgress:progress});
            if(result.status==='repair'){publish(result);return;}
            if(result.status==='available'){publish(result);return;}
            const savedShell=await store.shellState();
@@ -64,7 +65,7 @@ export default function LibraryUpdateNotice(){
            if((!savedShell&&canStartInitialDownload(navigator.connection)&&claimAttempt(force))||
               result.status==='updated'||(shellR2&&result.status==='current')){
              stage='shell';
-             await saveAppShell({origin:location.origin,mediaOrigin:shellR2?origin:null,store,signal,onProgress:p=>publish({status:'working',progress:{...p,received:0}})});
+             await saveAppShell({origin:location.origin,mediaOrigin:shellR2?origin:null,store,signal,onProgress:progress});
            }
            if(result.status==='updated')publish({status:'updated'});
            else if(result.status!=='skipped')publish(null);
@@ -74,7 +75,7 @@ export default function LibraryUpdateNotice(){
      }catch(e){if(live){if(signal.aborted)publish(null);else if(stage!=='initial')publish({status:'paused'});}}
      finally{running=false;}
    }
-   controls.current={start:()=>{setAutoUpdate(true);setDismissed(false);check(true);},stop:()=>{setAutoUpdate(false);controller?.abort();publish(null);}};
+   controls.current={start:()=>{try{setAutoUpdate(true);setDismissed(false);check(true);}catch{publish({status:'paused'});}},stop:()=>{try{setAutoUpdate(false);}finally{controller?.abort();publish(null);}}};
    const trigger=()=>check();
    const timer=setTimeout(trigger,12000);
    const interval=setInterval(trigger,5*60*1000);
