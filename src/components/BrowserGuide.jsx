@@ -10,7 +10,8 @@ export default function BrowserGuide() {
     const ua = navigator.userAgent || navigator.vendor || window.opera;
     
     // LINE, Instagram, Facebook, ロイロノート, X(Twitter) などのアプリ内ブラウザを検知
-    const inApp = /Line|Instagram|FBAN|FBAV|Loilo|Twitter/i.test(ua);
+    const env = window.BrowserCompatibilityGuide?.environment();
+    const inApp = env ? Boolean(env.reason) : /Line|Instagram|FBAN|FBAV|Loilo|Twitter|MSTeams|Teams\/|GoogleClassroom|Classroom\//i.test(ua);
     
     // ホーム画面から起動しているか（PWAとしてインストール済みか）を判定
     const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
@@ -19,16 +20,16 @@ export default function BrowserGuide() {
     setIsStandalone(standalone);
 
     // 毎回表示されるとうるさいので、1回のセッションで1度だけ表示する
-    const hasSeenGuide = sessionStorage.getItem('vocaDashGuideSeen');
+    let hasSeenGuide = false; try { hasSeenGuide = sessionStorage.getItem('vocaDashGuideSeen'); } catch {}
     
     // ホーム画面から起動していない場合、またはアプリ内ブラウザの場合はガイドを表示
-    if (!standalone && !hasSeenGuide) {
+    if (!inApp && !standalone && !hasSeenGuide) {
       setShowGuide(true);
     }
   }, []);
 
   const handleClose = () => {
-    sessionStorage.setItem('vocaDashGuideSeen', 'true');
+    try { sessionStorage.setItem('vocaDashGuideSeen', 'true'); } catch {}
     setShowGuide(false);
   };
 
