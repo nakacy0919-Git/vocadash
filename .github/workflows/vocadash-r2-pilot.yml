@@ -1,0 +1,54 @@
+name: VocaDash R2 pilot publication
+on:
+  push:
+    branches:
+      - feat/complete-library-packs-20261215
+    paths:
+      - docs/r2-pilot-approval.json
+permissions:
+  contents: read
+concurrency:
+  group: vocadash-r2-pilot
+  cancel-in-progress: false
+jobs:
+  publish-reviewed-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: vocadash-r2-pilot
+    steps:
+      - name: Checkout reviewed branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate approval and build public media without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          aws --version
+          node --test tools/library-pack.test.mjs tools/library-r2-publish.test.mjs
+          node tools/library-pack.mjs --out "$RUNNER_TEMP/vocadash-library"
+          node tools/library-r2-publish.mjs --dir "$RUNNER_TEMP/vocadash-library"
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            const a=JSON.parse(readFileSync("docs/r2-pilot-approval.json","utf8"));
+            const m=JSON.parse(readFileSync(process.env.RUNNER_TEMP+"/vocadash-library/manifest.json","utf8"));
+            if(a.approvedVersion!==m.version||a.previousVersion!=="none")throw Error("First pilot requires exact reviewed media version and empty release pointer");
+          '
+      - name: Publish first reviewed pilot release
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: vocadash-media
+          R2_LIBRARY_ORIGIN: ${{ vars.R2_LIBRARY_ORIGIN }}
+          LIBRARY_APP_ORIGIN: https://vocadash.pic-speak-story.com
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+          test -n "$R2_ACCOUNT_ID"
+          [[ "$R2_LIBRARY_ORIGIN" == https://pub-*.r2.dev ]]
+          version=$(node -p 'JSON.parse(require("fs").readFileSync("docs/r2-pilot-approval.json","utf8")).approvedVersion')
+          node tools/library-r2-publish.mjs --dir "$RUNNER_TEMP/vocadash-library" --publish --approve "$version" --previous none --pilot
