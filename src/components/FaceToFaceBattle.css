@@ -40,3 +40,28 @@
 @media(max-width:640px){.ftf-menu-cards{grid-template-columns:1fr}.ftf-menu-inner{margin:0 auto}.ftf-menu-header h1{font-size:32px}.ftf-mode-art{min-height:110px;aspect-ratio:3}.ftf-setup h1 span{display:block;margin:5px 0 0}}
 @media(max-height:520px){.ftf-player{grid-template-rows:42px minmax(0,1fr) 80px;padding:5px;gap:5px}.ftf-head{padding:3px 6px}.ftf-identity .vb-character-portrait{width:34px}.ftf-options button{gap:2px;padding:4px}.ftf-options button span{width:23px;height:23px;font-size:12px}.ftf-options button b{font-size:13px}.ftf-options button b.long{font-size:11px}.ftf-options button b.very-long{font-size:9px}.ftf-prompt h2{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.ftf-root *,.ftf-menu *{animation:none!important;transition:none!important}.ftf-sparks{display:none}}
+
+
+/* Fit both arena choices inside the usable browser viewport, not the page height. */
+.ftf-menu{height:100dvh;max-height:100%;overflow:hidden;padding:clamp(10px,2vh,24px) clamp(12px,3vw,42px);display:grid;grid-template-rows:minmax(0,1fr)}
+.ftf-menu-inner{height:100%;min-height:0;width:min(1200px,100%);margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(6px,1.4vh,15px)}
+.ftf-menu-header{padding-bottom:7px;gap:8px}
+.ftf-menu-header h1{font-size:clamp(26px,5vh,43px);margin:2px 0}
+.ftf-menu-header small{font-size:10px}
+.ftf-menu-header p{font-size:12px;margin:2px 0}
+.ftf-menu-title small{font-size:10px}
+.ftf-menu-title h2{font-size:clamp(18px,3.6vh,30px);margin:2px 0}
+.ftf-menu-title p{font-size:12px;margin:2px 0}
+.ftf-menu-cards{min-height:0;gap:clamp(8px,2vw,18px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.ftf-mode-card{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:18px}
+.ftf-mode-art{min-height:0;aspect-ratio:auto;height:100%;gap:5px}
+.ftf-mode-art .vb-character-portrait{width:21%;max-width:112px;max-height:70%}
+.ftf-mode-art svg{width:30%;max-height:78%}
+.ftf-mode-copy{padding:clamp(8px,1.6vh,18px);gap:4px;min-height:0}
+.ftf-mode-copy>strong{font-size:clamp(17px,3.2vh,27px)}
+.ftf-mode-copy>span{font-size:clamp(11px,1.9vh,13px);line-height:1.35}
+.ftf-mode-meta{padding-top:5px;margin-top:3px;font-size:11px}
+.ftf-mode-meta i{width:26px;height:26px;font-size:17px}
+.ftf-menu-note{font-size:10px}
+@media(max-width:640px) and (orientation:portrait){.ftf-menu-cards{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}.ftf-mode-card{grid-template-columns:42% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.ftf-mode-art{border-bottom:0;border-right:1px solid #c4b184}.ftf-mode-art:before{inset:5px}.ftf-mode-copy{align-content:center}.ftf-menu-header h1{font-size:26px}.ftf-mode-meta{font-size:10px}}
+@media(max-height:480px){.ftf-menu-header p,.ftf-menu-title p,.ftf-menu-note{display:none}.ftf-menu-inner{grid-template-rows:auto auto minmax(0,1fr)}.ftf-menu-header h1{font-size:25px}.ftf-mode-copy{padding:6px 9px}.ftf-mode-copy>strong{font-size:17px}.ftf-mode-meta i{width:20px;height:20px}.ftf-mode-art:before{inset:5px}}
