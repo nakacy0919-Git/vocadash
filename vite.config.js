@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { wordImageIndex,wordImageGalleryIndex } from './tools/word-image-index.mjs'
+import { visualSpherePlugin } from './tools/visual-sphere-atlas.mjs'
 import { readFileSync,readdirSync } from 'node:fs'
 import { CATEGORY_WORDS } from './src/lib/category.js'
 import { buildCategoryPlan } from './src/lib/categoryPlan.js'
@@ -46,7 +47,7 @@ const categoryPlan=buildCategoryPlan(records,CATEGORY_WORDS,manifest.editorialHo
 console.log('[category curriculum] '+Object.values(categoryPlan).map(c=>c.id+':'+c.wordCount+' words/'+c.units.length+' units').join(' | '));
 
 export default defineConfig({
-  plugins: [react(), universeCardPlugin],
+  plugins: [react(), universeCardPlugin, visualSpherePlugin()],
   define: { __VOCADASH_WORD_IMAGES__: JSON.stringify(wordImageIndex()), __VOCADASH_WORD_GALLERIES__: JSON.stringify(wordImageGalleryIndex()), __VOCADASH_CATEGORY_PLAN__: JSON.stringify(categoryPlan), __VOCADASH_BOOK_EXAM_LEGACY__: JSON.stringify(bookExamLegacy) },
   server: {proxy: {'/api/classroom': 'http://127.0.0.1:8787'}},
   // ▼ ここを '/' に戻す
