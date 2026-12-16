@@ -194,3 +194,18 @@
 .lh-universe-search>p[role=alert]{color:#a33d32}
 @media(max-width:480px){.lh-universe-cards{gap:8px}.lh-universe-copy{padding:9px;gap:4px}.lh-universe-copy>strong{font-size:20px}.lh-universe-art svg{height:85px}}
 @media(prefers-reduced-motion:reduce){.ls-dialog .lh-universe-card{transition:none}}
+
+.ls-dialog:has(.lh-universe-search-modern){width:min(760px,calc(100vw - 22px));padding:clamp(12px,2.4vw,24px);background:radial-gradient(ellipse at 95% 0,#e4ead3,transparent 52%),#fffaf0}
+.lh-universe-search-modern{gap:10px}
+.lh-universe-search-intro{display:flex;align-items:center;justify-content:space-between}
+.lh-universe-search-intro>span,.lh-universe-predictions>small{font-weight:800;letter-spacing:.12em;color:#8b7244;font-size:11px}
+.ls-dialog .lh-universe-back{min-height:34px;padding:4px 12px;border:1px solid #c8c8a5;background:#f3f1df;color:#476343;border-radius:999px;font-weight:750}
+.lh-universe-query-row{display:flex;gap:8px;align-items:stretch}
+.lh-universe-query-row input{flex:1;min-width:0;font-size:18px!important;padding:10px 14px;min-height:46px}
+.lh-universe-query-row .ls-primary{flex:none;min-width:115px;padding:8px 15px}
+.lh-universe-predictions{display:grid;gap:6px}
+.lh-universe-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ls-dialog .lh-universe-result-grid button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;min-height:49px;border:1px solid #d7c9a4;background:#fffef7;color:#33553b;border-radius:11px;padding:7px 12px}
+.lh-universe-result-grid button>span{min-width:0;display:grid;gap:2px}.lh-universe-result-grid button strong{font:750 clamp(16px,2.5vw,23px)/1.15 Georgia,serif;overflow-wrap:anywhere}.lh-universe-result-grid button small{font-size:11px;color:#6c6957;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lh-universe-result-grid button b{font-size:22px}
+@media(max-height:510px){.ls-dialog:has(.lh-universe-search-modern){max-height:calc(100dvh - 12px);overflow:auto}.lh-universe-search-modern{gap:5px}.lh-universe-result-grid button{min-height:38px;padding:4px 8px}}
+@media(max-width:420px){.lh-universe-query-row .ls-primary{min-width:0;padding-inline:8px;font-size:12px}.lh-universe-result-grid button{padding:6px 8px}}
