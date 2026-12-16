@@ -17,6 +17,10 @@ export function battleSound(kind){
    if(kind!=='combo3'){for(const hz of [523,659,784]){const t=now+(notes.length-1)*step,o=context.createOscillator(),g=context.createGain();o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.035,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.23);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+.25);}}
   }catch{}return;
  }
+ if(kind==='synonymBonus'||kind==='antonymBonus'){
+  const same=kind==='synonymBonus',tones=same?[[0,660],[.07,880],[.15,1047],[.15,1319]]:[[0,880],[.08,440],[.16,988],[.23,523]];
+  try{const now=context.currentTime;for(const [offset,hz] of tones){const t=now+offset,o=context.createOscillator(),g=context.createGain();o.type=same?'sine':'triangle';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.045,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+.15);}}catch{}return;
+ }
  const notes={join:[660,880],start:[392,523,659,784],tick:[560],answer:[740,988],correct:[523,659,784,1047],wrong:[392,330],combo:[659,784,988,1318],finish:[392,523,659,784,1047,1318],reveal:[440,660,880]}[kind]||[];
  try{const now=context.currentTime;notes.forEach((hz,i)=>{const o=context.createOscillator(),g=context.createGain(),t=now+i*(kind==='finish'?.10:.075),duration=kind==='tick'?.09:.19;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(kind==='tick'?.035:.065,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+duration+.01);});}catch{}
 }
