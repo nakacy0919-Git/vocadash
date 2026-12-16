@@ -1,0 +1,54 @@
+name: VocaDash R2 integration checks
+on:
+  push:
+    branches: [feat/r2-phase9-integration-20261216]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vocadash-r2-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run library:release:report
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: python -m venv /tmp/vd-browser
+      - run: /tmp/vd-browser/bin/pip install playwright==1.51.0
+      - run: /tmp/vd-browser/bin/python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: timeout 180 /tmp/vd-browser/bin/python tools/library-browser-smoke.py --browser ${{ matrix.browser }}
+  public-delivery-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node tools/library-delivery-probe.mjs
