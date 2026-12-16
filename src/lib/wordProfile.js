@@ -23,7 +23,8 @@ export function profileLayout(width=1024,height=650){
 // Prefer sense-specific terms. If missing, label word-level links separately.
 export function profileRelationRows(senseRows,headRows){
  const own=profileTerms(senseRows),head=profileTerms(headRows),seen=new Set(own.map(row=>row.word.toLowerCase()));
- return [...own.map(row=>({...row,headOnly:false})),...head.filter(row=>!seen.has(row.word.toLowerCase())).map(row=>({...row,headOnly:true}))];
+ const byHead=new Map(head.map(row=>[row.word.toLowerCase(),row]));
+ return [...own.map(row=>({...row,meaning:row.meaning||byHead.get(row.word.toLowerCase())?.meaning||'',headOnly:false})),...head.filter(row=>!seen.has(row.word.toLowerCase())).map(row=>({...row,headOnly:true}))];
 }
 export function profileTextPages(text,limit=300){
  const chars=Array.from(String(text||'')),pages=[];let i=0;
