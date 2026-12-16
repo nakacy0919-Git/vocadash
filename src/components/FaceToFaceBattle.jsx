@@ -1,4 +1,4 @@
-import BattleRelationBadge,{relationKind} from './BattleRelationBadge.jsx';
+import BattleRelationBadge,{relationKind,relationCue} from './BattleRelationBadge.jsx';
 import {comboAward,comboTitle,comboSound} from '../lib/battleCombo.js';
 import React,{useEffect,useMemo,useReducer,useState,useRef} from 'react';
 import {createPortal} from 'react-dom';
@@ -115,7 +115,8 @@ export default function FaceToFaceBattle({records,onClose,sound=true}){
  const scopeLoading=material&&(!scopeReady&&schoolLoad.status!=='error'||schoolLoad.key!==materialKey);
  function goStep(next){play('answer');setSetupStep(next);setCharacterFilter('all');setError('');}
  const [muted,setMuted]=useState(!sound),[characters,setCharacters]=useState(['owl','fox']);
- const rootRef=useRef(null),lastCue=useRef('');
+ const rootRef=useRef(null),lastCue=useRef(''),bonusCues=useRef(['','']);
+ useEffect(()=>{if(state.phase==='setup'){bonusCues.current=['',''];return;}if(state.phase!=='play')return;let cue=null;state.players.forEach((p,i)=>{const q=p.bonus?state.decks[i]?.[p.index]?.bonusQuestion:null;if(!q?.bonus)return;const key=p.index+':'+q.id;if(bonusCues.current[i]===key)return;bonusCues.current[i]=key;cue=cue||relationCue(q.format);});if(cue&&!muted)battleSound(cue);},[state.phase,state.players,state.decks,muted]);
  function play(kind){if(!muted){unlockBattleAudio();battleSound(kind);}}
  useEffect(()=>{const cue=state.phase==='finished'?(state.players[0].score===state.players[1].score?'finish':'victory'):state.phase==='play'&&state.left>0&&state.left<=5000?'tick-'+Math.ceil(state.left/1000):'';if(cue&&cue!==lastCue.current&&!muted)battleSound(cue.startsWith('tick-')?'tick':cue);lastCue.current=cue;},[state.phase,state.left,muted]);
  const [size,setSize]=useState(()=>({w:window.innerWidth,h:window.innerHeight}));
