@@ -59,3 +59,21 @@
 .vm-course-shell .vm-visual-quiz .vm-quiz-prompt:has(.vm-blank) h2{font-size:clamp(23px,2.6vw,36px);line-height:1.35;letter-spacing:0}
 @media(min-width:761px) and (max-height:700px){.vm-course-shell .vm-visual-quiz .vm-quiz-body{padding:12px 16px;gap:10px 22px}.vm-visual-quiz .vm-visual-panel{padding:8px;gap:5px}.vm-visual-quiz .vm-visual-stage{max-height:45dvh}.vm-course-shell .vm-visual-quiz .vm-quiz-options{gap:7px}.vm-course-shell .vm-visual-quiz .vm-quiz-options button{min-height:44px;padding:6px 12px}.vm-course-shell .vm-visual-quiz .vm-quiz-prompt h2{font-size:clamp(25px,3vw,42px)}}
 @media(max-width:760px){.vm-course-shell .vm-visual-quiz .vm-quiz-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "prompt" "answers";grid-template-rows:auto auto auto;gap:9px;padding:10px}.vm-visual-quiz .vm-visual-panel{padding:7px;gap:4px;border-radius:13px}.vm-visual-quiz .vm-visual-stage{width:100%;max-width:min(100%,280px);max-height:clamp(115px,28dvh,240px)}.vm-visual-quiz .vm-visual-panel figcaption{font-size:9px}.vm-course-shell .vm-visual-quiz .vm-quiz-prompt{text-align:center;padding:0}.vm-course-shell .vm-visual-quiz .vm-quiz-prompt h2{font-size:clamp(24px,7vw,36px);margin:5px 0 0}.vm-course-shell .vm-visual-quiz .vm-quiz-prompt .vm-model-word{margin:4px auto 0;min-height:32px}.vm-course-shell .vm-visual-quiz .vm-quiz-meaning{margin:4px auto}.vm-course-shell .vm-visual-quiz .vm-quiz-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vm-course-shell .vm-visual-quiz .vm-quiz-options button{min-height:48px;padding:7px 9px;gap:7px}.vm-course-shell .vm-visual-quiz .vm-quiz-options button strong{font-size:clamp(15px,4.1vw,21px)}.vm-course-shell .vm-visual-quiz .vm-quiz-prompt:has(.vm-blank) h2{font-size:clamp(20px,5vw,28px)}}
+
+/* Keep course progress readable without consuming the iPad's question area. */
+@media (min-width:761px) and (max-height:1100px){
+ .vm-course-shell .vm-course-header{margin-bottom:5px;gap:8px}
+ .vm-course-shell .vm-course-header p{margin-top:1px;line-height:1.2}
+ .vm-course-shell .vm-compact-metrics{min-height:0;gap:12px;padding:5px 12px;margin-bottom:5px;border-radius:12px}
+ .vm-course-shell .vm-compact-metrics>div{min-height:0;margin:0}
+ .vm-course-shell .vm-round-label{gap:5px;padding:0}
+ .vm-course-shell .vm-round-label strong{font-size:clamp(12px,1.3vw,17px);line-height:1.2}
+ .vm-course-shell .vm-round-label svg,.vm-course-shell .vm-metric-right svg{width:21px;height:21px}
+ .vm-course-shell .vm-round-track{height:23px;padding:0}
+ .vm-course-shell .vm-round-dot{width:19px;height:19px;border-width:2px}
+ .vm-course-shell .vm-round-line{height:5px}
+ .vm-course-shell .vm-metric-right{padding:0 0 0 10px;gap:6px}
+ .vm-course-shell .vm-metric-right>div{gap:1px}
+ .vm-course-shell .vm-metric-right span{font-size:clamp(10px,1vw,13px);line-height:1.25}
+ .vm-course-shell .vm-notice{margin:3px 0;line-height:1.2}
+}

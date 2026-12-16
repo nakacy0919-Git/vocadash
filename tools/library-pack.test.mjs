@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp,mkdir,writeFile,readFile,rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { buildLibrary } from './library-pack.mjs';
+import { planMissingPacks, validateLibraryManifest, safeMediaPath } from '../src/lib/libraryFormat.js';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+test('pack files are deduplicated, bounded, reproducible, and exclude non-media',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'vocadash-pack-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const publicDir=join(root,'public'),out=join(root,'out');
+  await mkdir(join(publicDir,'images/word-profiles'),{recursive:true});
+  await mkdir(join(publicDir,'audio'),{recursive:true});
+  await mkdir(join(publicDir,'images/private'),{recursive:true});
+  const put=(name,value)=>writeFile(join(publicDir,name),value);
+  await put('images/word-profiles/a.webp','aaaa');
+  await put('images/word-profiles/b.webp','aaaa');
+  await put('audio/a.mp3','bbbb');
+  await put('images/private/school.webp','secret');
+  await put('student.json','private');
+  const first=await buildLibrary({publicDir,outputDir:out,maxPackBytes:5});
+  const {manifest,statistics}=first;
+  assert.deepEqual(JSON.parse(await readFile(join(out,'release.json'),'utf8')),{schema:1,version:manifest.version});
+  assert.equal(await readFile(join(out,'manifests',manifest.version+'.json'),'utf8'),JSON.stringify(manifest));
+  assert.equal(statistics.files,3);assert.equal(statistics.uniqueObjects,2);assert.equal(statistics.packs,2);
+  assert.equal(statistics.downloadBytes,8);
+  for(const [path,p] of Object.entries(manifest.packs)){
+    const b=await readFile(join(out,path));assert.equal(sha(b),p.sha256);
+    for(const f of Object.values(manifest.files).filter(f=>f.pack===path))assert.equal(sha(b.subarray(f.offset,f.offset+f.bytes)),f.sha256);
+  }
+  assert.equal((await buildLibrary({publicDir,outputDir:join(root,'again'),maxPackBytes:5})).manifest.version,manifest.version);
+  await put('images/word-profiles/c.webp','cccc');
+  const delta=await buildLibrary({publicDir,outputDir:join(root,'delta'),previous:manifest,maxPackBytes:5});
+  assert.equal(delta.statistics.newBytes,4);assert.equal(delta.statistics.reusedPacks,2);
+  const saved=new Set(Object.values(manifest.files).map(f=>f.sha256));
+  assert.equal(planMissingPacks(delta.manifest,saved).length,1);
+  assert.equal(planMissingPacks(manifest,saved).length,0);
+  const bad=structuredClone(manifest);bad.files['/images/word-profiles/a.webp'].offset=999;
+  assert.throws(()=>validateLibraryManifest(bad));
+  assert.equal(safeMediaPath('/images/../secret.webp'),false);
+  assert.equal(safeMediaPath('/images/private/school.webp'),false);
+  await assert.rejects(buildLibrary({publicDir,outputDir:join(publicDir,'bad')}));
+});
