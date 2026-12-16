@@ -36,17 +36,18 @@ function SetupChoices({title,options,value,onSelect,notes={}}){
  return <div className="fw-group"><h3>{title}</h3><div className="fw-options" role="group" aria-label={title}>{options.map(([id,label])=><button type="button" key={id} className="fw-option" aria-pressed={value===id} onClick={()=>onSelect(id)}><span>{label}</span>{notes[id]&&<small>{notes[id]}</small>}{value===id&&<span className="fw-check" aria-hidden="true">✓</span>}</button>)}</div></div>;
 }
 
-const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,recent:[],streak:0,bestStreak:0,comboPoints:0,wrong:[],feedback:null,nextAt:0});
+const BONUS_INTRO_MS=900;
+const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,introUntil:0,recent:[],streak:0,bestStreak:0,comboPoints:0,wrong:[],feedback:null,nextAt:0});
 const initial={phase:'setup',decks:[[],[]],players:[emptyPlayer(),emptyPlayer()],deadline:0,left:0};
 function settle(s,now){
  if(s.phase!=='play')return s;
  if(now>=s.deadline)return {...s,phase:'finished',left:0};
  const decks=[...s.decks],players=[...s.players];
- for(let i=0;i<2;i++){const p=players[i],other=players[1-i];if(!p.feedback||now<p.nextAt)continue;
+ for(let i=0;i<2;i++){const p=players[i],other=players[1-i];if(p.introUntil){if(now>=p.introUntil)players[i]={...p,introUntil:0};continue;}if(!p.feedback||now<p.nextAt)continue;
  const base=decks[i][p.index],bonus=!p.bonus&&p.feedback.correct&&!!base?.bonusQuestion;
  const index=p.index+(bonus?0:1);const recent=bonus?p.recent:[questionWordKey(base),...p.recent].filter(Boolean).slice(0,3);
  if(!bonus)decks[i]=avoidOpponent(decks[i],index,decks[1-i][other.index],other.recent);
- players[i]={...p,index,bonus,recent,feedback:null,nextAt:0};}
+ players[i]={...p,index,bonus,recent,feedback:null,nextAt:0,introUntil:bonus&&relationKind(base.bonusQuestion.format)?now+BONUS_INTRO_MS:0};}
  return {...s,decks,players,left:s.deadline-now,phase:players.every((p,i)=>p.index>=decks[i].length)?'finished':'play'};
 }
 function reducer(s,a){
@@ -55,11 +56,11 @@ function reducer(s,a){
  if(a.type==='tick')return s.phase==='play'?settle(s,a.now):s;
  if(a.type==='finish')return {...s,phase:'finished'};
  if(a.type==='pause'&&s.phase==='play'){const n=settle(s,a.now);return n.phase==='play'?{...n,phase:'paused',pausedAt:a.now}:n;}
- if(a.type==='resume'&&s.phase==='paused')return {...s,phase:'play',deadline:a.now+s.left,players:s.players.map(p=>p.feedback?{...p,nextAt:p.nextAt+a.now-s.pausedAt}:p)};
+ if(a.type==='resume'&&s.phase==='paused')return {...s,phase:'play',deadline:a.now+s.left,players:s.players.map(p=>p.feedback||p.introUntil?{...p,nextAt:p.feedback?p.nextAt+a.now-s.pausedAt:p.nextAt,introUntil:p.introUntil?p.introUntil+a.now-s.pausedAt:0}:p)};
  if(a.type!=='answer'||s.phase!=='play')return s;
  if(a.now>=s.deadline)return settle(s,a.now);
  const p=s.players[a.player],base=s.decks[a.player]?.[p?.index],q=p?.bonus?base?.bonusQuestion:base;
- if(!p||!q||p.feedback||q.id!==a.id||!q.options.includes(a.value))return s;
+ if(!p||!q||p.feedback||p.introUntil||q.id!==a.id||!q.options.includes(a.value))return s;
  const correct=q.answers.some(x=>normalize(x)===normalize(a.value));
  const streak=correct?p.streak+1:0,combo=comboAward(streak);const basePoints=correct?(q.bonus?BONUS_POINTS:LOCAL_POINTS):0;
  const players=s.players.map((v,i)=>i===a.player?{...v,correct:v.correct+Number(correct),score:v.score+basePoints+combo,bonusCorrect:v.bonusCorrect+Number(correct&&!!q.bonus),streak,bestStreak:Math.max(v.bestStreak,streak),comboPoints:v.comboPoints+combo,wrong:correct?v.wrong:[...v.wrong,{q,value:a.value}],feedback:{correct,value:a.value,combo,basePoints},nextAt:a.now+(correct?650:1050)}:v);
@@ -83,7 +84,7 @@ function Player({i,state,dispatch,style,character,play}){
  const [review,setReview]=useState(false);
  const winner=finished&&p.score>other.score,draw=finished&&p.score===other.score;
  useEffect(()=>{if(!finished)setReview(false);},[finished]);
- function answer(v){const now=performance.now();if(!q||p.feedback||state.phase!=='play'||now>=state.deadline||locked.current===q.id)return;locked.current=q.id;const right=q.answers.some(a=>normalize(a)===normalize(v));play(right?(comboAward(p.streak+1)?comboSound(p.streak+1):q.bonus?'combo':'correct'):'wrong');dispatch({type:'answer',player:i,id:q.id,value:v,now});}
+ function answer(v){const now=performance.now();if(!q||p.feedback||p.introUntil||state.phase!=='play'||now>=state.deadline||locked.current===q.id)return;locked.current=q.id;const right=q.answers.some(a=>normalize(a)===normalize(v));play(right?(comboAward(p.streak+1)?comboSound(p.streak+1):q.bonus?'combo':'correct'):'wrong');dispatch({type:'answer',player:i,id:q.id,value:v,now});}
  useEffect(()=>{locked.current=null;},[q?.id]);
  return <section className={'ftf-player ftf-p'+i+(finished?' ftf-finished':'')+(winner?' ftf-winner':'')} style={style} aria-label={'Player '+(i+1)}>
  {!finished&&<><header className="ftf-head"><div className="ftf-identity"><CharacterPortrait id={character}/><div><small>PLAYER {i+1}</small><strong>{battleCharacter(character)?.name}</strong></div></div><div className="ftf-tally"><small>POINTS</small><b key={p.score}>{p.score}</b></div><div className={'ftf-combo'+(p.feedback?.combo?' ftf-combo-hot':'')}><small>COMBO</small><b>{p.streak} <span>✦</span></b></div><div className={'ftf-time '+(state.left<=10000?'urgent':'')}><small>TIME LEFT</small><b className="ftf-clock">{clock(state.left)}</b></div></header></>}
@@ -95,13 +96,13 @@ function Player({i,state,dispatch,style,character,play}){
  <div className="ftf-final-score"><small>TOTAL SCORE</small><strong className="ftf-score">{p.score.toLocaleString()}<small> pt</small></strong></div>
  <div className="ftf-final-stats ftf-final-combo-stats"><div><b>{p.correct}</b><span>正解</span></div><div><b>{p.bonusCorrect}</b><span>ボーナス正解</span></div><div><b>{p.bestStreak}</b><span>最大COMBO</span></div><div><b>+{p.comboPoints}</b><span>コンボ得点</span></div><div><b>{p.wrong.length}</b><span>不正解</span></div></div>
  <button className="ftf-review-toggle" onClick={()=>setReview(true)}>間違えた単語を確認 →</button></>}
- </div>:!q?<div className="ftf-result"><h2>全問終了！</h2><p>相手の終了を待ちましょう。</p></div>:<>
+ </div>:!q?<div className="ftf-result"><h2>全問終了！</h2><p>相手の終了を待ちましょう。</p></div>:p.introUntil?<div key={'intro-'+q.id} className={'ftf-relation-intro ftf-intro-'+relationKind(q.format)} role="status"><div className="ftf-intro-rays" aria-hidden="true"/><div className="ftf-intro-content"><span className="ftf-intro-kicker">✦ BONUS CHALLENGE ✦</span><BattleRelationBadge format={q.format} large/><span className="ftf-intro-ready">次の問題にチャレンジ！</span></div></div>:<>
  <div key={q.id} className={'ftf-question '+(q.bonus?'ftf-bonus-question ftf-relation-'+relationKind(q.format)+' ':'')+(p.feedback?(p.feedback.correct?'is-correct':'is-wrong'):'')}><div className="ftf-question-top">{q.bonus&&relationKind(q.format)?<BattleRelationBadge format={q.format}/>:<><span>{q.bonus?'✦ BONUS QUIZ':('QUESTION '+String(p.index+1).padStart(2,'0'))}</span><span>{q.bonus?'+20 POINTS':q.format==='en-ja'?'EN → JP':'JP → EN'}</span></>}</div><div className="ftf-progress"><i style={{width:(state.left/state.duration*100)+'%'}}/></div>
  <div className="ftf-question-body"><div className="ftf-prompt"><small>{q.bonus?'✦ POINT UP CHANCE ✦':'◆ VOCABULARY CHALLENGE ◆'}</small>{q.bonus?<><p className="ftf-instruction">{q.format==='synonym'?'類義語 / SYNONYM':'対義語 / ANTONYM'}</p><h2 className="ftf-bonus-prompt">{q.prompt}</h2></>:<><p className="ftf-instruction">{q.format==='en-ja'?'この単語の意味は？':'意味に合う英単語は？'}</p><h2>{q.format==='en-ja'?q.word:q.meaning}</h2></>}{q.format==='en-ja'&&q.prompt.split('\n').length>2&&<p className="ftf-definition">{q.definition}</p>}</div>{q.image&&<Picture key={q.id} src={q.image}/>}</div>
  {p.feedback&&<div role="status" className={'ftf-feedback '+(p.feedback.correct?'good':'bad')+(p.feedback.combo?' ftf-combo-burst ftf-combo-tier-'+(p.streak>=10?10:p.streak>=5?5:3):'')}>
  {p.feedback.combo?<><small className="ftf-combo-kicker">✦ {comboTitle(p.streak)} ✦</small><strong className="ftf-combo-number">{p.streak} COMBO!</strong><span className="ftf-combo-points">+{p.feedback.basePoints+p.feedback.combo} pt</span><small>連続正解ボーナス +{p.feedback.combo} pt</small></>:<><strong>{p.feedback.correct?'✓ CORRECT!':'× 不正解'}</strong><span>{p.feedback.correct?(q.bonus?'BONUS! +20 pt':'正解！ +10 pt'):'正解：'+q.answers[0]}</span></>}
  {p.feedback.correct&&<div className="ftf-sparks" aria-hidden="true">{Array.from({length:p.feedback.combo?20:8},(_,k)=><i key={k} style={{'--angle':(k*(p.feedback.combo?18:45))+'deg'}}/>)}</div>}</div>}</div>
- <div className="ftf-options" key={'opts-'+q.id}>{options.map((v,j)=><button key={v} disabled={!!p.feedback||state.phase!=='play'} className={'ftf-choice ftf-choice-'+j+' '+(p.feedback?(normalize(v)===normalize(q.answers[0])?'good':v===p.feedback.value?'bad':'dim'):'')} onClick={()=>answer(v)}><span>{'ABCD'[j]}</span><b className={v.length>32?'very-long':v.length>17?'long':''}>{v}</b></button>)}</div></>}
+ <div className="ftf-options" key={'opts-'+q.id}>{options.map((v,j)=><button key={v} disabled={!!p.feedback||!!p.introUntil||state.phase!=='play'} className={'ftf-choice ftf-choice-'+j+' '+(p.feedback?(normalize(v)===normalize(q.answers[0])?'good':v===p.feedback.value?'bad':'dim'):'')} onClick={()=>answer(v)}><span>{'ABCD'[j]}</span><b className={v.length>32?'very-long':v.length>17?'long':''}>{v}</b></button>)}</div></>}
  </section>;
 }
 export default function FaceToFaceBattle({records,onClose,sound=true}){
