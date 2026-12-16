@@ -4,10 +4,10 @@ import './BattleRelationBadge.css';
 export const relationKind=format=>format==='synonym'?'synonym':format==='antonym'?'antonym':null;
 export const relationCue=format=>format==='synonym'?'synonymBonus':format==='antonym'?'antonymBonus':null;
 
-export default function BattleRelationBadge({format,points=20}){
+export default function BattleRelationBadge({format,points=20,large=false}){
  const kind=relationKind(format);if(!kind)return null;
  const same=kind==='synonym';
- return <span className={'brb brb-'+kind}>
+ return <span className={'brb brb-'+kind+(large?' brb-large':'')}>
   <svg className="brb-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
    <circle cx="32" cy="32" r="29" fill="currentColor" fillOpacity=".12" stroke="currentColor" strokeWidth="1.5"/>
    <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" strokeOpacity=".4" strokeDasharray="2 4"/>
