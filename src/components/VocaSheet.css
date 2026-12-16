@@ -456,3 +456,12 @@ button.rs-example-thumb:focus-visible{outline:2px solid #577847;outline-offset:2
 .vs-smart-exam{grid-template-columns:repeat(4,minmax(0,1fr))}.vs-smart-exam button{min-height:88px;padding:8px 4px;gap:3px}.vs-smart-exam button i{font-size:25px}.vs-smart-exam button strong{font-size:clamp(12px,1.6vw,18px)}@media(max-width:700px){.vs-smart-exam{grid-template-columns:repeat(2,minmax(0,1fr))}.vs-smart-exam button{min-height:75px}.vs-smart-exam button strong{font-size:15px}}
 
 .vs-detail-example-image{flex:none;align-self:start;width:clamp(45px,14vw,80px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+
+/* Match the concept and sentence illustrations: square, rounded, edge-to-edge. */
+.rs-book-workspace .rs-book-right.rs-has-example-visual{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(8px,1.2vw,16px)}
+.rs-book-workspace .rs-book-right.rs-has-example-visual>.rs-example-thumb{width:clamp(58px,min(8vw,12svh),112px);height:auto;aspect-ratio:1;padding:0;border-radius:10px;align-self:center;justify-self:end;box-shadow:0 3px 8px #59401c22}
+.rs-book-workspace .rs-book-right.rs-has-example-visual>.rs-example-thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.rs-book-workspace .rs-book-concept.vs-gallery-other{position:relative;padding:0;overflow:hidden}
+.rs-book-workspace .rs-book-concept.vs-gallery-other img{width:100%;height:100%;object-fit:cover;display:block}
+.vs-other-sense-label{position:absolute;bottom:3px;left:3px;right:3px;padding:3px 2px;border-radius:5px;background:#fff8e9ed;color:#58432d;font-size:9px;font-weight:750;text-align:center}
+@media(max-width:700px){.vs-pocket .rs-book-right.rs-has-example-visual>.rs-example-thumb{width:clamp(58px,18vw,96px)}}
