@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sha256,installLibrary,loadLibraryManifest,libraryOrigin} from '../src/lib/libraryInstaller.js';
+import {sha256,installLibrary,loadLibraryManifest,loadLibraryRelease,libraryOrigin} from '../src/lib/libraryInstaller.js';
 const b=s=>new TextEncoder().encode(s);
 async function fixture(){
   const bodies=[b('one'),b('two')],packs={},files={},responses={};
@@ -43,4 +43,20 @@ test('repair only downloads invalid existing packs instead of trusting key prese
  await installLibrary({...opts,verifyExisting:true});
  assert.deepEqual(f.requested,[keys[1]]);
  assert.equal(await sha256(f.saved.get(keys[1])),f.manifest.packs[keys[1]].sha256);
+});
+
+test('mutable release bypasses browser cache; immutable manifests and media reuse it; repair reloads missing packs',async()=>{
+ const f=await fixture(),origin='https://assets.example.com',requests=[];
+ f.responses['release.json']=b(JSON.stringify({schema:1,version:f.manifest.version}));
+ f.responses['manifests/'+f.manifest.version+'.json']=f.responses['manifest.json'];
+ const fetcher=async(url,opts)=>{requests.push({key:url.slice(origin.length+1),cache:opts.cache,credentials:opts.credentials});return f.fetcher(url);};
+ const release=await loadLibraryRelease(origin,{fetcher});
+ const manifest=await loadLibraryManifest(origin,{version:release.version,fetcher});
+ await installLibrary({origin,store:f.store,manifest,fetcher,storage:null});
+ assert.deepEqual(requests.map(r=>r.cache),['no-store','default','default','default']);
+ assert.ok(requests.every(r=>r.credentials==='omit'));
+ const key=Object.keys(manifest.packs)[0];f.saved.delete(key);
+ requests.length=0;
+ await installLibrary({origin,store:f.store,manifest,fetcher,storage:null,verifyExisting:true});
+ assert.deepEqual(requests.map(r=>[r.key,r.cache]),[[key,'reload']]);
 });

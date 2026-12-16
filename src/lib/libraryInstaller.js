@@ -15,9 +15,9 @@ export async function sha256(bytes){
   return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function cancelled(signal){if(signal?.aborted)throw signal.reason||new DOMException('Aborted','AbortError');}
-async function boundedFetch(url,{limit,expected,signal,fetcher=fetch,onBytes=()=>{}}){
+async function boundedFetch(url,{limit,expected,signal,fetcher=fetch,onBytes=()=>{},cache='no-store'}){
   cancelled(signal);
-  const response=await fetcher(url,{signal,credentials:'omit',redirect:'error',cache:'no-store'});
+  const response=await fetcher(url,{signal,credentials:'omit',redirect:'error',cache});
   if(!response.ok)throw Error('教材配信エラー ('+response.status+')');
   if(!response.body)throw Error('ストリーム取得に対応していません。');
   const reader=response.body.getReader();
@@ -35,7 +35,7 @@ async function boundedFetch(url,{limit,expected,signal,fetcher=fetch,onBytes=()=
   return joined;
 }
 export async function loadLibraryRelease(origin,opts={}){
-  const bytes=await boundedFetch(origin+'/release.json',{...opts,limit:4096});
+  const bytes=await boundedFetch(origin+'/release.json',{...opts,limit:4096,cache:'no-store'});
   const r=JSON.parse(new TextDecoder().decode(bytes));
   if(r?.schema!==1||typeof r.version!=='string'||!(/^[a-f0-9]{64}$/).test(r.version))throw Error('教材バージョン情報が不正です。');
   return {schema:1,version:r.version};
@@ -44,7 +44,7 @@ export async function loadLibraryManifest(origin,opts={}){
   const wanted=opts.version;
   if(wanted&&!(/^[a-f0-9]{64}$/).test(wanted))throw Error('Invalid release version');
   const path=wanted?'/manifests/'+wanted+'.json':'/manifest.json';
-  const bytes=await boundedFetch(origin+path,{...opts,limit:MANIFEST_LIMIT});
+  const bytes=await boundedFetch(origin+path,{...opts,limit:MANIFEST_LIMIT,cache:wanted?'default':'no-store'});
   const m=validateLibraryManifest(JSON.parse(new TextDecoder().decode(bytes)));
   const {version,...payload}=m;
   if(wanted&&wanted!==version)throw Error('教材バージョンが一致しません。');
@@ -75,7 +75,7 @@ export async function installLibrary({origin,store,manifest,signal,fetcher=fetch
   onProgress({saved,total:plan.total,received:0,completed,count:plan.count,needed:plan.needed});
   for(const [key,p] of plan.missing){
     cancelled(signal);
-    const bytes=await boundedFetch(origin+'/'+key,{limit:p.bytes,expected:p.bytes,signal,fetcher,
+    const bytes=await boundedFetch(origin+'/'+key,{limit:p.bytes,expected:p.bytes,signal,fetcher,cache:verifyExisting?'reload':'default',
       onBytes:received=>onProgress({saved,total:plan.total,received,completed,count:plan.count,needed:plan.needed})});
     if(await sha256(bytes)!==p.sha256)throw Error('教材の整合性エラー。再試行してください。');
     for(const f of byPack.get(key).values()){

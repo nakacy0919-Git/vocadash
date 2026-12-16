@@ -50,7 +50,7 @@ export default {
     headers.set('ETag', object.httpEtag);
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Cache-Control', key === 'release.json'
-      ? 'public, max-age=60, must-revalidate'
+      ? 'no-store, max-age=0'
       : 'public, max-age=31536000, immutable');
     return new Response(request.method === 'HEAD' ? null : object.body, { headers });
   },
