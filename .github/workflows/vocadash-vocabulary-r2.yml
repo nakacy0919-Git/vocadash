@@ -1,0 +1,48 @@
+name: VocaDash vocabulary R2 publication
+on:
+  push:
+    branches:
+      - feat/teacher-word-list-battle
+    paths:
+      - docs/r2-vocabulary-pack-approval.json
+permissions:
+  contents: read
+concurrency:
+  group: vocadash-vocabulary-r2
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test and review exact pack (no secrets)
+        run: |
+          node --test tools/vocabulary-pack.test.mjs tools/vocabulary-r2-publish.test.mjs
+          echo '## Public vocabulary pack — verify before approval' >> "$GITHUB_STEP_SUMMARY"
+          node tools/vocabulary-r2-publish.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Only this immutable object will be created. No DNS, existing media, release pointers or deployments change.' >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: vocadash-r2-pilot
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Publish one exact content-addressed object
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+          test -n "$R2_ACCOUNT_ID"
+          node tools/vocabulary-r2-publish.mjs --publish
+      - name: Verify independent custom domain and application CORS
+        run: node tools/vocabulary-r2-publish.mjs --verify-public

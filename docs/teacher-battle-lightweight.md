@@ -34,3 +34,15 @@ Test the exact URL, CORS, uncompressed byte length and SHA-256 before adding
 The runtime accepts only that origin and falls back to the application's
 versioned local JSON if remote delivery fails. Same-origin delivery is the
 default; no Cloudflare configuration or production deployment is made by this PR.
+
+## Protected publication workflow
+`vocadash-vocabulary-r2.yml` prepares and tests the exact hash recorded in
+`docs/r2-vocabulary-pack-approval.json` without credentials. The publish job
+reuses the existing `vocadash-r2-pilot` environment and its R2 access keys.
+Approve the environment only after reviewing the exact public data and free-tier
+storage usage. The job adds the object only if absent; existing objects must
+match the exact hash. It then verifies the stored object and separately checks
+the custom hostname with the application Origin header. If custom hostname
+verification fails, the object may still be successfully stored in R2; do not
+enable the remote origin in Vercel until the hostname and CORS checks pass.
+The workflow never modifies DNS, bucket policies, release pointers or deployments.
