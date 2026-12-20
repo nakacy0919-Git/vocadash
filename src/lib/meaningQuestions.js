@@ -2,13 +2,13 @@ import {normalize,shuffle,validateQuestion} from './quiz/engine.js';
 import {bookPos} from './vocaSheet.js';
 // Use actual registered words as distractors. Exclude alternative senses of the
 // target, shared Japanese gloss fragments and listed synonyms/antonyms.
-const glossParts=s=>normalize(s).split(/[、,;；・／/。()（）]+/).map(v=>v.replace(/[〜～…~]/g,'').trim()).filter(v=>v.length>=2);
+const glossParts=(s,allowSingle=false)=>normalize(s).split(/[、,;；・／/。()（）]+/).map(v=>v.replace(/[〜～…~]/g,'').trim()).filter(v=>v.length>=2||(allowSingle&&/^[\p{Script=Han}]$/u.test(v)));
 const overlap=(a,b)=>a.some(x=>b.some(y=>x===y||(x.length>=3&&y.length>=3&&(x.includes(y)||y.includes(x)))));
 const related=x=>(Array.isArray(x)?x:String(x||'').split(/[;,；、]/)).map(v=>normalize(typeof v==='string'?v:v?.word||v?.headword||v?.term)).filter(Boolean);
 const valid=r=>r.senseId&&r.wordId&&r.headword&&r.meaningJa&&!/[/…]|\.\./.test(r.headword)&&r.headword.length<=65&&r.meaningJa.length<=90;
-export function meaningQuestions(targets,records,{random=Math.random}={}){
+export function meaningQuestions(targets,records,{random=Math.random,allowSingle=false}={}){
  const all=new Map(),groups=new Map();
- for(const r of records){if(!valid(r))continue;const key=normalize(r.headword),pos=bookPos(r.partOfSpeech).kind;let entry=all.get(key);if(!entry){entry={key,word:r.headword,senses:[],glosses:[]};all.set(key,entry);}entry.senses.push(r);entry.glosses.push(...glossParts(r.meaningJa));
+ for(const r of records){if(!valid(r))continue;const key=normalize(r.headword),pos=bookPos(r.partOfSpeech).kind;let entry=all.get(key);if(!entry){entry={key,word:r.headword,senses:[],glosses:[]};all.set(key,entry);}entry.senses.push(r);entry.glosses.push(...glossParts(r.meaningJa,allowSingle));
   if(!groups.has(pos))groups.set(pos,new Map());groups.get(pos).set(key,entry);
  }
  const fallback=[...all.values()],pools=new Map([...groups].map(([k,v])=>[k,[...v.values()]])),out=[];
@@ -20,8 +20,8 @@ export function meaningQuestions(targets,records,{random=Math.random}={}){
    const start=Math.floor(random()*pool.length);
    for(let i=0;i<Math.min(180,pool.length)&&chosen.length<3;i++){
     const e=pool[(start+i)%pool.length];if(seen.has(e.key)||overlap(parts,e.glosses))continue;
-    const sense=e.senses.find(s=>bookPos(s.partOfSpeech).kind===pos)||e.senses[0],g=glossParts(sense.meaningJa);
-    if(!g.length||chosen.some(x=>overlap(g,glossParts(x.meaningJa))))continue;
+    const sense=e.senses.find(s=>bookPos(s.partOfSpeech).kind===pos)||e.senses[0],g=glossParts(sense.meaningJa,allowSingle);
+    if(!g.length||chosen.some(x=>overlap(g,glossParts(x.meaningJa,allowSingle))))continue;
     seen.add(e.key);chosen.push(sense);
    }
    if(chosen.length===3)break;

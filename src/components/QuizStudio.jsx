@@ -14,7 +14,7 @@ const KEY='vocadash-quiz-attempts-v1';
 function saveAttempt(attempt){
   try {const old=JSON.parse(localStorage.getItem(KEY)||'[]');localStorage.setItem(KEY,JSON.stringify([...(Array.isArray(old)?old:[]),attempt].slice(-2000)));return true;}catch{return false;}
 }
-export default function QuizStudio({onClose,onAttempt,onFeedback,sound=true,initialWord='',initialLevel='B1',preset={}}){
+export default function QuizStudio({onClose,onAttempt,onFeedback,sound=true,initialWord='',initialLevel='B1',preset={},loadCourseIndex}){
   const [records,setRecords]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[format,setFormat]=useState('mixed'),[word,setWord]=useState(initialWord),[level,setLevel]=useState(initialWord?'all':preset.level||initialLevel),[queue,setQueue]=useState([]),[cursor,setCursor]=useState(0),[answer,setAnswer]=useState(''),[picked,setPicked]=useState([]),[result,setResult]=useState(null),[plays,setPlays]=useState(0),[sessionRows,setSessionRows]=useState([]),[memoryResult,setMemoryResult]=useState(null),[notice,setNotice]=useState('');
   const [section,setSection]=useState(preset.mode==='battle'?'battle':'solo'),[topic,setTopic]=useState('all'),[pos,setPos]=useState('all'),[limit,setLimit]=useState(20),[chooseCategory,setChooseCategory]=useState(preset.section||null);
   const [setupStep,setSetupStep]=useState(0),[quizImageFailed,setQuizImageFailed]=useState(false);
@@ -58,7 +58,7 @@ export default function QuizStudio({onClose,onAttempt,onFeedback,sound=true,init
     if(!attempt.correct && queue.length<limit+6){setQueue(prev=>{const next=[...prev];const other=bank.questions.find(x=>x.senseId===q.senseId && x.format!==q.format)||q;next.splice(Math.min(next.length,cursor+4),0,other);return next;});}
   }
   function speak(){if(!q||result)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.audioText);u.lang='en-US';u.rate=.85;u.onerror=()=>setNotice('音声を再生できません。この問題をスキップできます。');window.speechSynthesis.speak(u);setPlays(n=>n+1);}
-  if(section==='battle'&&!loading&&!error)return <VocaBattle records={records} sound={sound} onClose={()=>{if(preset.mode==='battle')onClose();else setSection('solo');}} onFeedback={onFeedback}/>;
+  if(section==='battle'&&!loading&&!error)return <VocaBattle loadCourseIndex={loadCourseIndex} records={records} sound={sound} onClose={()=>{if(preset.mode==='battle')onClose();else setSection('solo');}} onFeedback={onFeedback}/>;
   return <section className={'qs-studio qs-premium'+(queue.length?' qs-playing':'')} aria-label="多角度語彙クイズ">
     <header><div><small>VOCADASH / VOCABULARY CHALLENGE</small><h1>語彙クイズ <span>✦</span></h1><p>知っている単語を、使える単語に。</p></div><button className="qs-home" onClick={onClose}>⌂ ホームへ</button></header>
     {loading?<p role="status">オリジナル教材を読み込み中…</p>:error?<p role="alert">{error}</p>:<>
