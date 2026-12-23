@@ -257,3 +257,37 @@ test('highlighting finds the inserted answer from every normalized cloze example
     }
   }
 });
+
+test('reading accepts equivalent number and AM/PM transcript formats in either direction',()=>{
+ for(const [target,spoken] of [
+  ['I get up at nine a.m.','I get up at 9 AM'],
+  ['I get up at 9:00 a.m.','I get up at nine AM'],
+  ['See you at nine thirty p.m.','See you at 9:30PM'],
+  ['Meet me at nine oh five a.m.','Meet me at 9:05 A M'],
+  ['I have twenty-five books.','I have 25 books'],
+  ['There are one thousand two hundred people.','There are 1,200 people'],
+  ['It is three point five.','It is 3.5'],
+  ['I have nine cats.','I have ９ cats'],
+ ]){
+  for(const [a,b] of [[target,spoken],[spoken,target]]){
+   const result=scoreReading(a,b);
+   assert.equal(result.percent,100,a+' / '+b);
+   assert.equal(result.editDistance,0);
+   assert.ok(result.wordMatches.every(w=>w.matched));
+  }
+ }
+});
+test('reading still penalizes wrong numbers, wrong time periods and extra words',()=>{
+ for(const [target,spoken] of [
+  ['I get up at nine a.m.','I get up at 8 AM'],
+  ['I get up at nine a.m.','I get up at 9 PM'],
+  ['I get up at nine thirty a.m.','I get up at 9:35 AM'],
+  ['I have twenty-five books','I have 26 books'],
+  ['It is three point five','It is 3.6'],
+  ['I have nine cats','I have 9 cats today'],
+ ])assert.ok(scoreReading(target,spoken).percent<100,target+' / '+spoken);
+ const partial=scoreReading('I have 25 books','I have 26 books');
+ assert.ok(partial.missedWords.includes('25'));
+ assert.ok(partial.extraWords.includes('26'));
+ assert.equal(scoreReading('I am happy','I AM happy').percent,100);
+});
