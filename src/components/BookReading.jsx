@@ -6,7 +6,7 @@ import {targetParts} from '../lib/redSheet.js';
 import './BookReading.css';
 import {createPowerOnMissionSpeech,readMicStyle,saveMicStyle} from '../lib/powerOnMissionSpeech.js';
 import {playModelSpeech,cancelModelSpeech} from '../lib/modelSpeech.js';
-import {EXAM_READING_GOAL,examReadingPassed} from '../lib/examReading.js';
+import {EXAM_READING_GOAL,examReadingPassed,examReadingCanAdvance} from '../lib/examReading.js';
 
 function ReadingIcon({name}){
  const shapes={
@@ -99,7 +99,7 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
     setTranscript(t);setResult(value);
     const saved=saveHistory(entry.key,value.percent,1,1);setHistory(saved.history);if(saved.saved)courseCallbacks.current.onSaved?.();
     const pass=examReadingPassed(value);
-    setStatus((pass?'Excellent! 合格！ 次の例文へ進めます。':'目標90%。一致しなかった語を確認して、もう一度音読しましょう。')+(saved.saved?'':' 履歴を保存できませんでした。'));
+    setStatus((pass?'Excellent! 合格！ 次の例文へ進めます。':'目標90%。もう一度練習するか、次の例文へ進めます。')+(saved.saved?'':' 履歴を保存できませんでした。'));
     if(pass){setCelebrate(true);chime(courseCallbacks.current.sound,value.percent);clearTimeout(timer.current);timer.current=setTimeout(()=>setCelebrate(false),1800);}
    }});
   controller.current=ctrl;
@@ -167,7 +167,7 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
  function advance(){if(session.current||!nextEntry)return;const next=onNext?.();if(next){setHistory(readBookHistory(next.key));setShowHistory(false);start(next);}}
 
  const busy=phase!=='idle';
- const coursePassed=course&&examReadingPassed(result);
+ const courseCanAdvance=course&&examReadingCanAdvance(result);
  const visual=exampleVisual(entry.w.word,entry.ex.en);
  const content=<section className={'br-modal'+(course?' br-course-modal':'')}>
    <header className="br-header"><div className="br-header-brand"><small>{course?'VOCADASH / EXAM LIBRARY':'VOCADASH / LIBRARY EDITION'}</small><b>例文音読トレーニング</b></div><div className="br-header-actions"><button type="button" className="br-icon-button" title="練習レベル設定" aria-label="練習レベル設定" disabled={busy} aria-expanded={showSettings} onClick={()=>{setShowHistory(false);setShowSettings(v=>!v);}}><ReadingIcon name="settings"/></button><button type="button" className="br-icon-button" title="学習履歴" aria-label="学習履歴" aria-expanded={showHistory} onClick={()=>{setShowSettings(false);setShowHistory(v=>!v);}}><ReadingIcon name="history"/></button>{!course&&<button ref={closeButton} type="button" className="br-close br-icon-button" onClick={()=>{release();onStopAudio?.();onClose();}} title="閉じる" aria-label="閉じる"><ReadingIcon name="close"/></button>}</div></header>
@@ -185,7 +185,7 @@ export default function BookReading({entry,sound,onStopAudio,onModel,onClose,nex
     <p className="br-status" role="status">{status}</p>
 
    </div>
-   <footer className="br-footer"><button type="button" className={'br-start'+(course&&busy?' br-course-live':'')} disabled={phase==='stopping'||(course&&(phase==='starting'||model))} onClick={course?courseMic:busy?stop:()=>start()}><ReadingIcon name={busy?'stop':result?'retry':'mic'}/><span>{phase==='starting'?'マイク準備中…':phase==='stopping'?'判定中…':busy?'終了・判定':result?'もう一度':'音読開始'}</span></button><button type="button" className="br-next" disabled={course?(busy||model||!coursePassed):busy||!nextEntry} onClick={course?()=>{if(courseAdvance.current||!coursePassed||busy||model)return;courseAdvance.current=true;onCourseNext?.(result);}:advance}><span>{course?(courseLast?'ステージ完了':'次の例文へ'):'次の例文'}</span><ReadingIcon name="next"/></button></footer>
+   <footer className="br-footer"><button type="button" className={'br-start'+(course&&busy?' br-course-live':'')} disabled={phase==='stopping'||(course&&(phase==='starting'||model))} onClick={course?courseMic:busy?stop:()=>start()}><ReadingIcon name={busy?'stop':result?'retry':'mic'}/><span>{phase==='starting'?'マイク準備中…':phase==='stopping'?'判定中…':busy?'終了・判定':result?'もう一度':'音読開始'}</span></button><button type="button" className="br-next" disabled={course?(busy||model||!courseCanAdvance):busy||!nextEntry} onClick={course?()=>{if(courseAdvance.current||!courseCanAdvance||busy||model)return;courseAdvance.current=true;onCourseNext?.(result);}:advance}><span>{course?(courseLast?'ステージ完了':'次の例文へ'):'次の例文'}</span><ReadingIcon name="next"/></button></footer>
    <div className="br-note">Accuracyは音声認識結果と例文の語順の一致率です。発音の質そのものではありません。履歴はこのブラウザーに保存されます。</div>
   </section>;
  if(course)return content;

@@ -1,6 +1,32 @@
 // Mirrors Copeak's ordered word-agreement scoring principle.
 // Accuracy measures recognized words in order, not pronunciation or prosody.
-const WORD = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+// Keep dotted time abbreviations, numeric times, and grouped/decimal numbers
+// together so the original transcript is still available for highlighting.
+const WORD = /[ap](?:\.\s*|\s+)m\.?(?![\p{L}\p{N}])|\d{1,2}:[0-5]\d(?=[ap]\.?\s*m\.?\b|[^\p{L}\p{N}]|$)|(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?=[ap]\.?\s*m\.?\b|[^\p{L}\p{N}]|$)|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+const SMALL = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS = ['', '', 'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function cardinal(n) {
+  if(n<20)return [SMALL[n]];
+  if(n<100)return [TENS[Math.floor(n/10)],...(n%10?cardinal(n%10):[])];
+  if(n<1000)return [...cardinal(Math.floor(n/100)),'hundred',...(n%100?cardinal(n%100):[])];
+  return [...cardinal(Math.floor(n/1000)),'thousand',...(n%1000?cardinal(n%1000):[])];
+}
+function agreementTokens(word) {
+  if(/^[ap](?:\.\s*|\s+)m\.?$/.test(word))return [word[0]+'m'];
+  if(/^\d{1,2}:[0-5]\d$/.test(word)){
+    const [hour,minute]=word.split(':').map(Number);
+    if(hour<=23)return [...cardinal(hour),...(minute===0?[]:minute<10?['oh',SMALL[minute]]:cardinal(minute))];
+  }
+  const number=word.replace(/,/g,'');
+  if(/^\d+(?:\.\d+)?$/.test(number)){
+    const [whole,fraction]=number.split('.');
+    if(whole.length<=6&&(fraction===undefined||fraction.length<=12)){
+      const parts=whole.length>1&&whole.startsWith('0')?[...whole].map(d=>SMALL[Number(d)]):cardinal(Number(whole));
+      return fraction===undefined?parts:[...parts,'point',...[...fraction].map(d=>SMALL[Number(d)])];
+    }
+  }
+  return (EXPAND[word] || word).split(' ');
+}
 const EXPAND = {
   "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
   "he's":"he is","she's":"she is","it's":"it is","that's":"that is",
@@ -31,7 +57,7 @@ export function readingWords(input) {
   const original = Array.from(clean.matchAll(WORD),m=>m[0]).slice(0,160);
   const tokens=[],indices=[];
   original.forEach((word,index)=>{
-    for(const part of (EXPAND[word] || word).split(' ')) {
+    for(const part of agreementTokens(word)) {
       tokens.push(part);indices.push(index);
     }
   });
@@ -61,14 +87,12 @@ export function scoreReading(targetText, transcript) {
       );
     }
   }
-  const matchedTarget = new Set(), matchedSpoken = new Set();
-  const exactTargetTokens=new Set();
+  const exactTargetTokens=new Set(),exactSpokenTokens=new Set();
   let i=m, j=n, insertions=0, deletions=0, substitutions=0;
   while (i>0 || j>0) {
     if (i>0 && j>0 && A[i-1] === B[j-1] && dp[i][j] === dp[i-1][j-1]) {
-      matchedTarget.add(target.indices[i-1]);
       exactTargetTokens.add(i-1);
-      matchedSpoken.add(spoken.indices[j-1]);
+      exactSpokenTokens.add(j-1);
       i--; j--;
     } else if (i>0 && j>0 && dp[i][j] === dp[i-1][j-1]+1) {
       substitutions++; i--; j--;
@@ -82,14 +106,15 @@ export function scoreReading(targetText, transcript) {
   const denominator=Math.max(m,n);
   const percent=denominator ? Math.max(0,Math.round(100*(1-distance/denominator))) : 0;
   const matchedTokenCount = Math.max(0, m - deletions - substitutions);
+  const allMatched=(parsed,exact,index)=>parsed.indices.every((idx,tokenIndex)=>idx!==index||exact.has(tokenIndex));
   return {
     percent,passed:m>0&&n>0&&percent>=READING_PASS_PERCENT,
     matchCount:matchedTokenCount,targetCount:m,
     transcript:String(transcript||''),
-    wordMatches:spoken.original.map((value,k)=>({value,matched:matchedSpoken.has(k)})),
-    targetWordMatches:target.original.map((value,k)=>({value,matched:target.indices.every((idx,tokenIndex)=>idx!==k||exactTargetTokens.has(tokenIndex))})),
-    missedWords:target.original.filter((value,k)=>!matchedTarget.has(k)),
-    extraWords:spoken.original.filter((value,k)=>!matchedSpoken.has(k)),
+    wordMatches:spoken.original.map((value,k)=>({value,matched:allMatched(spoken,exactSpokenTokens,k)})),
+    targetWordMatches:target.original.map((value,k)=>({value,matched:allMatched(target,exactTargetTokens,k)})),
+    missedWords:target.original.filter((value,k)=>!allMatched(target,exactTargetTokens,k)),
+    extraWords:spoken.original.filter((value,k)=>!allMatched(spoken,exactSpokenTokens,k)),
     recognizedCount:n,editDistance:distance,insertions,deletions,substitutions
   };
 }
