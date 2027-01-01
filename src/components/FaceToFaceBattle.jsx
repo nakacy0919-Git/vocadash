@@ -10,6 +10,8 @@ import {shuffle,normalize} from '../lib/quiz/engine.js';
 import {assetImage,CATALOG,normalizeWords,sourcePath} from '../lib/learning.js';
 import {bookPos,BOOK_TOPICS,bookTopicMatches,BOOK_EXAMS,BOOK_SCHOOLS,bookWords,bookFilter,bookWithElementary} from '../lib/vocaSheet.js';
 import './FaceToFaceBattle.css';
+import {FaceReview,WaitingPuzzle} from './FaceToFacePostBattle.jsx';
+import {emptyPostBattle,isPerfectPlayer,canPlayPuzzle,reducePostBattle} from '../lib/faceToFaceReview.js';
 import {unlockBattleAudio,battleSound} from '../lib/battleSound.js';
 import {BATTLE_CHARACTERS,CHARACTER_FILTERS,battleCharacter} from '../lib/battleCharacters.js';
 import {CharacterPortrait} from './BattleCharacterPicker.jsx';
@@ -37,7 +39,7 @@ function SetupChoices({title,options,value,onSelect,notes={}}){
 }
 
 const BONUS_INTRO_MS=900;
-const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,introUntil:0,recent:[],streak:0,bestStreak:0,comboPoints:0,wrong:[],feedback:null,nextAt:0});
+const emptyPlayer=()=>({index:0,correct:0,score:0,bonusCorrect:0,bonus:false,introUntil:0,recent:[],streak:0,bestStreak:0,comboPoints:0,wrong:[],feedback:null,nextAt:0,post:emptyPostBattle()});
 const initial={phase:'setup',decks:[[],[]],players:[emptyPlayer(),emptyPlayer()],deadline:0,left:0};
 function settle(s,now){
  if(s.phase!=='play')return s;
@@ -51,6 +53,7 @@ function settle(s,now){
  return {...s,decks,players,left:s.deadline-now,phase:players.every((p,i)=>p.index>=decks[i].length)?'finished':'play'};
 }
 function reducer(s,a){
+ if(a.type.startsWith('post-')){if(s.phase!=='finished')return s;const players=reducePostBattle(s.players,a);return players===s.players?s:{...s,players};}
  if(a.type==='start')return {...initial,phase:'play',decks:a.decks,players:[emptyPlayer(),emptyPlayer()],deadline:a.now+a.duration,left:a.duration,duration:a.duration};
  if(a.type==='reset')return {...initial,players:[emptyPlayer(),emptyPlayer()]};
  if(a.type==='tick')return s.phase==='play'?settle(s,a.now):s;
@@ -78,24 +81,24 @@ function makeDeck(records,pool,format,schoolMaterial=false){
 const clock=ms=>{const n=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
 function Picture({src}){const [failed,setFailed]=useState(false);return src&&!failed?<img className="ftf-image" alt="単語の参考画像" src={src} draggable={false} onError={()=>setFailed(true)}/>:null;}
 function Player({i,state,dispatch,style,character,play}){
- const p=state.players[i],base=state.decks[i][p.index],q=p.bonus?base?.bonusQuestion:base,finished=state.phase==='finished',other=state.players[1-i],win=p.score===other.score?'引き分け':p.score>other.score?'WIN!':'おつかれさま！';
+ const p=state.players[i],base=state.decks[i][p.index],q=p.bonus?base?.bonusQuestion:base,finished=state.phase==='finished',other=state.players[1-i];
  const locked=useRef(null);
  const options=q?q.options:[];
- const [review,setReview]=useState(false);
+ const postView=p.post.view;
+ const sendPost=(type,extra={})=>dispatch({type,player:i,...extra});
  const winner=finished&&p.score>other.score,draw=finished&&p.score===other.score;
- useEffect(()=>{if(!finished)setReview(false);},[finished]);
  function answer(v){const now=performance.now();if(!q||p.feedback||p.introUntil||state.phase!=='play'||now>=state.deadline||locked.current===q.id)return;locked.current=q.id;const right=q.answers.some(a=>normalize(a)===normalize(v));play(right?(comboAward(p.streak+1)?comboSound(p.streak+1):q.bonus?'combo':'correct'):'wrong');dispatch({type:'answer',player:i,id:q.id,value:v,now});}
  useEffect(()=>{locked.current=null;},[q?.id]);
  return <section className={'ftf-player ftf-p'+i+(finished?' ftf-finished':'')+(winner?' ftf-winner':'')} style={style} aria-label={'Player '+(i+1)}>
  {!finished&&<><header className="ftf-head"><div className="ftf-identity"><CharacterPortrait id={character}/><div><small>PLAYER {i+1}</small><strong>{battleCharacter(character)?.name}</strong></div></div><div className="ftf-tally"><small>POINTS</small><b key={p.score}>{p.score}</b></div><div className={'ftf-combo'+(p.feedback?.combo?' ftf-combo-hot':'')}><small>COMBO</small><b>{p.streak} <span>✦</span></b></div><div className={'ftf-time '+(state.left<=10000?'urgent':'')}><small>TIME LEFT</small><b className="ftf-clock">{clock(state.left)}</b></div></header></>}
  {finished?<div className={'ftf-result ftf-final-card'+(winner?' is-winner':draw?' is-draw':'')}>
- {winner&&<div className="ftf-victory-confetti" aria-hidden="true">{Array.from({length:26},(_,j)=><i key={j} style={{'--x':(j*37%100)+'%','--delay':(j%7*.10)+'s','--spin':(j%2?1:-1)*360+'deg','--color':['#e9b944','#80b96f','#f2d77e','#8bc9dd','#dba1cf'][j%5]}}/>)}</div>}
+ {winner&&postView==='score'&&<div className="ftf-victory-confetti" aria-hidden="true">{Array.from({length:26},(_,j)=><i key={j} style={{'--x':(j*37%100)+'%','--delay':(j%7*.10)+'s','--spin':(j%2?1:-1)*360+'deg','--color':['#e9b944','#80b96f','#f2d77e','#8bc9dd','#dba1cf'][j%5]}}/>)}</div>}
  <div className="ftf-final-top"><span>PLAYER {i+1} · {battleCharacter(character)?.name}</span><span>FINAL RESULT</span></div>
- {review?<div className="ftf-final-review"><button className="ftf-review-toggle" onClick={()=>setReview(false)}>← スコアに戻る</button><div className="ftf-review"><h3>間違えた単語</h3>{p.wrong.length?p.wrong.map(({q,value},j)=><div key={j}><b>{q.word}</b> {q.meaning}<small>正解：{q.answers[0]} ／ 選択：{value}</small></div>):<p>間違えた単語はありません。</p>}</div></div>:<>
+ {postView==='review'?<FaceReview player={p} send={sendPost} play={play}/>:postView==='puzzle'?<WaitingPuzzle send={sendPost} perfect={isPerfectPlayer(p)}/>:<>
  <div className="ftf-final-hero">{winner&&<div className="ftf-victory-crown" aria-hidden="true"><svg viewBox="0 0 80 50"><path d="M7 12 24 28 40 5 56 28 73 12 65 43H15Z" fill="#f7cf62" stroke="#ad7820" strokeWidth="2.5"/><path d="M16 37h48" stroke="#fff0ab" strokeWidth="3"/><circle cx="7" cy="10" r="4" fill="#e7af36"/><circle cx="40" cy="5" r="4" fill="#e7af36"/><circle cx="73" cy="10" r="4" fill="#e7af36"/></svg></div>}<CharacterPortrait id={character} className="ftf-result-portrait"/><h2>{winner?'VICTORY!':draw?'DRAW!':'GOOD GAME!'}</h2><span className="ftf-final-caption">{winner?'勝利おめでとう！':draw?'引き分け！':'ナイスチャレンジ！'}</span></div>
  <div className="ftf-final-score"><small>TOTAL SCORE</small><strong className="ftf-score">{p.score.toLocaleString()}<small> pt</small></strong></div>
  <div className="ftf-final-stats ftf-final-combo-stats"><div><b>{p.correct}</b><span>正解</span></div><div><b>{p.bonusCorrect}</b><span>ボーナス正解</span></div><div><b>{p.bestStreak}</b><span>最大COMBO</span></div><div><b>+{p.comboPoints}</b><span>コンボ得点</span></div><div><b>{p.wrong.length}</b><span>不正解</span></div></div>
- <button className="ftf-review-toggle" onClick={()=>setReview(true)}>間違えた単語を確認 →</button></>}
+ <div className="ftf-post-actions">{p.wrong.length>0&&<button className="ftf-review-toggle ftf-post-primary" onClick={()=>sendPost('post-open-review')}>{p.post.index>=p.wrong.length?'✓ 復習完了':`誤答を復習 ${p.post.index}/${p.wrong.length} 問 →`}</button>}{canPlayPuzzle(p)&&<button className="ftf-review-toggle ftf-post-primary" onClick={()=>sendPost('post-open-puzzle')}>{isPerfectPlayer(p)?'全問正解！ · ':''}Gem Cascade →</button>}{!p.correct&&!p.wrong.length&&<span>未回答のため復習問題はありません</span>}</div></>}
  </div>:!q?<div className="ftf-result"><h2>全問終了！</h2><p>相手の終了を待ちましょう。</p></div>:p.introUntil?<div key={'intro-'+q.id} className={'ftf-relation-intro ftf-intro-'+relationKind(q.format)} role="status"><div className="ftf-intro-rays" aria-hidden="true"/><div className="ftf-intro-content"><span className="ftf-intro-kicker">✦ BONUS CHALLENGE ✦</span><BattleRelationBadge format={q.format} large/><span className="ftf-intro-ready">次の問題にチャレンジ！</span></div></div>:<>
  <div key={q.id} className={'ftf-question '+(q.bonus?'ftf-bonus-question ftf-relation-'+relationKind(q.format)+' ':'')+(p.feedback?(p.feedback.correct?'is-correct':'is-wrong'):'')}><div className="ftf-question-top">{q.bonus&&relationKind(q.format)?<BattleRelationBadge format={q.format}/>:<><span>{q.bonus?'✦ BONUS QUIZ':('QUESTION '+String(p.index+1).padStart(2,'0'))}</span><span>{q.bonus?'+20 POINTS':q.format==='en-ja'?'EN → JP':'JP → EN'}</span></>}</div><div className="ftf-progress"><i style={{width:(state.left/state.duration*100)+'%'}}/></div>
  <div className="ftf-question-body"><div className="ftf-prompt"><small>{q.bonus?'✦ POINT UP CHANCE ✦':'◆ VOCABULARY CHALLENGE ◆'}</small>{q.bonus?<><p className="ftf-instruction">{q.format==='synonym'?'類義語 / SYNONYM':'対義語 / ANTONYM'}</p><h2 className="ftf-bonus-prompt">{q.prompt}</h2></>:<><p className="ftf-instruction">{q.format==='en-ja'?'この単語の意味は？':'意味に合う英単語は？'}</p><h2>{q.format==='en-ja'?q.word:q.meaning}</h2></>}{q.format==='en-ja'&&q.prompt.split('\n').length>2&&<p className="ftf-definition">{q.definition}</p>}</div>{q.image&&<Picture key={q.id} src={q.image}/>}</div>

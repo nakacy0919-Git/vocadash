@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emptyPostBattle,isPerfectPlayer,canPlayPuzzle,reducePostBattle,reviewChoices} from './faceToFaceReview.js';
+const q={id:'q1',format:'en-ja',word:'apple',meaning:'りんご',answers:['りんご'],options:['りんご','みかん','ぶどう','なし']};
+const bonus={...q,id:'q2',format:'antonym',bonus:true,word:'hot',answers:['cold'],options:['warm','cold','fast','slow']};
+const make=(wrong=[],correct=3)=>({wrong,correct,score:130,post:emptyPostBattle()});
+const entry=(q,value)=>({q,value});
+const act=(players,player,type,extra={})=>reducePostBattle(players,{player,type,...extra});
+test('both players review independently, including ordinary and relation questions',()=>{
+ let ps=[make([entry(q,'なし'),entry(bonus,'warm')]),make([entry(q,'みかん')])];
+ ps=act(ps,0,'post-open-review');ps=act(ps,1,'post-open-review');
+ ps=act(ps,0,'post-answer',{id:q.id,value:'なし'});assert.equal(ps[0].post.feedback.correct,false);
+ ps=act(ps,0,'post-next');assert.equal(ps[0].post.index,0);
+ ps=act(ps,0,'post-answer',{id:q.id,value:'りんご'});ps=act(ps,0,'post-next');
+ assert.equal(ps[0].post.index,1);assert.equal(ps[1].post.index,0);
+ ps=act(ps,0,'post-answer',{id:bonus.id,value:'cold'});ps=act(ps,0,'post-next');
+ assert.equal(ps[0].post.index,2);assert.ok(canPlayPuzzle(ps[0]));assert.ok(!canPlayPuzzle(ps[1]));
+ assert.equal(ps[0].score,130);assert.equal(ps[0].correct,3);assert.equal(ps[0].wrong.length,2);
+});
+test('perfect opponent gets puzzle when review opens; no-answer player does not qualify',()=>{
+ let ps=[make([entry(q,'なし')]),make()];
+ assert.ok(isPerfectPlayer(ps[1]));assert.ok(!isPerfectPlayer(make([],0)));
+ ps=act(ps,0,'post-open-review');assert.equal(ps[1].post.view,'puzzle');
+ ps=act(ps,1,'post-score');ps=act(ps,0,'post-score');ps=act(ps,0,'post-open-review');
+ assert.equal(ps[1].post.view,'score');
+ ps=act(ps,1,'post-open-puzzle');assert.equal(ps[1].post.view,'puzzle');
+});
+test('progress survives score view and repeated/stale taps are ignored',()=>{
+ let ps=[make([entry(q,'なし')]),make()];
+ assert.equal(act(ps,0,'post-open-puzzle'),ps);
+ ps=act(ps,0,'post-open-review');
+ assert.equal(act(ps,0,'post-answer',{id:'stale',value:'りんご'}),ps);
+ assert.equal(act(ps,0,'post-answer',{id:q.id,value:'unknown'}),ps);
+ ps=act(ps,0,'post-answer',{id:q.id,value:'りんご'});
+ assert.equal(act(ps,0,'post-answer',{id:q.id,value:'みかん'}),ps);
+ ps=act(ps,0,'post-score');ps=act(ps,0,'post-open-review');assert.ok(ps[0].post.feedback.correct);
+ ps=act(ps,0,'post-next');assert.equal(ps[0].post.index,1);
+ assert.equal(act(ps,0,'post-next'),ps);
+ assert.notDeepEqual(reviewChoices(q,0),q.options);
+ assert.deepEqual([...reviewChoices(q,0)].sort(),[...q.options].sort());
+});
